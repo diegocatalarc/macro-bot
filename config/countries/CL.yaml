@@ -628,6 +628,14 @@ indicators:
     sources:
       - {source: worldbank, key: NY.GDP.PCAP.PP.KD/CL}
 
+# ---------------- Informe ----------------
+report:
+  narrative: llm            # rules | llm (el LLM reescribe sobre el borrador por reglas; ver report/llm_narrative.py)
+  llm:
+    provider: deepseek      # documentación: https://api-docs.deepseek.com/
+    model: deepseek-v4-pro
+    reasoning_effort: high
+
 # ---------------- Controles de calidad ----------------
 # max_lag: atraso máximo aceptable del último dato (en períodos de la frecuencia)
 quality:

@@ -106,7 +106,9 @@ def analyze(country: str = typer.Argument("CL")) -> None:
 
 @app.command()
 def report(country: str = typer.Argument("CL"),
-           lang: str = typer.Option("es,en", "--lang", help="Idiomas separados por coma")) -> None:
+           lang: str = typer.Option("es,en", "--lang", help="Idiomas separados por coma"),
+           narrative: str = typer.Option(None, "--narrative", help="rules | llm (por defecto: config report.narrative)"),
+           ) -> None:
     """Genera el informe PDF por idioma desde data/facts/<país>_latest.json (correr `analyze` antes)."""
     import json
 
@@ -118,10 +120,24 @@ def report(country: str = typer.Argument("CL"),
     if not path.exists():
         raise typer.Exit("No hay facts.json: ejecuta `macro analyze` primero.")
     facts = json.loads(path.read_text())
+    rcfg = cfg.report or {}
+    mode = narrative or rcfg.get("narrative", "rules")
+    client = None
+    if mode == "llm":
+        from .report.llm import make_client
+
+        client = make_client(rcfg.get("llm", {}))
     for lg in [x.strip() for x in lang.split(",") if x.strip()]:
-        with console.status(f"Generando informe ({lg})…"):
-            pdf = build_report(cfg, facts, lg)
+        with console.status(f"Generando informe ({lg}, narrativa: {mode})…"):
+            pdf = build_report(cfg, facts, lg, llm_client=client)
         console.print(f"[green]{lg}[/] → {pdf}")
+        audit = pdf.parent / "build" / pdf.stem / "llm_audit.json"
+        if client is not None and audit.exists():
+            secs = json.loads(audit.read_text())["sections"]
+            fb = [k for k, v in secs.items() if v["source"] != "llm"]
+            console.print(f"   LLM: {len(secs) - len(fb)}/{len(secs)} secciones" + (f"; por reglas: {fb}" if fb else ""))
+    if client is not None:
+        console.print(f"Uso LLM ({client.model}): {client.usage}")
 
 
 @app.command("bcch-search")

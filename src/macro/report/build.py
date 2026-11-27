@@ -69,9 +69,22 @@ def _all_text(payload: dict) -> str:
     return " ".join(parts)
 
 
-def build_payload(facts: dict, lang: str) -> tuple[dict, Fmt]:
+def build_payload(facts: dict, lang: str, llm_client=None, audit_path: Path | None = None,
+                  use_cache: bool = True) -> tuple[dict, Fmt]:
+    """Narrativa por reglas; con `llm_client`, el resumen y las secciones se reescriben con el LLM
+    (llm_narrative.py) y cada sección que no supera los controles conserva el texto por reglas."""
     f = Fmt(facts["facts"], lang)
     payload = NARRATIVES[lang].build(f, facts["meta"])
+    llm_note = payload.pop("llm_note", None)
+    payload["narrative_meta"] = {"engine": "rules"}
+    if llm_client is not None:
+        from .llm_narrative import enhance_payload, save_audit
+
+        audit = enhance_payload(payload, facts, lang, llm_client, f, use_cache=use_cache)
+        if audit_path is not None:
+            save_audit(audit, audit_path, getattr(llm_client, "usage", None))
+        if llm_note and any(v == "llm" for v in payload["narrative_meta"]["sections"].values()):
+            payload["annex"]["paragraphs"].append(llm_note)
     payload["annex"]["tables"] = _annex_tables(f, facts, payload.pop("annex_labels"))
     payload["key_figures"] = [list(r) for r in payload["key_figures"]]
     bad = validate_text(_all_text(payload), f)
@@ -80,12 +93,13 @@ def build_payload(facts: dict, lang: str) -> tuple[dict, Fmt]:
     return payload, f
 
 
-def build_report(cfg: CountryConfig, facts: dict, lang: str, out_dir: Path = OUT_DIR) -> Path:
-    payload, f = build_payload(facts, lang)
+def build_report(cfg: CountryConfig, facts: dict, lang: str, out_dir: Path = OUT_DIR, llm_client=None) -> Path:
     vintage = facts["meta"]["vintage"]
     work = out_dir / "build" / f"{cfg.iso2}_{vintage}_{lang}"
     if work.exists():
         shutil.rmtree(work)
+    work.mkdir(parents=True)
+    payload, f = build_payload(facts, lang, llm_client, audit_path=work / "llm_audit.json")
     build_charts(facts, lang, work)
     tpl = resources.files("macro.report").joinpath("templates/report.typ").read_bytes()
     (work / "main.typ").write_bytes(tpl)

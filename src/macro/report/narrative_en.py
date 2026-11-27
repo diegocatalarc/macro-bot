@@ -245,6 +245,10 @@ def build(f: Fmt, meta: dict) -> dict:
                      "source": "Own calculations. Simulated paths with state/parameter and shock uncertainty."}],
     })
     out["sections"] = S
+    out["llm_note"] = ("Drafting. Section text and key messages were written with the help of a language model, "
+                       "starting from a rule-based draft. The model never writes numbers: it uses placeholders that the "
+                       "system fills with verified values, and a separate review step checks the text against the "
+                       "figures. Sections that fail either check fall back to the rule-based draft.")
     out["annex_labels"] = {
         "proj_title": "Projections (median and bands)", "proj_header": ["Model / variable", "Period", "Median",
                                                                          "68%", "90%"],

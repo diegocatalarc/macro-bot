@@ -20,10 +20,10 @@ El usuario conversa en español.
 - Tests: `uv run pytest`. Mantenerlos en verde antes de cada commit.
 
 ## Comandos
-`uv run macro fetch CL` · `check CL` · `analyze CL` · `report CL [--lang es,en]` · `status CL` · `show CL <id> -n 12` · `bcch-search <texto> [--frequency MONTHLY|QUARTERLY|DAILY]`
+`uv run macro fetch CL` · `check CL` · `analyze CL` · `report CL [--lang es,en] [--narrative rules|llm]` · `status CL` · `show CL <id> -n 12` · `bcch-search <texto> [--frequency MONTHLY|QUARTERLY|DAILY]`
 
 ## Estado (ver README → Hoja de ruta)
-Hecho: pasos 1, 2a, 2b, 3a, 3b, 4. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
+Hecho: pasos 1, 2a, 2b, 3a, 3b, 4, 5. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
 
 ### Notas del Paso 2b (2026-11-27)
 - 41 de 62 indicadores vienen del BCCh; respaldos BIS/OCDE quedan detrás (con `scale: 0.001` en OCDE: millones → miles de millones).
@@ -57,6 +57,17 @@ Hecho: pasos 1, 2a, 2b, 3a, 3b, 4. El almacén `data/warehouse.duckdb` no está 
 - `templates/report.typ`: solo maquetación; el contenido llega como JSON (`sys.inputs.payload`).
 - Salida: `reports/<país>_<vintage>_<lang>.pdf` (intermedios en `reports/build/`, ignorados).
 
-## Próximo: Paso 5 — narrativa con LLM (sobre la base de reglas actual) y validador de cifras ya existente.
+### Notas del Paso 5 (2026-11-27) — `report/llm.py`, `report/llm_narrative.py`
+- Proveedor: DeepSeek (docs https://api-docs.deepseek.com/), modelo `deepseek-v4-pro`, razonamiento `high`, modo JSON.
+  Credencial: `DEEPSEEK_API_KEY`; en la nube la inyecta el proxy (no hay variable; el código envía un marcador).
+- El LLM NO escribe cifras: usa marcadores `{{id}}`, `{{id|abs}}`, `{{id|sign}}`, `{{id@period}}`, `{{id@short}}` que
+  `Fmt` reemplaza. Se valida contra un `Fmt` nuevo (no puede copiar una cifra del borrador). Luego un revisor LLM
+  independiente busca contradicciones con las cifras y el borrador; reintentos con retroalimentación (máx. 3) y, si
+  no pasa, la sección queda con el texto por reglas. Auditoría en `reports/build/<...>/llm_audit.json`.
+- Cada idioma con sus prompts y llamadas propias; ningún prompt recibe texto del otro idioma.
+- Caché en `data/narrative_cache/` (hash de prompt, modelo, borrador y tabla de cifras). `PROMPT_VERSION` invalida.
+- Config `report.narrative` en CL.yaml (llm por defecto); `--narrative rules` para generar sin red.
 
-## Después: Paso 6 — web (Astro + Observable Plot).
+## Próximo: Paso 6 — web (Astro + Observable Plot).
+
+## Después: Paso 7 — multi-país y automatización.

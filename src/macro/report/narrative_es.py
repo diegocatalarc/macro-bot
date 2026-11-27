@@ -289,6 +289,11 @@ def build(f: Fmt, meta: dict) -> dict:
                                "estado/parámetros y shocks."}],
     })
     out["sections"] = S
+    out["llm_note"] = ("Redacción. El texto de las secciones y del resumen fue redactado con asistencia de un modelo "
+                       "de lenguaje a partir de un borrador generado por reglas. El modelo no escribe cifras: usa "
+                       "marcadores que el sistema reemplaza con los valores verificados, y un segundo paso de revisión "
+                       "contrasta el texto con las cifras. Las secciones que no superan ambos controles usan el "
+                       "borrador por reglas.")
     out["annex_labels"] = {
         "proj_title": "Proyecciones (mediana y bandas)", "proj_header": ["Modelo / variable", "Período", "Mediana",
                                                                           "68%", "90%"],

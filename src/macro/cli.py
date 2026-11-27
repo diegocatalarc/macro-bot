@@ -140,6 +140,31 @@ def report(country: str = typer.Argument("CL"),
         console.print(f"Uso LLM ({client.model}): {client.usage}")
 
 
+@app.command()
+def web(country: str = typer.Argument("CL"),
+        narrative: str = typer.Option(None, "--narrative", help="rules | llm (por defecto: config report.narrative)")) -> None:
+    """Exporta cifras, series y narrativa validada a web/src/data/ (luego: cd web && npm run build)."""
+    import json
+
+    from .config import DATA_DIR
+    from .web import export_web
+
+    cfg = load_country(country)
+    facts = json.loads((DATA_DIR / "facts" / f"{cfg.iso2}_latest.json").read_text())
+    mode = narrative or (cfg.report or {}).get("narrative", "rules")
+    client = None
+    if mode == "llm":
+        from .report.llm import make_client
+
+        client = make_client(cfg.report.get("llm", {}))
+    with console.status(f"Exportando datos web (narrativa: {mode})…"):
+        paths = export_web(cfg, facts, llm_client=client)
+    for p in paths:
+        console.print(f"→ {p}")
+    if client is not None:
+        console.print(f"Uso LLM: {client.usage}")
+
+
 @app.command("bcch-search")
 def bcch_search(text: str, frequency: str = "MONTHLY") -> None:
     """Busca códigos de series en la API BDE del Banco Central de Chile (requiere credenciales)."""

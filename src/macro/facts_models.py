@@ -127,10 +127,10 @@ def add_structural(fb, res: dict, store: Store, c: str, q: pd.DataFrame, pi_star
            "GDP nowcast: 68% band upper", f"{own} (DFM)", 2)
     fb.add("nowcast_gdp_qoq_ar1", nc.gdp_qoq_ar1, "%", t, "Pronóstico ingenuo AR(1) del PIB t/t (referencia)",
            "Naive AR(1) GDP q/q forecast (benchmark)", own, 2)
-    fb.add("nowcast_rmse_dfm", nc.rmse_dfm, "pp", f"últimos {len(nc.evaluation)} trim.",
+    fb.add("nowcast_rmse_dfm", nc.rmse_dfm, "pp", f"{len(nc.evaluation)}q",
            "Nowcast DFM: error cuadrático medio fuera de muestra (con el trimestre completo de datos mensuales)",
            "DFM nowcast: out-of-sample RMSE (with the full quarter of monthly data)", own, 2)
-    fb.add("nowcast_rmse_ar1", nc.rmse_ar1, "pp", f"últimos {len(nc.evaluation)} trim.",
+    fb.add("nowcast_rmse_ar1", nc.rmse_ar1, "pp", f"{len(nc.evaluation)}q",
            "AR(1): error cuadrático medio fuera de muestra", "AR(1): out-of-sample RMSE", own, 2)
     if res.get("carryover") is not None:
         fb.add("imacec_carryover", res["carryover"], "%", t,

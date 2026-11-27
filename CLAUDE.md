@@ -20,10 +20,10 @@ El usuario conversa en español.
 - Tests: `uv run pytest`. Mantenerlos en verde antes de cada commit.
 
 ## Comandos
-`uv run macro fetch CL` · `check CL` · `analyze CL` · `report CL [--lang es,en] [--narrative rules|llm]` · `status CL` · `show CL <id> -n 12` · `bcch-search <texto> [--frequency MONTHLY|QUARTERLY|DAILY]`
+`uv run macro fetch CL` · `check CL` · `analyze CL` · `report CL [--lang es,en] [--narrative rules|llm]` · `web CL` (luego `cd web && npm install && npm run build`) · `status CL` · `show CL <id> -n 12` · `bcch-search <texto> [--frequency MONTHLY|QUARTERLY|DAILY]`
 
 ## Estado (ver README → Hoja de ruta)
-Hecho: pasos 1, 2a, 2b, 3a, 3b, 4, 5. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
+Hecho: pasos 1, 2a, 2b, 3a, 3b, 4, 5, 6. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
 
 ### Notas del Paso 2b (2026-11-27)
 - 41 de 62 indicadores vienen del BCCh; respaldos BIS/OCDE quedan detrás (con `scale: 0.001` en OCDE: millones → miles de millones).
@@ -68,6 +68,17 @@ Hecho: pasos 1, 2a, 2b, 3a, 3b, 4, 5. El almacén `data/warehouse.duckdb` no est
 - Caché en `data/narrative_cache/` (hash de prompt, modelo, borrador y tabla de cifras). `PROMPT_VERSION` invalida.
 - Config `report.narrative` en CL.yaml (llm por defecto); `--narrative rules` para generar sin red.
 
-## Próximo: Paso 6 — web (Astro + Observable Plot).
+### Notas del Paso 6 (2026-11-27) — `web/` (Astro 7 + Observable Plot 0.6.19)
+- Docs consultadas: docs.astro.build (v7: i18n con `prefixDefaultLocale`, scripts procesados, salida estática).
+  observablehq.com respondió 429: la API de Plot se verificó en las definiciones de tipos del paquete (`src/*.d.ts`).
+- `macro web CL` exporta a `web/src/data/`: `CL_es.json`/`CL_en.json` (narrativa validada, misma que el PDF, LLM desde caché)
+  y `CL_data.json` (facts, series, modelos, calidad, catálogo). La web no calcula ni redacta. También copia descargas
+  a `web/public/data/` (JSON/CSV) y los PDF a `web/public/pdf/` (ignorado).
+- Páginas: `/es/` `/es/modelos/` `/es/datos/` y `/en/` `/en/models/` `/en/data/`. Textos de interfaz por idioma en
+  `src/i18n/ui.js` (sin cifras). Gráficos: `src/lib/specs.js` (qué datos) + `src/lib/render.js` (cómo): cruz que se ajusta
+  al período, un tooltip con todas las series (textContent), teclado, tabla de datos bajo cada gráfico, modo oscuro
+  con paleta validada, recorte cuando la escala es fija.
+- Los períodos de facts.json son fechas o códigos neutros (`8q`, `est`, `assumption`) que cada idioma traduce (test).
 
-## Después: Paso 7 — multi-país y automatización.
+## Próximo: Paso 7 — multi-país y automatización (scheduler, vintages, publicación).
+

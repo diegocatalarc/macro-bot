@@ -229,15 +229,15 @@ def build_facts(cfg: CountryConfig, store: Store, today: date | None = None, run
     fb.add("real_rate_expost", v, "%", p, "TPM real ex post (TPM menos inflación anual)",
            "Ex-post real policy rate (rate minus y/y inflation)", "Cálculo propio", 2)
     if a.get("r_star_real") == "estimated" and r_star_est is not None:
-        r_star, r_star_kind = r_star_est, "estimación"
+        r_star, r_star_kind = r_star_est, "est"   # códigos de período neutros: cada idioma los traduce
         r_es, r_en = "Tasa neutral real usada en reglas (promedio de estimaciones propias)", \
             "Neutral real rate used in rules (average of own estimates)"
     else:
         rv = a.get("r_star_real")
         r_star = float(rv) if isinstance(rv, (int, float)) else float(a.get("r_star_fallback", 1.0))
-        r_star_kind = "supuesto"
+        r_star_kind = "assumption"
         r_es, r_en = "Tasa neutral real (supuesto de calibración)", "Neutral real rate (calibration assumption)"
-    fb.add("r_star", r_star, "%", r_star_kind, r_es, r_en, "Cálculo propio" if r_star_kind == "estimación" else "Supuesto", 2)
+    fb.add("r_star", r_star, "%", r_star_kind, r_es, r_en, "Cálculo propio" if r_star_kind == "est" else "Supuesto", 2)
     fb.add("neutral_nominal", r_star + pi_star, "%", r_star_kind, "Tasa neutral nominal implícita",
            "Implied neutral nominal rate", "Cálculo propio", 2)
     fb.add("policy_stance", real_m.dropna().iloc[-1] - r_star, "pp", p,

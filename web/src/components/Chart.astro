@@ -1,0 +1,36 @@
+---
+import { chartSpec, tableOf } from "../lib/specs.js";
+import { fmtNum, periodLabel } from "../lib/format.js";
+import { UI } from "../i18n/ui.js";
+const { id, data, lang, caption, source, n } = Astro.props;
+const T = UI[lang];
+const spec = chartSpec(id, data.series, data.facts, lang);
+const tables = spec ? (spec.kind === "multiples" ? spec.panels.map(tableOf) : [tableOf(spec)]) : [];
+const json = JSON.stringify({ ...spec }).replace(/</g, "\\u003c");
+const dec = spec?.decimals ?? 1;
+---
+{spec && (
+  <figure class="chart" id={`fig-${id}`}>
+    <figcaption><span class="title">{T.chart} {n}: {caption}</span></figcaption>
+    <div class="chart-host" data-chart={id} data-lang={lang} tabindex="0" aria-label={caption}>
+      <script type="application/json" set:html={json}></script>
+    </div>
+    <div class="source">{T.source}: {source}</div>
+    <details class="data">
+      <summary>{T.viewData}</summary>
+      {tables.map((t) => (
+        <div class="tablewrap">
+          {t.title && <div class="subtitle">{t.title}</div>}
+          <table>
+            <thead><tr><th>{T.period}</th>{t.cols.map(([, lab]) => <th>{lab}</th>)}</tr></thead>
+            <tbody>
+              {[...t.rows].reverse().map((r) => (
+                <tr><td>{periodLabel(r.p, lang)}</td>{t.cols.map(([k]) => <td>{fmtNum(r[k], dec, lang)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </details>
+  </figure>
+)}

@@ -25,6 +25,7 @@ uv run macro analyze CL     # análisis → data/facts/CL_latest.json
 uv run macro status CL      # inventario del almacén
 uv run macro show CL cpi_yoy -n 12
 uv run macro report CL      # PDF en reports/ (es y en)
+uv run macro web CL         # datos para la web; luego: cd web && npm install && npm run build
 uv run pytest
 ```
 
@@ -52,6 +53,6 @@ activar el uso de la API en https://si3.bcentral.cl/Siete/ES/Siete/API). Respald
 - [x] 3a. Brecha de producto, reglas de Taylor, función de reacción, `facts.json`
 - [x] 3b. Modelo semiestructural (QPM) con filtro de Kalman, tasa neutral (HLW), nowcasting (DFM), fan charts (BVAR de estado estacionario)
 - [x] 4. Informe PDF (Typst), ES y EN generados por separado desde `facts.json`, con validador de cifras
-- [ ] 5. Narrativa con LLM y validador de cifras
-- [ ] 6. Web (Astro + Observable Plot)
+- [x] 5. Narrativa con LLM (DeepSeek) con cifras por marcadores, revisor independiente y validador
+- [x] 6. Web (Astro + Observable Plot): informe interactivo, modelos y datos, ES/EN
 - [ ] 7. Multi-país y automatización

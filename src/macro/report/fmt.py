@@ -99,6 +99,12 @@ class Fmt:
                 return f"{y}-T{q}" if self.lang == "es" else f"{y}-Q{q}"
             return (f"{QUARTERS['es'][q - 1]} trimestre de {y}" if self.lang == "es"
                     else f"the {QUARTERS['en'][q - 1]} quarter of {y}")   # EN: el artículo va con el período
+        n = re.fullmatch(r"(\d+)q", p)   # código neutro: "8q" = últimos 8 trimestres
+        if n:
+            return f"últimos {n.group(1)} trimestres" if self.lang == "es" else f"the last {n.group(1)} quarters"
+        if p in ("est", "assumption"):
+            return {("es", "est"): "estimación", ("en", "est"): "estimate",
+                    ("es", "assumption"): "supuesto", ("en", "assumption"): "assumption"}[(self.lang, p)]
         m = re.fullmatch(r"(\d{4})-(\d{2})", p)
         if m:
             y, mo = m.group(1), int(m.group(2))

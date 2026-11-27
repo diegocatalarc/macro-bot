@@ -10,3 +10,5 @@ data/facts/
 data/quality/
 reports/build/
 data/narrative_cache/
+web/public/pdf/
+reports/web_preview/

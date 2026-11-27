@@ -65,3 +65,16 @@ def test_section_fact_ids_are_exact(lang):
     assert "output_gap_qpm" in by_id["outlook"] and "output_gap" not in by_id["outlook"]
     assert by_id["labour"] <= {"unemployment", "unemployment_chg_12m", "wages_nominal_yoy", "wages_real_yoy"}
     assert all(i in facts["facts"] for ids in by_id.values() for i in ids)
+
+
+@pytest.mark.skipif(not FACTS.exists(), reason="requiere `macro analyze CL`")
+def test_fact_periods_are_language_neutral():
+    """Los períodos de facts.json son fechas o códigos neutros: ningún idioma se filtra al otro."""
+    import re
+
+    facts = json.loads(FACTS.read_text())["facts"]
+    ok = re.compile(r"\d{4}(-?Q[1-4]|-\d{2})?|\d+q|est|assumption|—")
+    bad = {k: v["period"] for k, v in facts.items() if not ok.fullmatch(str(v["period"]))}
+    assert not bad
+    es, en = Fmt(facts, "es"), Fmt(facts, "en")
+    assert es.period("nowcast_rmse_dfm") == "últimos 8 trimestres" and en.period("nowcast_rmse_dfm") == "the last 8 quarters"

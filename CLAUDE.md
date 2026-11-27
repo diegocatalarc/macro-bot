@@ -7,6 +7,12 @@ Nivel analítico pedido: "lo más serio posible" (QPM semiestructural, Kalman, H
 El usuario conversa en español.
 
 ## Reglas
+- **Antes de usar cualquier API** (nueva, o ante un error de autenticación o un formato inesperado), leer primero la
+  documentación oficial vigente de la entidad que la publica: endpoint, autenticación, activación, parámetros,
+  formato de respuesta y límites. No asumir de memoria cómo funciona. Documentar en este archivo la URL consultada.
+  - BCCh: https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/acceso_api.html y `.../documentacion.html`
+    (la API debe activarse manualmente una vez en https://si3.bcentral.cl/Siete/ES/Siete/API; acepta API Key Token
+    `token=` o, para usuarios antiguos, `user`/`pass`; puede responder en Latin-1).
 - Toda cifra en textos debe venir de `data/facts/<país>_latest.json` (ids estables). Nada inventado.
 - Credenciales BCCh solo vía variable de entorno `BCCH_TOKEN` (API Key Token; respaldo `BCCH_USER` / `BCCH_PASS`) o `.env` (ignorado). Nunca pedirlas en el chat ni escribirlas en archivos versionados.
 - No poner códigos de series BCCh de memoria: verificarlos con `uv run macro bcch-search <texto>` antes de añadirlos a `config/countries/CL.yaml`.

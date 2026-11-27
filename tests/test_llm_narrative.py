@@ -35,6 +35,7 @@ def test_render_placeholders_by_language():
     t, err = ln.render("El PIB cayó {{gdp_qoq|abs}} en el {{gdp_qoq@period}}; IPC {{ cpi_yoy }}.", es)
     assert t == "El PIB cayó 1,8% en el tercer trimestre de 2026; IPC 4,5%." and not err
     t, _ = ln.render("GDP {{gdp_qoq|sign}} in {{gdp_qoq@short}}", en)
+    assert ln.render("in {{gdp_qoq@period}}", en)[0] == "in the third quarter of 2026"
     assert t == "GDP −1.8% in 2026-Q3"
     _, err = ln.render("{{no_existe}}", es)
     assert err == ["id desconocido: no_existe"]
@@ -80,3 +81,23 @@ def test_prompts_keep_double_brace_placeholders():
     for lang in ("es", "en"):
         sysmsg = ln.PROMPTS[lang]["writer"].replace("{style}", "x").replace("{n_par}", "2")
         assert "{{id}}" in sysmsg and "{{id|abs}}" in sysmsg and '{"paragraphs"' in sysmsg
+
+
+def test_structural_errors_catch_duplicated_units():
+    assert ln.structural_errors(["La brecha (−2,1% del PIB potencial del PIB potencial según el QPM)."])
+    assert ln.structural_errors(["Growth in the the third quarter."])
+    assert not ln.structural_errors(["La TPM bajó 25 pb y la inflación subió a 4,5%."])
+
+
+def test_cached_text_is_revalidated(tmp_path):
+    c = FakeClient([["El PIB cayó {{gdp_qoq|abs}} del PIB del PIB."], ["El PIB cayó {{gdp_qoq|abs}}."]], [[], []])
+    r1 = ln.rewrite_section(c, FACTS, "es", "a", "A", ["El PIB cayó 1,8%."], [], max_rounds=1)
+    assert r1.source == "rules"                      # el primer texto tenía una frase repetida
+    r2 = ln.rewrite_section(c, FACTS, "es", "a", "A", ["El PIB cayó 1,8%."], [], max_rounds=1)
+    assert r2.source == "llm" and r2.paragraphs == ["El PIB cayó 1,8%."]
+
+
+def test_spanish_month_article_normalized():
+    es = Fmt(FACTS, "es")
+    assert ln.render("Llegó a {{cpi_yoy}} en el {{cpi_yoy@period}}.", es)[0] == "Llegó a 4,5% en octubre de 2026."
+    assert ln.render("En el {{gdp_qoq@period}}", es)[0] == "En el tercer trimestre de 2026"

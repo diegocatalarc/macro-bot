@@ -65,6 +65,7 @@ def build(f: Fmt, meta: dict) -> dict:
     stance = V("policy_stance_exante")
     band = ("above the top of the tolerance range" if pi > V("target_band_high") else
             ("below the bottom of the tolerance range" if pi < V("target_band_low") else "inside the tolerance range"))
+    m0 = len(f.id_log)
     out["summary"] = [
         f"Output {_verb(V('gdp_qoq'), 'grew', 'contracted')} {f.v('gdp_qoq', absolute=True)} q/q (seasonally "
         f"adjusted) in {f.period('gdp_qoq')} and domestic demand was {f.v('domestic_demand_yoy', absolute=True)} "
@@ -87,6 +88,7 @@ def build(f: Fmt, meta: dict) -> dict:
         f"{f.v('proj_bvar_cpi_yoy_h8')} (BVAR). The semi-structural model sees the policy rate at "
         f"{f.v('proj_qpm_tpm_h4')} in a year; the BVAR, at {f.v('proj_bvar_tpm_h4')}.",
     ]
+    out["summary_fact_ids"] = f.ids_since(m0)
     out["key_figures"] = [
         ("GDP s.a., q/q", f.v("gdp_qoq"), f.period("gdp_qoq", short=True)),
         ("GDP, y/y (unadjusted)", f.v("gdp_yoy_nsa"), f.period("gdp_yoy_nsa", short=True)),
@@ -102,7 +104,14 @@ def build(f: Fmt, meta: dict) -> dict:
     ]
 
     S = []
-    S.append({
+    mark = [len(f.id_log)]
+
+    def add(sec: dict) -> None:
+        """Registra los ids de cifras que usa la sección (para restringir la tabla del LLM)."""
+        sec["fact_ids"] = f.ids_since(mark[0])
+        mark[0] = len(f.id_log)
+        S.append(sec)
+    add({
         "id": "activity", "title": "Activity and demand",
         "paragraphs": [
             f"Seasonally adjusted GDP {_verb(V('gdp_qoq'), 'grew', 'fell')} {f.v('gdp_qoq', absolute=True)} q/q in "
@@ -129,7 +138,7 @@ def build(f: Fmt, meta: dict) -> dict:
              "source": "Own calculations. Pseudo real time using the current data vintage."},
         ],
     })
-    S.append({
+    add({
         "id": "labour", "title": "Labour market",
         "paragraphs": [
             f"Unemployment stood at {f.v('unemployment')} (s.a.) in {f.period('unemployment')}, "
@@ -142,7 +151,7 @@ def build(f: Fmt, meta: dict) -> dict:
         "figures": [{"chart": "labour", "caption": "Unemployment and real wages",
                      "source": "OECD (unemployment, s.a.); INE via BCCh (wage index)."}],
     })
-    S.append({
+    add({
         "id": "inflation", "title": "Inflation and expectations",
         "paragraphs": [
             f"Chile targets {f.v('inflation_target')} CPI inflation over a two-year horizon, with a tolerance range of "
@@ -167,7 +176,7 @@ def build(f: Fmt, meta: dict) -> dict:
             {"chart": "expectations", "caption": "EEE inflation expectations (%)", "source": "BCCh, EEE (median)."},
         ],
     })
-    S.append({
+    add({
         "id": "policy", "title": "Monetary policy and the neutral rate",
         "paragraphs": [
             f"The policy rate is {f.v('tpm')}, {f.v('tpm_chg_12m', absolute=True)} "
@@ -195,7 +204,7 @@ def build(f: Fmt, meta: dict) -> dict:
             {"chart": "policy", "caption": "Policy rate and policy rules (%)", "source": "BCCh; own calculations."},
         ],
     })
-    S.append({
+    add({
         "id": "financial", "title": "Financial conditions and the external environment",
         "paragraphs": [
             f"The peso curve is {'upward' if V('slope_10y_2y') > 0 else 'downward'}-sloping: central bank peso bonds "
@@ -216,7 +225,7 @@ def build(f: Fmt, meta: dict) -> dict:
             {"chart": "external", "caption": "Copper and the exchange rate", "source": "IMF/FRED (copper); BCCh (observed dollar)."},
         ],
     })
-    S.append({
+    add({
         "id": "outlook", "title": "Outlook and risks",
         "paragraphs": [
             "We project with two models built on different logic. The semi-structural QPM imposes economic "

@@ -14,7 +14,7 @@ def test_format_by_language():
     facts = {"x": {"value": -1234.56, "unit": "%", "decimals": 2, "period": "2026Q3"}}
     es, en = Fmt(facts, "es"), Fmt(facts, "en")
     assert es.v("x", decimals=2) == "−1.234,56%" and en.v("x", decimals=2) == "−1,234.56%"
-    assert es.period("x") == "tercer trimestre de 2026" and en.period("x") == "third quarter of 2026"
+    assert es.period("x") == "tercer trimestre de 2026" and en.period("x") == "the third quarter of 2026"
 
 
 def test_validator_rejects_invented_numbers():
@@ -51,3 +51,17 @@ def test_languages_are_written_separately():
     pes = {p for s in es["sections"] for p in s["paragraphs"]}
     pen = {p for s in en["sections"] for p in s["paragraphs"]}
     assert not pes & pen
+
+
+@pytest.mark.skipif(not FACTS.exists(), reason="requiere `macro analyze CL`")
+@pytest.mark.parametrize("lang", ["es", "en"])
+def test_section_fact_ids_are_exact(lang):
+    """Cada sección registra solo sus cifras: la tabla que ve el LLM no puede mezclar medidas."""
+    from macro.report.build import build_payload
+
+    facts = json.loads(FACTS.read_text())
+    payload, _ = build_payload(facts, lang)
+    by_id = {s["id"]: set(s["fact_ids"]) for s in payload["sections"]}
+    assert "output_gap_qpm" in by_id["outlook"] and "output_gap" not in by_id["outlook"]
+    assert by_id["labour"] <= {"unemployment", "unemployment_chg_12m", "wages_nominal_yoy", "wages_real_yoy"}
+    assert all(i in facts["facts"] for ids in by_id.values() for i in ids)

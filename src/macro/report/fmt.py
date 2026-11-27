@@ -37,6 +37,7 @@ class Fmt:
     lang: str
     emitted: set[str] = field(default_factory=set)
     used_ids: set[str] = field(default_factory=set)
+    id_log: list[str] = field(default_factory=list)   # orden de uso: permite atribuir ids a cada sección
 
     # ------------------------------------------------------------------ números
     def _num(self, x: float, decimals: int, sign: bool = False) -> str:
@@ -55,7 +56,11 @@ class Fmt:
         if fid not in self.facts:
             raise UnknownFact(fid)
         self.used_ids.add(fid)
+        self.id_log.append(fid)
         return self.facts[fid]
+
+    def ids_since(self, mark: int) -> list[str]:
+        return sorted(set(self.id_log[mark:]))
 
     def has(self, *fids: str) -> bool:
         return all(f in self.facts for f in fids)
@@ -81,7 +86,9 @@ class Fmt:
     # ------------------------------------------------------------------ períodos
     def period(self, fid_or_period: str, short: bool = False) -> str:
         p = self.facts[fid_or_period]["period"] if fid_or_period in self.facts else fid_or_period
-        self.used_ids.add(fid_or_period) if fid_or_period in self.facts else None
+        if fid_or_period in self.facts:
+            self.used_ids.add(fid_or_period)
+            self.id_log.append(fid_or_period)
         return self._emit(self.period_label(str(p), short))
 
     def period_label(self, p: str, short: bool = False) -> str:
@@ -91,7 +98,7 @@ class Fmt:
             if short:
                 return f"{y}-T{q}" if self.lang == "es" else f"{y}-Q{q}"
             return (f"{QUARTERS['es'][q - 1]} trimestre de {y}" if self.lang == "es"
-                    else f"{QUARTERS['en'][q - 1]} quarter of {y}")
+                    else f"the {QUARTERS['en'][q - 1]} quarter of {y}")   # EN: el artículo va con el período
         m = re.fullmatch(r"(\d{4})-(\d{2})", p)
         if m:
             y, mo = m.group(1), int(m.group(2))

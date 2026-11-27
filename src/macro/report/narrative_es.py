@@ -70,6 +70,7 @@ def build(f: Fmt, meta: dict) -> dict:
     gq = V("gdp_qoq")
     pi, core = V("cpi_yoy"), V("cpi_core_yoy")
     stance = V("policy_stance_exante") if f.has("policy_stance_exante") else None
+    m0 = len(f.id_log)
     summary = [
         f"La actividad {_dir(gq, 'creció', 'cayó')} {f.v('gdp_qoq', absolute=True)} t/t desestacionalizado en el "
         f"{f.period('gdp_qoq')}, y la demanda interna {_dir(V('domestic_demand_yoy'), 'creció', 'cayó')} "
@@ -101,6 +102,7 @@ def build(f: Fmt, meta: dict) -> dict:
         + f" a {f.v('proj_qpm_tpm_h4')} en un año; el BVAR la sitúa en {f.v('proj_bvar_tpm_h4')}.",
     ]
     out["summary"] = summary
+    out["summary_fact_ids"] = f.ids_since(m0)
 
     out["key_figures"] = [
         ("PIB s.a., variación t/t", f.v("gdp_qoq"), f.period("gdp_qoq", short=True)),
@@ -117,9 +119,16 @@ def build(f: Fmt, meta: dict) -> dict:
     ]
 
     S = []
+    mark = [len(f.id_log)]
+
+    def add(sec: dict) -> None:
+        """Registra los ids de cifras que usa la sección (para restringir la tabla del LLM)."""
+        sec["fact_ids"] = f.ids_since(mark[0])
+        mark[0] = len(f.id_log)
+        S.append(sec)
     # ------------------------------------------------------------------ actividad
     contrib = _components(f)
-    S.append({
+    add({
         "id": "activity", "title": "Actividad y demanda",
         "paragraphs": [
             f"El PIB desestacionalizado {_dir(gq, 'creció', 'cayó')} {f.v('gdp_qoq', absolute=True)} en el "
@@ -152,7 +161,7 @@ def build(f: Fmt, meta: dict) -> dict:
     })
 
     # ------------------------------------------------------------------ mercado laboral
-    S.append({
+    add({
         "id": "labour", "title": "Mercado laboral",
         "paragraphs": [
             f"La tasa de desempleo desestacionalizada fue {f.v('unemployment')} en {f.period('unemployment')}, "
@@ -169,7 +178,7 @@ def build(f: Fmt, meta: dict) -> dict:
 
     # ------------------------------------------------------------------ inflación
     gap_t = V("cpi_yoy_vs_target")
-    S.append({
+    add({
         "id": "inflation", "title": "Inflación y expectativas",
         "paragraphs": [
             f"La inflación anual del IPC fue {f.v('cpi_yoy')} en {f.period('cpi_yoy')}, "
@@ -203,7 +212,7 @@ def build(f: Fmt, meta: dict) -> dict:
     if stance is not None:
         st_txt = (f"La diferencia con la tasa neutral real estimada es de {f.v('policy_stance_exante', sign=True)}: "
                   f"una orientación {'contractiva' if stance > 0.25 else ('expansiva' if stance < -0.25 else 'neutral')}.")
-    S.append({
+    add({
         "id": "policy", "title": "Política monetaria y tasa neutral",
         "paragraphs": [
             f"La TPM se ubica en {f.v('tpm')}, {f.v('tpm_chg_12m', absolute=True)} "
@@ -234,7 +243,7 @@ def build(f: Fmt, meta: dict) -> dict:
     })
 
     # ------------------------------------------------------------------ financiero y externo
-    S.append({
+    add({
         "id": "financial", "title": "Condiciones financieras y entorno externo",
         "paragraphs": [
             f"La curva nominal tiene pendiente {'positiva' if V('slope_10y_2y') > 0 else 'negativa'}: el bono en pesos "
@@ -258,7 +267,7 @@ def build(f: Fmt, meta: dict) -> dict:
     })
 
     # ------------------------------------------------------------------ proyecciones
-    S.append({
+    add({
         "id": "outlook", "title": "Proyecciones y balance de riesgos",
         "paragraphs": [
             f"Las proyecciones provienen de dos modelos con lógicas distintas. El modelo semiestructural (QPM) "

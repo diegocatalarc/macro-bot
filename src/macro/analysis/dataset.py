@@ -74,3 +74,17 @@ def quarterly_panel(store: Store, country: str) -> pd.DataFrame:
     if {"tpm", "infl_exp_11m"} <= set(df.columns):
         df["real_rate_exante"] = df["tpm"] - df["infl_exp_11m"]
     return df
+
+
+def seasonal_adjust_log(level: pd.Series, period: int = 4) -> pd.Series:
+    """Desestacionaliza 100·log(nivel) con STL robusto (Cleveland et al., 1990). Devuelve 100·log s.a."""
+    from statsmodels.tsa.seasonal import STL
+
+    s = 100 * np.log(level.dropna())
+    res = STL(s.to_numpy(), period=period, seasonal=7, robust=True).fit()
+    return pd.Series(s.to_numpy() - res.seasonal, index=s.index)
+
+
+def monthly_to_quarterly(store: Store, country: str, ind: str) -> pd.Series:
+    s = store.series(country, ind)
+    return _to_quarterly(s) if not s.empty else pd.Series(dtype=float)

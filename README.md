@@ -49,7 +49,7 @@ activar el uso de la API en https://si3.bcentral.cl/Siete/ES/Siete/API). Respald
 - [x] 2a. Componentes del PIB, mercados, controles de calidad
 - [x] 2b. Series del BCCh (IMACEC, PIB y componentes, IPC sin volátiles/SAE, expectativas EEE/EOF, remuneraciones, TPM, dólar, BCP/BCU, interbancaria) con respaldos públicos y contrastes BCCh vs BIS/OCDE
 - [x] 3a. Brecha de producto, reglas de Taylor, función de reacción, `facts.json`
-- [ ] 3b. Modelo semiestructural (QPM) con filtro de Kalman, tasa neutral (HLW), nowcasting (DFM), fan charts (BVAR)
+- [x] 3b. Modelo semiestructural (QPM) con filtro de Kalman, tasa neutral (HLW), nowcasting (DFM), fan charts (BVAR de estado estacionario)
 - [ ] 4. Informe PDF (Quarto + Typst), ES y EN
 - [ ] 5. Narrativa con LLM y validador de cifras
 - [ ] 6. Web (Astro + Observable Plot)

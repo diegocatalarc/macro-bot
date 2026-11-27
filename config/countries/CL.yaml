@@ -223,6 +223,24 @@ indicators:
     sources:
       - {source: bcch, key: F089.TPM.TAS.15.M}
 
+  - id: tpm_exp_eee_lp
+    label_es: TPM esperada de largo plazo (EEE, mediana)
+    label_en: Long-run expected policy rate (EEE survey, median)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.TPM.TAS.LP.M}
+
+  - id: infl_exp_eee_lp
+    label_es: Inflación esperada de largo plazo (EEE, mediana)
+    label_en: Long-run inflation expectations (EEE survey, median)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.IPC.V12.LP.M}
+
   - id: tpm_exp_eof_12m
     label_es: TPM esperada a 12 meses (EOF)
     label_en: Expected policy rate 12 months ahead (EOF survey)
@@ -316,6 +334,15 @@ indicators:
     block: global
     sources:
       - {source: fred, key: FEDFUNDS}
+
+  - id: us_cpi
+    label_es: IPC de EE.UU. (todos los ítems, s.a.)
+    label_en: US CPI (all items, s.a.)
+    unit: índice 1982-84=100
+    freq: M
+    block: global
+    sources:
+      - {source: fred, key: CPIAUCSL}
 
   - id: us_10y
     label_es: Bono del Tesoro EE.UU. a 10 años
@@ -608,7 +635,7 @@ quality:
   outlier_z: 4.0           # z-score robusto (MAD) sobre variaciones
   # tasas administradas (se mueven en escalones): el test de atípicos no aplica
   skip_outliers: [policy_rate, x_policy_rate_oecd, x_policy_rate_bis, fed_funds, interbank_overnight,
-                  tpm_exp_eee_11m, tpm_exp_eee_23m, tpm_exp_eof_12m, tpm_exp_eof_24m]
+                  tpm_exp_eee_11m, tpm_exp_eee_23m, tpm_exp_eee_lp, tpm_exp_eof_12m, tpm_exp_eof_24m]
   cross_checks:
     - {a: policy_rate, b: x_policy_rate_bis, transform: level, tol: 0.05, label: "TPM fin de mes: BCCh vs BIS"}
     - {a: policy_rate, b: x_policy_rate_oecd, transform: level, tol: 0.30, label: "TPM: BCCh (fin de mes) vs OCDE (promedio)"}
@@ -628,6 +655,72 @@ analysis:
   # Tasa neutral real: SUPUESTO de calibración (1,0%). Se reemplazará por la estimación propia
   # (Holston-Laubach-Williams / modelo semiestructural, Paso 3b) y se contrastará con el rango que
   # publica el BCCh en su IPoM.
-  r_star_real: 1.0
+  # Tasa neutral real usada en las reglas de Taylor: "estimated" = promedio de las estimaciones propias
+  # (HLW, QPM, BVAR, EEE; Paso 3b). Un número fija un supuesto de calibración.
+  r_star_real: estimated
+  r_star_fallback: 1.0
   taylor: {a_pi: 0.5, a_y: 0.5, rho: 0.85}
+
+  # ---------------- Paso 3b: modelos (todos los supuestos explícitos) ----------------
+  covid_quarters: ["2020Q2", "2021Q4"]   # rango enmascarado en HLW/QPM/BVAR
+  rstar:                                  # Holston-Laubach-Williams adaptado (analysis/rstar.py)
+    start: "2002Q1"                       # TPM nominal desde agosto 2001
+    lambda_g: 0.05                        # SUPUESTO señal-ruido σ_g/σ_y* (sensibilidad: ×0,5 y ×2)
+    lambda_z: 0.03                        # SUPUESTO señal-ruido de z (sensibilidad: ×0,5 y ×2)
+    z_rho: 0.95                           # z revierte a 0: anclaje de economía abierta (con 1,0 r* no se identifica)
+    priors:                               # moda posterior: {parámetro: [media, desv]}
+      a1: [1.1, 0.2]
+      a2: [-0.25, 0.15]
+      a_r: [-0.10, 0.03]
+      b_pi: [0.6, 0.15]
+      b_y: [0.12, 0.05]
+      b_e: [0.03, 0.015]
+      s_ytilde: [0.6, 0.2]
+      s_ystar: [0.4, 0.15]
+  qpm:                                    # modelo semiestructural (analysis/qpm.py)
+    start: "2002Q1"
+    params: {}                            # sobrescribe la calibración por defecto de qpm.DEFAULT_PARAMS
+    param_priors: {r_ss: [1.0, 1.0], g_ss: [2.5, 1.0]}
+    shock_priors:                         # desviaciones (trimestrales; tasas en % anualizado)
+      e_ybar: [0.3, 0.1]
+      e_g: [0.1, 0.05]
+      e_yhat: [0.5, 0.2]
+      e_pi: [0.8, 0.3]
+      e_v: [2.0, 1.0]
+      e_i: [0.4, 0.2]
+      e_rbar: [0.1, 0.05]
+      e_z: [2.0, 1.0]
+      e_zbar: [1.0, 0.5]
+      e_dz: [0.2, 0.1]
+      e_rwbar: [0.1, 0.05]
+      e_rwgap: [0.5, 0.2]
+    horizon: 12
+  bvar:                                   # BVAR de estado estacionario de Villani (analysis/bvar.py)
+    start: "2002Q1"
+    lags: 4
+    lambda1: 0.2
+    lambda2: 0.5
+    lambda3: 1.0
+    delta: {tpm: 0.9, fed: 0.9, infl: 0.5}
+    steady_state:                         # prior de medias de largo plazo: [media, desv]
+      gdp: [2.0, 0.75]                    # crecimiento tendencial (% anual)
+      infl: [3.0, 0.25]                   # meta de inflación, con alta credibilidad
+      tpm: [4.0, 0.75]                    # neutral nominal ≈ r* 1% + meta 3%
+      copper: [0.0, 5.0]
+      reer: [0.0, 2.0]
+      fed: [3.0, 1.0]
+    horizon: 12
+  nowcast:                                # DFM de frecuencia mixta (analysis/nowcast.py)
+    start: "2004-01"
+    mask_months: ["2020-03", "2021-06"]
+    mask_quarters: ["2020Q1", "2021Q2"]
+    n_eval: 8
+    blocks:
+      imacec: [real]
+      imacec_nonmining: [real]
+      unemployment_rate: [real]
+      wages_real: [real]
+      copper_price: [fin]
+      stock_index: [fin]
+      usdclp: [fin]
   reaction_sample: ["2002Q1", "2019Q4"]   # post-nominalización de la TPM, pre-pandemia

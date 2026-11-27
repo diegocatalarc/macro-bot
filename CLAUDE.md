@@ -23,7 +23,7 @@ El usuario conversa en español.
 `uv run macro fetch CL` · `check CL` · `analyze CL` · `status CL` · `show CL <id> -n 12` · `bcch-search <texto> [--frequency MONTHLY|QUARTERLY|DAILY]`
 
 ## Estado (ver README → Hoja de ruta)
-Hecho: pasos 1, 2a, 2b, 3a. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
+Hecho: pasos 1, 2a, 2b, 3a, 3b. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
 
 ### Notas del Paso 2b (2026-11-27)
 - 41 de 62 indicadores vienen del BCCh; respaldos BIS/OCDE quedan detrás (con `scale: 0.001` en OCDE: millones → miles de millones).
@@ -32,6 +32,21 @@ Hecho: pasos 1, 2a, 2b, 3a. El almacén `data/warehouse.duckdb` no está version
 - Confirmado con BCCh: PIB s.a. 2026-Q3 −1,80% t/t (−2,15% a/a s.a.; −1,09% a/a serie original); consumo de gobierno 2026-Q1 +6,83% t/t (+6,6% era la diferencia log).
 - Función de reacción con expectativas usa EEE a 11 meses: la de 23 meses está anclada (σ≈0,12 pp en 2002–2019) y deja β_π sin identificar.
 
-## Próximo: Paso 3b — modelo semiestructural (QPM) con filtro de Kalman, r* (HLW), nowcast DFM, fan charts.
+### Notas del Paso 3b (2026-11-27) — módulos en `src/macro/analysis/`, cifras en `facts_models.py`
+- `kalman.py`: filtro/suavizador propio (datos faltantes, intercepto variable). Test contra statsmodels.
+- `rstar.py` (HLW adaptado): con z paseo aleatorio y MV, a_r→0 y r* no se identifica (r* final entre +2 y −9 según λ_z,
+  verosimilitud plana; crítica de Buncic 2022). Solución: moda posterior con priors (`analysis.rstar.priors`) y z AR(1) con
+  ρ=0,95 (anclaje de economía abierta). Se reporta la grilla de sensibilidad a λ_g/λ_z (`models.hlw.sensitivity`).
+- `qpm.py`: QPM BKL con expectativas racionales (solver Binder-Pesaran, verifica residuo y radio espectral). Separar inflación
+  subyacente (IPC sin volátiles) de un componente volátil AR(1) fue clave: sin eso el ruido de alimentos/energía se propagaba
+  como persistente y los fan charts explotaban. r_ss y g_ss se estiman (si se fijan, r̄ sigue al supuesto).
+- `bvar.py`: BVAR de estado estacionario de Villani (Gibbs). El BVAR en niveles (BGR 2010) se descartó: raíces ≈1 y la
+  inflación no volvía a la meta. Priors de largo plazo en `analysis.bvar.steady_state`.
+- `nowcast.py`: DFM de statsmodels con 2 bloques (real/financiero). Con un factor global el PIB no cargaba (≈−0,07).
+  RMSE pseudo fuera de muestra 0,21 vs AR(1) 1,12 (con el trimestre completo de IMACEC; sin datos del trimestre es ≈ arrastre).
+- `r_star_real: estimated` → las reglas de Taylor usan el promedio de HLW, QPM, BVAR y EEE.
+- `macro analyze CL` tarda ~90 s (la grilla HLW es lo más caro).
 
-## Después: Paso 4 — informe PDF (Quarto + Typst), ES y EN.
+## Próximo: Paso 4 — informe PDF (Quarto + Typst), ES y EN, desde `facts.json`.
+
+## Después: Paso 5 — narrativa con LLM y validador de cifras.

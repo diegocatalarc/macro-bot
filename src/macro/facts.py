@@ -22,6 +22,7 @@ from .analysis.dataset import quarterly_panel
 from .analysis.gaps import output_gap
 from .analysis.policy import TaylorParams, estimate_reaction, taylor_rules
 from .config import DATA_DIR, CountryConfig
+from .facts_models import add_structural
 from .quality import run_checks
 from .store import Store
 
@@ -76,7 +77,7 @@ def _table(df: pd.DataFrame, start: str | None = None, decimals: int = 2) -> dic
             **{c: [None if pd.isna(v) else float(v) for v in d[c]] for c in d.columns}}
 
 
-def build_facts(cfg: CountryConfig, store: Store, today: date | None = None) -> dict:
+def build_facts(cfg: CountryConfig, store: Store, today: date | None = None, run_models: bool = True) -> dict:
     today = today or date.today()
     c, meta, a = cfg.iso2, cfg.meta, cfg.analysis
     pi_star = float(meta["inflation_target"])
@@ -193,7 +194,7 @@ def build_facts(cfg: CountryConfig, store: Store, today: date | None = None) -> 
     m3 = ((cpi / cpi.shift(3)) ** 4 - 1) * 100
     p, v = _last(m3)
     fb.add("cpi_3m_saar", v, "%", p, "IPC, variación 3 meses anualizada (sin desestacionalizar)",
-           "CPI, 3-month annualised (not s.a.)", "BIS / INE")
+           "CPI, 3-month annualised (not s.a.)", _src(store, c, "cpi_index", suffix=" (INE)"))
 
     # ------------------------------------------------------------------ brecha de producto
     gap = output_gap(q["l_gdp"], a.get("hp_lambda", 1600))
@@ -204,6 +205,14 @@ def build_facts(cfg: CountryConfig, store: Store, today: date | None = None) -> 
            "Output gap, lowest estimate", "Cálculo propio")
     fb.add("output_gap_high", gap["high"].iloc[-1], "% del PIB potencial", p, "Brecha de producto, máximo entre métodos",
            "Output gap, highest estimate", "Cálculo propio")
+
+    # ------------------------------------------------------------------ modelos estructurales (Paso 3b)
+    struct_series, struct_models = {}, {}
+    r_star_est = None
+    if run_models and "rstar" in a:
+        from .analysis.structural import run_all
+
+        r_star_est, struct_series, struct_models = add_structural(fb, run_all(q, store, c, a), store, c, q, pi_star)
 
     # ------------------------------------------------------------------ política monetaria
     tpm_m = _monthly(store, c, "policy_rate")
@@ -216,10 +225,17 @@ def build_facts(cfg: CountryConfig, store: Store, today: date | None = None) -> 
     p, v = _last(real_m.dropna())
     fb.add("real_rate_expost", v, "%", p, "TPM real ex post (TPM menos inflación anual)",
            "Ex-post real policy rate (rate minus y/y inflation)", "Cálculo propio", 2)
-    r_star = float(a.get("r_star_real", 1.0))
-    fb.add("r_star", r_star, "%", "supuesto", "Tasa neutral real (supuesto de calibración)",
-           "Neutral real rate (calibration assumption)", "Supuesto", 2)
-    fb.add("neutral_nominal", r_star + pi_star, "%", "supuesto", "Tasa neutral nominal implícita",
+    if a.get("r_star_real") == "estimated" and r_star_est is not None:
+        r_star, r_star_kind = r_star_est, "estimación"
+        r_es, r_en = "Tasa neutral real usada en reglas (promedio de estimaciones propias)", \
+            "Neutral real rate used in rules (average of own estimates)"
+    else:
+        rv = a.get("r_star_real")
+        r_star = float(rv) if isinstance(rv, (int, float)) else float(a.get("r_star_fallback", 1.0))
+        r_star_kind = "supuesto"
+        r_es, r_en = "Tasa neutral real (supuesto de calibración)", "Neutral real rate (calibration assumption)"
+    fb.add("r_star", r_star, "%", r_star_kind, r_es, r_en, "Cálculo propio" if r_star_kind == "estimación" else "Supuesto", 2)
+    fb.add("neutral_nominal", r_star + pi_star, "%", r_star_kind, "Tasa neutral nominal implícita",
            "Implied neutral nominal rate", "Cálculo propio", 2)
     fb.add("policy_stance", real_m.dropna().iloc[-1] - r_star, "pp", p,
            "Orientación: TPM real ex post menos tasa neutral real",
@@ -348,6 +364,7 @@ def build_facts(cfg: CountryConfig, store: Store, today: date | None = None) -> 
             "growth_contributions": _table(contrib, "2015Q1") if contrib is not None else None,
             "inflation_policy_monthly": _table(infl_m.sort_index(), "2010-01"),
             "yield_curve_monthly": _table(curve_m.sort_index(), "2010-01"),
+            **struct_series,
         },
         "models": {
             "reaction_function": {"spec": "i_t = c + ρ i_{t-1} + (1-ρ)(β_π π_t + β_y x_t), OLS-HAC",
@@ -364,6 +381,7 @@ def build_facts(cfg: CountryConfig, store: Store, today: date | None = None) -> 
                 "gap_measure": "hp_1s (tiempo real)", "inflation_measure": desc,
                 "inflation_measure_sd_sample": round(sd, 2)}
                for key, (r, desc, sd) in rf_alt.items()},
+            **struct_models,
         },
         "quality": quality,
     }

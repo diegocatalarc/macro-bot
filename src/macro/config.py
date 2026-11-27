@@ -14,6 +14,11 @@ DATA_DIR = ROOT / "data"
 class SourceSpec:
     source: str
     key: str
+    # Agregación de datos de mayor frecuencia (p. ej. diarios BCCh) al período del indicador:
+    # "mean" (promedio) o "last" (último dato). Solo la usan fuentes que la soportan (bcch).
+    agg: str | None = None
+    # Factor multiplicativo para homogeneizar unidades entre fuentes (p. ej. 0.001: millones → miles de millones).
+    scale: float | None = None
 
 
 @dataclass(frozen=True)

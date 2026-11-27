@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import os
+from datetime import date
 
 import pandas as pd
 
@@ -99,7 +100,8 @@ class BCCh(Source):
             raise SourceError(f"bcch: error {d.get('Codigo')}: {d.get('Descripcion')}")
         return d
 
-    def fetch(self, key, freq, start=None):
+    def fetch(self, key, freq, start=None, agg: str = "mean"):
+        """Series diarias se agregan al período de `freq` con `agg` ("mean" o "last")."""
         params = {"function": "GetSeries", "timeseries": key}
         if start:
             params["firstdate"] = f"{start[:4]}-01-01"
@@ -107,15 +109,34 @@ class BCCh(Source):
             d = self.call(**params)
         except SourceError as e:
             raise SourceError(f"{e} ({key})") from None
-        obs = d["Series"]["Obs"]
-        dates = pd.to_datetime([o["indexDateString"] for o in obs], format="%d-%m-%Y")
-        vals = [o["value"] if o.get("statusCode") == "OK" else None for o in obs]
-        if freq == "M":
-            per = dates.strftime("%Y-%m")
-        elif freq == "Q":
-            per = [f"{d.year}-Q{d.quarter}" for d in dates]
-        elif freq == "D":
-            per = dates.strftime("%Y-%m-%d")
-        else:
-            per = dates.strftime("%Y")
-        return tidy(per, vals)
+        obs = d["Series"]["Obs"] or []
+        if not obs:
+            raise SourceError(f"bcch: serie sin observaciones ({key})")
+        return bcch_obs_to_frame(obs, freq, agg)
+
+
+def bcch_obs_to_frame(obs: list[dict], freq: str, agg: str = "mean", today: date | None = None) -> pd.DataFrame:
+    """Agrega observaciones BCCh a `freq`. Con agg="mean", el período en curso (incompleto) se descarta
+    para no publicar como mensual/trimestral un promedio parcial."""
+    if agg not in ("mean", "last"):
+        raise ValueError(f"agg desconocido: {agg}")
+    dates = pd.to_datetime([o["indexDateString"] for o in obs], format="%d-%m-%Y")
+    vals = pd.to_numeric([o["value"] if o.get("statusCode") == "OK" else None for o in obs], errors="coerce")
+    if freq == "M":
+        per = dates.strftime("%Y-%m")
+    elif freq == "Q":
+        per = pd.Index([f"{d.year}-Q{d.quarter}" for d in dates])
+    elif freq == "D":
+        per = dates.strftime("%Y-%m-%d")
+    else:
+        per = dates.strftime("%Y")
+    df = pd.DataFrame({"period": per, "value": vals}).dropna()
+    g = df.groupby("period", sort=True)["value"]
+    out = g.mean() if agg == "mean" else g.last()
+    if agg == "mean" and freq in ("M", "Q") and len(dates) and (dates.max() - dates.min()).days > 0:
+        today = today or date.today()
+        current = today.strftime("%Y-%m") if freq == "M" else f"{today.year}-Q{(today.month - 1) // 3 + 1}"
+        daily = len(df) > out.size  # solo si hay más de una observación por período (serie diaria)
+        if daily:
+            out = out[out.index < current]
+    return tidy(out.index, out.values)

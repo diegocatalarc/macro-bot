@@ -16,6 +16,9 @@ from ..store import Store
 MONTHLY_AVG = {
     "cpi_index": "cpi",
     "cpi_yoy": "infl_yoy",
+    "cpi_core_yoy": "infl_core_yoy",
+    "infl_exp_eee_11m": "infl_exp_11m",
+    "infl_exp_eee_23m": "infl_exp_23m",
     "policy_rate": "tpm",
     "usdclp": "usdclp",
     "reer": "reer",
@@ -29,6 +32,8 @@ MONTHLY_AVG = {
 
 QUARTERLY = {
     "gdp_real_sa": "gdp",
+    "gdp_real_nsa": "gdp_nsa",
+    "domestic_demand": "domestic_demand",
     "cons_private": "cons_private",
     "cons_government": "cons_government",
     "gfcf": "gfcf",
@@ -66,4 +71,6 @@ def quarterly_panel(store: Store, country: str) -> pd.DataFrame:
         df["infl_qoq_saar"] = df["l_cpi"].diff() * 4  # IPC no desestacionalizado: usar con cautela
     if {"tpm", "infl_yoy"} <= set(df.columns):
         df["real_rate_expost"] = df["tpm"] - df["infl_yoy"]
+    if {"tpm", "infl_exp_11m"} <= set(df.columns):
+        df["real_rate_exante"] = df["tpm"] - df["infl_exp_11m"]
     return df

@@ -23,15 +23,15 @@ El usuario conversa en español.
 `uv run macro fetch CL` · `check CL` · `analyze CL` · `status CL` · `show CL <id> -n 12` · `bcch-search <texto> [--frequency MONTHLY|QUARTERLY|DAILY]`
 
 ## Estado (ver README → Hoja de ruta)
-Hecho: pasos 1, 2a, 3a. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
+Hecho: pasos 1, 2a, 2b, 3a. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
 
-## Próximo: Paso 2b — BCCh
-1. Verificar credenciales: `uv run macro bcch-search IMACEC`.
-2. Buscar y verificar códigos para: IMACEC (desestacionalizado y original), PIB trimestral y componentes (cuentas nacionales),
-   IPC general, IPC SAE, IPC bienes/servicios, expectativas de inflación EEE (11 meses y 23 meses) y EOF,
-   Índice de Remuneraciones (nominal/real), TPM diaria, dólar observado, tasas BCP-2/5/10 y BCU-5/10, tasa interbancaria.
-3. Añadirlos a `CL.yaml` con `bcch` como fuente primaria; mantener respaldos públicos y añadir cross_checks BCCh vs BIS/OCDE.
-4. Confirmar con BCCh la caída del PIB 2026-Q3 (OCDE: −1,8% t/t, −2,1% a/a) y el salto del consumo de gobierno 2026-Q1 (+6,6% t/t).
-5. Actualizar `facts.py`: IPC SAE, tasa real ex ante con expectativas EEE, función de reacción con IPC SAE / expectativas.
+### Notas del Paso 2b (2026-11-27)
+- 41 de 62 indicadores vienen del BCCh; respaldos BIS/OCDE quedan detrás (con `scale: 0.001` en OCDE: millones → miles de millones).
+- Series diarias BCCh se agregan con `agg` (`last` para TPM y encuestas EOF; `mean` para dólar y bonos). Con `mean` se excluye el mes en curso (promedio parcial).
+- Subyacente: con la canasta 2023 el BCCh usa **IPC sin volátiles** (G073.IPCSV, desde 1998). El IPC SAE oficial INE empalmado solo parte en 2009-12.
+- Confirmado con BCCh: PIB s.a. 2026-Q3 −1,80% t/t (−2,15% a/a s.a.; −1,09% a/a serie original); consumo de gobierno 2026-Q1 +6,83% t/t (+6,6% era la diferencia log).
+- Función de reacción con expectativas usa EEE a 11 meses: la de 23 meses está anclada (σ≈0,12 pp en 2002–2019) y deja β_π sin identificar.
 
-## Después: Paso 3b — modelo semiestructural (QPM) con filtro de Kalman, r* (HLW), nowcast DFM, fan charts.
+## Próximo: Paso 3b — modelo semiestructural (QPM) con filtro de Kalman, r* (HLW), nowcast DFM, fan charts.
+
+## Después: Paso 4 — informe PDF (Quarto + Typst), ES y EN.

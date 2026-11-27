@@ -31,7 +31,10 @@ def fetch_indicator(cfg: CountryConfig, ind: Indicator, store: Store, vintage: d
         cls = REGISTRY[spec.source]
         client = clients.setdefault(spec.source, cls())
         try:
-            df = client.fetch(spec.key, ind.freq, start=cfg.start)
+            kw = {"agg": spec.agg} if spec.agg else {}
+            df = client.fetch(spec.key, ind.freq, start=cfg.start, **kw)
+            if spec.scale is not None:
+                df = df.assign(value=df["value"] * spec.scale)
             if df.empty:
                 raise SourceError(f"{spec.source}: serie vacía")
         except SourceError as e:

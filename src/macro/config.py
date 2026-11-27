@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+CONFIG_DIR = ROOT / "config" / "countries"
+DATA_DIR = ROOT / "data"
+
+
+@dataclass(frozen=True)
+class SourceSpec:
+    source: str
+    key: str
+
+
+@dataclass(frozen=True)
+class Indicator:
+    id: str
+    label_es: str
+    label_en: str
+    unit: str
+    freq: str  # A | Q | M
+    block: str
+    sources: list[SourceSpec] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class CountryConfig:
+    iso2: str
+    meta: dict
+    start: str
+    indicators: list[Indicator]
+
+    def indicator(self, ind_id: str) -> Indicator:
+        for i in self.indicators:
+            if i.id == ind_id:
+                return i
+        raise KeyError(ind_id)
+
+
+def load_country(iso2: str) -> CountryConfig:
+    path = CONFIG_DIR / f"{iso2.upper()}.yaml"
+    if not path.exists():
+        raise FileNotFoundError(f"No existe configuración para {iso2}: {path}")
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    inds = [
+        Indicator(**{**i, "sources": [SourceSpec(**s) for s in i["sources"]]})
+        for i in raw["indicators"]
+    ]
+    ids = [i.id for i in inds]
+    if len(ids) != len(set(ids)):
+        raise ValueError(f"IDs de indicador duplicados en {path}")
+    return CountryConfig(iso2=raw["country"]["iso2"], meta=raw["country"], start=raw.get("start", "1990-01"), indicators=inds)

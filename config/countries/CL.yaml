@@ -1,0 +1,202 @@
+# Catálogo de indicadores para Chile.
+# Cada indicador lista `sources` en orden de prioridad: se usa la primera que responda.
+# `bcch` (API BDE del Banco Central de Chile) requiere credenciales; si no están, se usa el respaldo público.
+country:
+  iso2: CL
+  iso3: CHL
+  name_es: Chile
+  name_en: Chile
+  currency: CLP
+  central_bank_es: Banco Central de Chile
+  central_bank_en: Central Bank of Chile
+  inflation_target: 3.0      # % anual, IPC, horizonte de 2 años
+  target_band: [2.0, 4.0]
+
+start: "1996-01"
+
+indicators:
+  # ---------------- Actividad ----------------
+  - id: gdp_real_sa
+    label_es: PIB real desestacionalizado
+    label_en: Real GDP, seasonally adjusted
+    unit: CLP millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.B1GQ._Z._Z._Z.XDC.L.N.T0101"}
+
+  - id: imacec
+    label_es: IMACEC (índice, desestacionalizado)
+    label_en: IMACEC monthly activity index (s.a.)
+    unit: índice 2018=100
+    freq: M
+    block: activity
+    sources:
+      - {source: bcch, key: "F032.IMC.IND.Z.Z.EP18.Z.Z.1.M"}   # verificar con `macro bcch-search IMACEC`
+
+  - id: unemployment_rate
+    label_es: Tasa de desempleo (desestacionalizada)
+    label_en: Unemployment rate (s.a.)
+    unit: "% fuerza laboral"
+    freq: M
+    block: labour
+    sources:
+      - {source: oecd, key: "OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/CHL.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M"}
+
+  # ---------------- Precios ----------------
+  - id: cpi_index
+    label_es: IPC (índice)
+    label_en: Consumer price index
+    unit: índice 2010=100
+    freq: M
+    block: prices
+    sources:
+      - {source: bis, key: "WS_LONG_CPI/M.CL.628"}
+
+  - id: cpi_yoy
+    label_es: Inflación IPC anual
+    label_en: CPI inflation, year-on-year
+    unit: "%"
+    freq: M
+    block: prices
+    sources:
+      - {source: bis, key: "WS_LONG_CPI/M.CL.771"}
+
+  # ---------------- Política monetaria y finanzas ----------------
+  - id: policy_rate
+    label_es: Tasa de Política Monetaria (TPM)
+    label_en: Monetary policy rate
+    unit: "%"
+    freq: M
+    block: monetary
+    sources:
+      - {source: bis, key: "WS_CBPOL/M.CL"}
+
+  - id: usdclp
+    label_es: Tipo de cambio CLP por USD (promedio mensual)
+    label_en: CLP per USD exchange rate (monthly average)
+    unit: CLP/USD
+    freq: M
+    block: external
+    sources:
+      - {source: bis, key: "WS_XRU/M.CL.CLP.A"}
+
+  - id: reer
+    label_es: Tipo de cambio real efectivo (amplio)
+    label_en: Real effective exchange rate (broad)
+    unit: índice 2020=100
+    freq: M
+    block: external
+    sources:
+      - {source: bis, key: "WS_EER/M.R.B.CL"}
+
+  - id: credit_gap
+    label_es: Brecha crédito/PIB (sector privado no financiero)
+    label_en: Credit-to-GDP gap (private non-financial sector)
+    unit: pp del PIB
+    freq: Q
+    block: financial
+    sources:
+      - {source: bis, key: "WS_CREDIT_GAP/Q.CL.P.A.C"}
+
+  - id: house_prices_real
+    label_es: Precios reales de vivienda
+    label_en: Real residential property prices
+    unit: índice 2010=100
+    freq: Q
+    block: financial
+    sources:
+      - {source: bis, key: "WS_SPP/Q.CL.R.628"}
+
+  # ---------------- Entorno externo ----------------
+  - id: copper_price
+    label_es: Precio del cobre (LME)
+    label_en: Copper price (LME)
+    unit: USD/tonelada
+    freq: M
+    block: global
+    sources:
+      - {source: fred, key: PCOPPUSDM}
+
+  - id: brent_price
+    label_es: Precio del petróleo Brent
+    label_en: Brent crude oil price
+    unit: USD/barril
+    freq: M
+    block: global
+    sources:
+      - {source: fred, key: POILBREUSDM}
+
+  - id: fed_funds
+    label_es: Tasa Fed Funds (EE.UU.)
+    label_en: US federal funds rate
+    unit: "%"
+    freq: M
+    block: global
+    sources:
+      - {source: fred, key: FEDFUNDS}
+
+  - id: us_10y
+    label_es: Bono del Tesoro EE.UU. a 10 años
+    label_en: US 10-year Treasury yield
+    unit: "%"
+    freq: M
+    block: global
+    sources:
+      - {source: fred, key: GS10}
+
+  # ---------------- FMI WEO (anual, con proyecciones) ----------------
+  - id: weo_gdp_growth
+    label_es: Crecimiento PIB real (FMI WEO)
+    label_en: Real GDP growth (IMF WEO)
+    unit: "%"
+    freq: A
+    block: projections
+    sources:
+      - {source: imf_weo, key: NGDP_RPCH/CHL}
+
+  - id: weo_inflation
+    label_es: Inflación promedio (FMI WEO)
+    label_en: Average inflation (IMF WEO)
+    unit: "%"
+    freq: A
+    block: projections
+    sources:
+      - {source: imf_weo, key: PCPIPCH/CHL}
+
+  - id: weo_current_account
+    label_es: Cuenta corriente (FMI WEO)
+    label_en: Current account balance (IMF WEO)
+    unit: "% del PIB"
+    freq: A
+    block: external
+    sources:
+      - {source: imf_weo, key: BCA_NGDPD/CHL}
+
+  - id: weo_gov_debt
+    label_es: Deuda bruta del Gobierno General (FMI WEO)
+    label_en: General government gross debt (IMF WEO)
+    unit: "% del PIB"
+    freq: A
+    block: fiscal
+    sources:
+      - {source: imf_weo, key: GGXWDG_NGDP/CHL}
+
+  - id: weo_gov_balance
+    label_es: Balance fiscal del Gobierno General (FMI WEO)
+    label_en: General government net lending/borrowing (IMF WEO)
+    unit: "% del PIB"
+    freq: A
+    block: fiscal
+    sources:
+      - {source: imf_weo, key: GGXCNL_NGDP/CHL}
+
+  # ---------------- Banco Mundial (estructural) ----------------
+  - id: gdp_pc_ppp
+    label_es: PIB per cápita (PPA, USD constantes 2021)
+    label_en: GDP per capita (PPP, constant 2021 USD)
+    unit: USD PPA
+    freq: A
+    block: structural
+    sources:
+      - {source: worldbank, key: NY.GDP.PCAP.PP.KD/CL}

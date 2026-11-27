@@ -1,0 +1,99 @@
+"""Adaptadores REST: FMI (WEO DataMapper), Banco Mundial, FRED y Banco Central de Chile."""
+
+from __future__ import annotations
+
+import io
+import os
+
+import pandas as pd
+
+from .base import Source, SourceError, tidy
+
+
+class IMF_WEO(Source):
+    """FMI World Economic Outlook vía DataMapper. key: 'INDICADOR/ISO3' (incluye proyecciones)."""
+
+    name = "imf_weo"
+    base = "https://www.imf.org/external/datamapper/api/v1"
+
+    def fetch(self, key, freq, start=None):
+        ind, iso3 = key.split("/")
+        d = self.get(f"{self.base}/{ind}/{iso3}").json()
+        vals = d.get("values", {}).get(ind, {}).get(iso3)
+        if not vals:
+            raise SourceError(f"imf_weo: sin datos para {key}")
+        df = tidy(vals.keys(), vals.values())
+        return df[df.period >= start[:4]] if start else df
+
+
+class WorldBank(Source):
+    """Banco Mundial API v2. key: 'INDICADOR/ISO2'."""
+
+    name = "worldbank"
+    base = "https://api.worldbank.org/v2"
+
+    def fetch(self, key, freq, start=None):
+        ind, iso2 = key.split("/")
+        d = self.get(f"{self.base}/country/{iso2}/indicator/{ind}",
+                     params={"format": "json", "per_page": 20000}).json()
+        if len(d) < 2 or not d[1]:
+            raise SourceError(f"worldbank: sin datos para {key}")
+        df = tidy((o["date"] for o in d[1]), (o["value"] for o in d[1]))
+        return df[df.period >= start[:4]] if start else df
+
+
+class FRED(Source):
+    """FRED (St. Louis Fed) vía descarga CSV pública. key: ID de serie."""
+
+    name = "fred"
+
+    def fetch(self, key, freq, start=None):
+        r = self.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": key})
+        df = pd.read_csv(io.StringIO(r.text))
+        date_col = df.columns[0]
+        dates = pd.to_datetime(df[date_col])
+        if freq == "M":
+            per = dates.dt.strftime("%Y-%m")
+        elif freq == "Q":
+            per = dates.dt.year.astype(str) + "-Q" + dates.dt.quarter.astype(str)
+        else:
+            per = dates.dt.strftime("%Y")
+        out = tidy(per, df[key])
+        return out[out.period >= start] if start else out
+
+
+class BCCh(Source):
+    """Banco Central de Chile — API BDE (SieteRestWS). Requiere registro gratuito en
+    https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/index.htm
+    Credenciales por variables de entorno BCCH_USER / BCCH_PASS (archivo .env, nunca en git).
+    key: código de serie BDE, p.ej. 'F032.IMC.IND.Z.Z.EP18.Z.Z.0.M'."""
+
+    name = "bcch"
+    base = "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx"
+
+    @staticmethod
+    def available() -> bool:
+        return bool(os.getenv("BCCH_USER") and os.getenv("BCCH_PASS"))
+
+    def fetch(self, key, freq, start=None):
+        if not self.available():
+            raise SourceError("bcch: faltan credenciales BCCH_USER/BCCH_PASS")
+        params = {"user": os.environ["BCCH_USER"], "pass": os.environ["BCCH_PASS"],
+                  "function": "GetSeries", "timeseries": key}
+        if start:
+            params["firstdate"] = f"{start[:4]}-01-01"
+        d = self.get(self.base, params=params).json()
+        if d.get("Codigo") != 0:
+            raise SourceError(f"bcch: {d.get('Descripcion')} ({key})")
+        obs = d["Series"]["Obs"]
+        dates = pd.to_datetime([o["indexDateString"] for o in obs], format="%d-%m-%Y")
+        vals = [o["value"] if o.get("statusCode") == "OK" else None for o in obs]
+        if freq == "M":
+            per = dates.strftime("%Y-%m")
+        elif freq == "Q":
+            per = [f"{d.year}-Q{d.quarter}" for d in dates]
+        elif freq == "D":
+            per = dates.strftime("%Y-%m-%d")
+        else:
+            per = dates.strftime("%Y")
+        return tidy(per, vals)

@@ -1,0 +1,53 @@
+"""Informe: trazabilidad de cifras y generación independiente por idioma."""
+
+import json
+
+import pytest
+
+from macro.config import DATA_DIR
+from macro.report.fmt import Fmt, validate_text
+
+FACTS = DATA_DIR / "facts" / "CL_latest.json"
+
+
+def test_format_by_language():
+    facts = {"x": {"value": -1234.56, "unit": "%", "decimals": 2, "period": "2026Q3"}}
+    es, en = Fmt(facts, "es"), Fmt(facts, "en")
+    assert es.v("x", decimals=2) == "−1.234,56%" and en.v("x", decimals=2) == "−1,234.56%"
+    assert es.period("x") == "tercer trimestre de 2026" and en.period("x") == "third quarter of 2026"
+
+
+def test_validator_rejects_invented_numbers():
+    f = Fmt({"cpi": {"value": 4.5, "unit": "%", "decimals": 1, "period": "2026-10"}}, "es")
+    ok = f"La inflación fue {f.v('cpi')} y la EEE a 23 meses (Villani, 2009)."
+    assert validate_text(ok, f) == []
+    assert validate_text(ok + " El PIB creció 2,3%.", f) == ["2,3%."]
+    # una cifra emitida no "blanquea" dígitos dentro de otro número
+    f.literal("2")
+    assert validate_text("año 2017 con 2 casos", f) == ["2017"]
+
+
+@pytest.mark.skipif(not FACTS.exists(), reason="requiere `macro analyze CL`")
+@pytest.mark.parametrize("lang", ["es", "en"])
+def test_payload_numbers_all_traceable(lang):
+    from macro.report.build import build_payload
+
+    facts = json.loads(FACTS.read_text())
+    payload, f = build_payload(facts, lang)   # lanza NumberValidationError si hay cifras sin origen
+    assert f.used_ids <= set(facts["facts"]) | {"—"}
+    assert len(payload["sections"]) >= 6
+
+
+@pytest.mark.skipif(not FACTS.exists(), reason="requiere `macro analyze CL`")
+def test_languages_are_written_separately():
+    from macro.report.build import build_payload
+
+    facts = json.loads(FACTS.read_text())
+    es, _ = build_payload(facts, "es")
+    en, _ = build_payload(facts, "en")
+    assert es["title"] != en["title"]
+    assert "4,5%" in " ".join(es["summary"]) or "," in " ".join(es["summary"])
+    # mismas cifras, distinta redacción: ningún párrafo idéntico entre idiomas
+    pes = {p for s in es["sections"] for p in s["paragraphs"]}
+    pen = {p for s in en["sections"] for p in s["paragraphs"]}
+    assert not pes & pen

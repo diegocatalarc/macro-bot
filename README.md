@@ -24,6 +24,7 @@ uv run macro check CL       # controles de calidad → data/quality/
 uv run macro analyze CL     # análisis → data/facts/CL_latest.json
 uv run macro status CL      # inventario del almacén
 uv run macro show CL cpi_yoy -n 12
+uv run macro report CL      # PDF en reports/ (es y en)
 uv run pytest
 ```
 
@@ -50,7 +51,7 @@ activar el uso de la API en https://si3.bcentral.cl/Siete/ES/Siete/API). Respald
 - [x] 2b. Series del BCCh (IMACEC, PIB y componentes, IPC sin volátiles/SAE, expectativas EEE/EOF, remuneraciones, TPM, dólar, BCP/BCU, interbancaria) con respaldos públicos y contrastes BCCh vs BIS/OCDE
 - [x] 3a. Brecha de producto, reglas de Taylor, función de reacción, `facts.json`
 - [x] 3b. Modelo semiestructural (QPM) con filtro de Kalman, tasa neutral (HLW), nowcasting (DFM), fan charts (BVAR de estado estacionario)
-- [ ] 4. Informe PDF (Quarto + Typst), ES y EN
+- [x] 4. Informe PDF (Typst), ES y EN generados por separado desde `facts.json`, con validador de cifras
 - [ ] 5. Narrativa con LLM y validador de cifras
 - [ ] 6. Web (Astro + Observable Plot)
 - [ ] 7. Multi-país y automatización

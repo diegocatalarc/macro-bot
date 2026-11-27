@@ -8,3 +8,4 @@ data/*.duckdb.wal
 *.bundle
 data/facts/
 data/quality/
+reports/build/

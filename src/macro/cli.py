@@ -104,6 +104,26 @@ def analyze(country: str = typer.Argument("CL")) -> None:
     console.print(f"→ {path}")
 
 
+@app.command()
+def report(country: str = typer.Argument("CL"),
+           lang: str = typer.Option("es,en", "--lang", help="Idiomas separados por coma")) -> None:
+    """Genera el informe PDF por idioma desde data/facts/<país>_latest.json (correr `analyze` antes)."""
+    import json
+
+    from .config import DATA_DIR
+    from .report.build import build_report
+
+    cfg = load_country(country)
+    path = DATA_DIR / "facts" / f"{cfg.iso2}_latest.json"
+    if not path.exists():
+        raise typer.Exit("No hay facts.json: ejecuta `macro analyze` primero.")
+    facts = json.loads(path.read_text())
+    for lg in [x.strip() for x in lang.split(",") if x.strip()]:
+        with console.status(f"Generando informe ({lg})…"):
+            pdf = build_report(cfg, facts, lg)
+        console.print(f"[green]{lg}[/] → {pdf}")
+
+
 @app.command("bcch-search")
 def bcch_search(text: str, frequency: str = "MONTHLY") -> None:
     """Busca códigos de series en la API BDE del Banco Central de Chile (requiere credenciales)."""

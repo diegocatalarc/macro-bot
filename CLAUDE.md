@@ -20,10 +20,10 @@ El usuario conversa en español.
 - Tests: `uv run pytest`. Mantenerlos en verde antes de cada commit.
 
 ## Comandos
-`uv run macro fetch CL` · `check CL` · `analyze CL` · `status CL` · `show CL <id> -n 12` · `bcch-search <texto> [--frequency MONTHLY|QUARTERLY|DAILY]`
+`uv run macro fetch CL` · `check CL` · `analyze CL` · `report CL [--lang es,en]` · `status CL` · `show CL <id> -n 12` · `bcch-search <texto> [--frequency MONTHLY|QUARTERLY|DAILY]`
 
 ## Estado (ver README → Hoja de ruta)
-Hecho: pasos 1, 2a, 2b, 3a, 3b. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
+Hecho: pasos 1, 2a, 2b, 3a, 3b, 4. El almacén `data/warehouse.duckdb` no está versionado: correr `macro fetch CL` en una sesión nueva.
 
 ### Notas del Paso 2b (2026-11-27)
 - 41 de 62 indicadores vienen del BCCh; respaldos BIS/OCDE quedan detrás (con `scale: 0.001` en OCDE: millones → miles de millones).
@@ -47,6 +47,16 @@ Hecho: pasos 1, 2a, 2b, 3a, 3b. El almacén `data/warehouse.duckdb` no está ver
 - `r_star_real: estimated` → las reglas de Taylor usan el promedio de HLW, QPM, BVAR y EEE.
 - `macro analyze CL` tarda ~90 s (la grilla HLW es lo más caro).
 
-## Próximo: Paso 4 — informe PDF (Quarto + Typst), ES y EN, desde `facts.json`.
+### Notas del Paso 4 (2026-11-27) — `src/macro/report/`
+- Typst vía el paquete PyPI `typst` (sin Quarto: no está instalado y solo envolvería a Typst). Fuente Inter.
+- `narrative_es.py` / `narrative_en.py`: redacción independiente por idioma (guías en `report/style/`). Las frases
+  cualitativas (anclada, neutral, lideraron la caída…) se deciden con umbrales sobre los datos, nunca fijas.
+- `fmt.py`: toda cifra del texto pasa por `Fmt` (formato por idioma); `validate_text` rechaza cualquier dígito no
+  emitido por `Fmt` salvo números definicionales (horizontes "23 meses", "68%", años de citas). Si falla, no hay PDF.
+- `charts.py`: paleta dataviz validada (modo claro), etiquetas directas + leyenda; datos desde `facts.json["series"]`.
+- `templates/report.typ`: solo maquetación; el contenido llega como JSON (`sys.inputs.payload`).
+- Salida: `reports/<país>_<vintage>_<lang>.pdf` (intermedios en `reports/build/`, ignorados).
 
-## Después: Paso 5 — narrativa con LLM y validador de cifras.
+## Próximo: Paso 5 — narrativa con LLM (sobre la base de reglas actual) y validador de cifras ya existente.
+
+## Después: Paso 6 — web (Astro + Observable Plot).

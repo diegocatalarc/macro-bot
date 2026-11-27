@@ -189,7 +189,10 @@ def build_facts(cfg: CountryConfig, store: Store, today: date | None = None, run
         fb.add("infl_exp_23m_vs_target", v - pi_star, "pp", p,
                "Expectativa a 23 meses (EEE): desvío respecto de la meta",
                "23-month expectations (EEE): deviation from target", _src(store, c, "infl_exp_eee_23m"), 2)
-    fb.add("inflation_target", pi_star, "%", "—", "Meta de inflación", "Inflation target", "BCCh", 1)
+    fb.add("inflation_target", pi_star, "%", "—", "Meta de inflación", "Inflation target", "BCCh", 0)
+    band = meta.get("target_band", [pi_star - 1, pi_star + 1])
+    fb.add("target_band_low", band[0], "%", "—", "Rango de tolerancia: límite inferior", "Tolerance range: lower bound", "BCCh", 0)
+    fb.add("target_band_high", band[1], "%", "—", "Rango de tolerancia: límite superior", "Tolerance range: upper bound", "BCCh", 0)
     cpi = _monthly(store, c, "cpi_index")
     m3 = ((cpi / cpi.shift(3)) ** 4 - 1) * 100
     p, v = _last(m3)
@@ -347,6 +350,22 @@ def build_facts(cfg: CountryConfig, store: Store, today: date | None = None, run
     curve_m["tpm"] = tpm_m
     infl_m["target"], infl_m["band_low"], infl_m["band_high"] = pi_star, *meta.get("target_band", [pi_star - 1, pi_star + 1])
 
+    # tablas mensuales para gráficos (variaciones a/a calculadas aquí: una sola definición para ES y EN)
+    def yoy_m(ind):
+        x = _monthly(store, c, ind)
+        return _yoy(x, 12) if len(x) else None
+    prices_m = pd.DataFrame({"cpi_yoy": infl, "cpi_core_yoy": core, "cpi_sae_yoy": yoy_m("cpi_sae_index"),
+                             "goods_core_yoy": yoy_m("cpi_goods_core_index"),
+                             "services_core_yoy": yoy_m("cpi_services_core_index"),
+                             "volatile_yoy": yoy_m("cpi_volatile_index")})
+    activity_m = pd.DataFrame({"imacec_yoy": yoy_m("imacec_nsa"), "imacec_nonmining_yoy": yoy_m("imacec_nonmining"),
+                               "imacec_sa": _monthly(store, c, "imacec"),
+                               "imacec_nonmining_sa": _monthly(store, c, "imacec_nonmining")})
+    labour_m = pd.DataFrame({"unemployment": un, "wages_real_yoy": yoy_m("wages_real"),
+                             "wages_nominal_yoy": yoy_m("wages_nominal")})
+    external_m = pd.DataFrame({"usdclp": _monthly(store, c, "usdclp"), "copper": _monthly(store, c, "copper_price"),
+                               "reer": _monthly(store, c, "reer")})
+
     return {
         "meta": {
             "country": c, "name_es": meta["name_es"], "name_en": meta["name_en"],
@@ -364,6 +383,10 @@ def build_facts(cfg: CountryConfig, store: Store, today: date | None = None, run
             "growth_contributions": _table(contrib, "2015Q1") if contrib is not None else None,
             "inflation_policy_monthly": _table(infl_m.sort_index(), "2010-01"),
             "yield_curve_monthly": _table(curve_m.sort_index(), "2010-01"),
+            "prices_monthly": _table(prices_m.sort_index(), "2015-01"),
+            "activity_monthly": _table(activity_m.sort_index(), "2015-01"),
+            "labour_monthly": _table(labour_m.sort_index(), "2015-01"),
+            "external_monthly": _table(external_m.sort_index(), "2015-01"),
             **struct_series,
         },
         "models": {

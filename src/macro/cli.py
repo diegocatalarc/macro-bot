@@ -114,6 +114,8 @@ def bcch_search(text: str, frequency: str = "MONTHLY") -> None:
     c = BCCh()
     d = c.get(c.base, params={"user": os.environ["BCCH_USER"], "pass": os.environ["BCCH_PASS"],
                               "function": "SearchSeries", "frequency": frequency}).json()
+    if d.get("Codigo") != 0:
+        raise typer.Exit(f"BCCh respondió error {d.get('Codigo')}: {d.get('Descripcion')}")
     for s in d.get("SeriesInfos", []):
         if text.lower() in (s.get("spanishTitle", "") + s.get("englishTitle", "")).lower():
             console.print(f"{s['seriesId']}  |  {s['spanishTitle']}  |  {s['lastObservation']}")

@@ -109,13 +109,14 @@ def bcch_search(text: str, frequency: str = "MONTHLY") -> None:
     """Busca códigos de series en la API BDE del Banco Central de Chile (requiere credenciales)."""
     from .sources.others import BCCh
 
+    from .sources.base import SourceError
+
     if not BCCh.available():
-        raise typer.Exit("Faltan BCCH_USER / BCCH_PASS en .env")
-    c = BCCh()
-    d = c.get(c.base, params={"user": os.environ["BCCH_USER"], "pass": os.environ["BCCH_PASS"],
-                              "function": "SearchSeries", "frequency": frequency}).json()
-    if d.get("Codigo") != 0:
-        raise typer.Exit(f"BCCh respondió error {d.get('Codigo')}: {d.get('Descripcion')}")
+        raise typer.Exit("Faltan credenciales BCCh: BCCH_TOKEN (o BCCH_USER / BCCH_PASS) en entorno o .env")
+    try:
+        d = BCCh().call(function="SearchSeries", frequency=frequency)
+    except SourceError as e:
+        raise typer.Exit(str(e)) from None
     for s in d.get("SeriesInfos", []):
         if text.lower() in (s.get("spanishTitle", "") + s.get("englishTitle", "")).lower():
             console.print(f"{s['seriesId']}  |  {s['spanishTitle']}  |  {s['lastObservation']}")

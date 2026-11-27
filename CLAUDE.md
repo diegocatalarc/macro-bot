@@ -8,7 +8,7 @@ El usuario conversa en español.
 
 ## Reglas
 - Toda cifra en textos debe venir de `data/facts/<país>_latest.json` (ids estables). Nada inventado.
-- Credenciales BCCh solo vía variables de entorno `BCCH_USER` / `BCCH_PASS` o `.env` (ignorado). Nunca pedirlas en el chat ni escribirlas en archivos versionados.
+- Credenciales BCCh solo vía variable de entorno `BCCH_TOKEN` (API Key Token; respaldo `BCCH_USER` / `BCCH_PASS`) o `.env` (ignorado). Nunca pedirlas en el chat ni escribirlas en archivos versionados.
 - No poner códigos de series BCCh de memoria: verificarlos con `uv run macro bcch-search <texto>` antes de añadirlos a `config/countries/CL.yaml`.
 - Fuentes de respaldo públicas se mantienen en `sources:` detrás de `bcch` (orden = prioridad).
 - Tests: `uv run pytest`. Mantenerlos en verde antes de cada commit.

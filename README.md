@@ -27,8 +27,10 @@ uv run macro show CL cpi_yoy -n 12
 uv run pytest
 ```
 
-Credenciales del Banco Central de Chile (API BDE, registro gratuito): variables de entorno
-`BCCH_USER` y `BCCH_PASS`, o archivo `.env` local (ignorado por git). Sin ellas se usan las fuentes públicas.
+Credenciales del Banco Central de Chile (API BDE, registro gratuito): API Key Token
+en la variable de entorno `BCCH_TOKEN` (BDE → "Mi Cuenta" → "Apikey Token"; vence al año; antes hay que
+activar el uso de la API en https://si3.bcentral.cl/Siete/ES/Siete/API). Respaldo para usuarios antiguos:
+`BCCH_USER` y `BCCH_PASS`. También sirve un archivo `.env` local (ignorado por git). Sin ellas se usan las fuentes públicas.
 
 ## Estructura
 

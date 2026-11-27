@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import os
 
 import pandas as pd
@@ -65,7 +66,9 @@ class FRED(Source):
 class BCCh(Source):
     """Banco Central de Chile — API BDE (SieteRestWS). Requiere registro gratuito en
     https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/index.htm
-    Credenciales por variables de entorno BCCH_USER / BCCH_PASS (archivo .env, nunca en git).
+    Autenticación: API Key Token (BDE → "Mi Cuenta" → "Apikey Token", vence al año) en la
+    variable de entorno BCCH_TOKEN (preferida). Como respaldo, BCCH_USER / BCCH_PASS para
+    usuarios antiguos. Siempre vía entorno o archivo .env, nunca en git.
     key: código de serie BDE, p.ej. 'F032.IMC.IND.Z.Z.EP18.Z.Z.0.M'."""
 
     name = "bcch"
@@ -73,18 +76,37 @@ class BCCh(Source):
 
     @staticmethod
     def available() -> bool:
-        return bool(os.getenv("BCCH_USER") and os.getenv("BCCH_PASS"))
+        return bool(os.getenv("BCCH_TOKEN") or (os.getenv("BCCH_USER") and os.getenv("BCCH_PASS")))
+
+    @staticmethod
+    def auth_params() -> dict[str, str]:
+        """Parámetros de autenticación: token si existe; si no, usuario/contraseña."""
+        if os.getenv("BCCH_TOKEN"):
+            return {"token": os.environ["BCCH_TOKEN"]}
+        if os.getenv("BCCH_USER") and os.getenv("BCCH_PASS"):
+            return {"user": os.environ["BCCH_USER"], "pass": os.environ["BCCH_PASS"]}
+        raise SourceError("bcch: faltan credenciales (BCCH_TOKEN, o BCCH_USER/BCCH_PASS)")
+
+    def call(self, **params) -> dict:
+        """Llamada a la API REST; lanza SourceError si BCCh devuelve Codigo != 0."""
+        raw = self.get(self.base, params={**self.auth_params(), **params}).content
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:  # la API a veces responde en Latin-1
+            text = raw.decode("latin-1")
+        d = json.loads(text)
+        if d.get("Codigo") != 0:
+            raise SourceError(f"bcch: error {d.get('Codigo')}: {d.get('Descripcion')}")
+        return d
 
     def fetch(self, key, freq, start=None):
-        if not self.available():
-            raise SourceError("bcch: faltan credenciales BCCH_USER/BCCH_PASS")
-        params = {"user": os.environ["BCCH_USER"], "pass": os.environ["BCCH_PASS"],
-                  "function": "GetSeries", "timeseries": key}
+        params = {"function": "GetSeries", "timeseries": key}
         if start:
             params["firstdate"] = f"{start[:4]}-01-01"
-        d = self.get(self.base, params=params).json()
-        if d.get("Codigo") != 0:
-            raise SourceError(f"bcch: {d.get('Descripcion')} ({key})")
+        try:
+            d = self.call(**params)
+        except SourceError as e:
+            raise SourceError(f"{e} ({key})") from None
         obs = d["Series"]["Obs"]
         dates = pd.to_datetime([o["indexDateString"] for o in obs], format="%d-%m-%Y")
         vals = [o["value"] if o.get("statusCode") == "OK" else None for o in obs]

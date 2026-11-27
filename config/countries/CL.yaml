@@ -145,6 +145,127 @@ indicators:
     sources:
       - {source: fred, key: GS10}
 
+
+  # ---------------- PIB por componentes del gasto (OCDE, volumen encadenado, s.a.) ----------------
+  - id: cons_private
+    label_es: Consumo privado (hogares e IPSFL)
+    label_en: Private consumption (households & NPISH)
+    unit: CLP millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1M.S1.P3._Z._Z._T.XDC.L.N.T0102"}
+
+  - id: cons_government
+    label_es: Consumo de gobierno
+    label_en: Government consumption
+    unit: CLP millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S13.S1.P3._Z._Z._T.XDC.L.N.T0102"}
+
+  - id: gfcf
+    label_es: Formación bruta de capital fijo
+    label_en: Gross fixed capital formation
+    unit: CLP millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P51G._Z._T._Z.XDC.L.N.T0102"}
+
+  - id: gfcf_machinery
+    label_es: Inversión en maquinaria y equipo
+    label_en: Investment in machinery & equipment
+    unit: CLP millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P51G.N11MG._T._Z.XDC.L.N.T0102"}
+
+  - id: gfcf_construction
+    label_es: Inversión en construcción
+    label_en: Investment in construction
+    unit: CLP millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P51G.N112G._T._Z.XDC.L.N.T0102"}
+
+  - id: exports
+    label_es: Exportaciones de bienes y servicios
+    label_en: Exports of goods & services
+    unit: CLP millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P6._Z._Z._Z.XDC.L.N.T0102"}
+
+  - id: imports
+    label_es: Importaciones de bienes y servicios
+    label_en: Imports of goods & services
+    unit: CLP millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P7._Z._Z._Z.XDC.L.N.T0102"}
+
+  # ---------------- Mercados financieros (OCDE) ----------------
+  - id: interbank_3m
+    label_es: Tasa interbancaria a 3 meses
+    label_en: 3-month interbank rate
+    unit: "%"
+    freq: M
+    block: financial
+    sources:
+      - {source: oecd, key: "OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHL.M.IR3TIB.PA._Z._Z._Z._Z.N"}
+
+  - id: bond_10y
+    label_es: Tasa de bono de largo plazo (10 años, CLP)
+    label_en: Long-term government bond yield (10y, CLP)
+    unit: "%"
+    freq: M
+    block: financial
+    sources:
+      - {source: oecd, key: "OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHL.M.IRLT.PA._Z._Z._Z._Z.N"}
+
+  - id: stock_index
+    label_es: Índice bursátil (IPSA, OCDE)
+    label_en: Share price index
+    unit: "índice 2015=100"
+    freq: M
+    block: financial
+    sources:
+      - {source: oecd, key: "OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHL.M.SHARE.IX._Z._Z._Z._Z.N"}
+
+  # ---------------- Series de contraste (solo para controles de calidad) ----------------
+  - id: x_policy_rate_oecd
+    label_es: TPM según OCDE (contraste)
+    label_en: Policy rate per OECD (cross-check)
+    unit: "%"
+    freq: M
+    block: check
+    sources:
+      - {source: oecd, key: "OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHL.M.IRSTCI.PA._Z._Z._Z._Z.N"}
+
+  - id: x_usdclp_oecd
+    label_es: Tipo de cambio según OCDE (contraste)
+    label_en: Exchange rate per OECD (cross-check)
+    unit: CLP/USD
+    freq: M
+    block: check
+    sources:
+      - {source: oecd, key: "OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHL.M.CC.XDC_USD._Z._Z._Z._Z.N"}
+
+  - id: x_gdp_growth_wb
+    label_es: Crecimiento PIB según Banco Mundial (contraste)
+    label_en: GDP growth per World Bank (cross-check)
+    unit: "%"
+    freq: A
+    block: check
+    sources:
+      - {source: worldbank, key: NY.GDP.MKTP.KD.ZG/CL}
+
   # ---------------- FMI WEO (anual, con proyecciones) ----------------
   - id: weo_gdp_growth
     label_es: Crecimiento PIB real (FMI WEO)
@@ -200,3 +321,17 @@ indicators:
     block: structural
     sources:
       - {source: worldbank, key: NY.GDP.PCAP.PP.KD/CL}
+
+# ---------------- Controles de calidad ----------------
+# max_lag: atraso máximo aceptable del último dato (en períodos de la frecuencia)
+quality:
+  max_lag: {M: 3, Q: 2, A: 2}
+  outlier_z: 4.0           # z-score robusto (MAD) sobre variaciones
+  # tasas administradas (se mueven en escalones): el test de atípicos no aplica
+  skip_outliers: [policy_rate, x_policy_rate_oecd, fed_funds]
+  cross_checks:
+    - {a: policy_rate, b: x_policy_rate_oecd, transform: level, tol: 0.30, label: "TPM: BIS (fin de mes) vs OCDE (promedio)"}
+    - {a: usdclp, b: x_usdclp_oecd, transform: level_pct, tol: 1.0, label: "USD/CLP: BIS vs OCDE"}
+    - {a: gdp_real_sa, b: x_gdp_growth_wb, transform: annual_growth, tol: 0.3, label: "Crecimiento anual PIB: OCDE vs Banco Mundial"}
+    - {a: gdp_real_sa, b: weo_gdp_growth, transform: annual_growth, tol: 0.3, label: "Crecimiento anual PIB: OCDE vs FMI"}
+    - {a: cpi_index, b: cpi_yoy, transform: yoy_vs_level, tol: 0.05, label: "Inflación: índice vs variación publicada (BIS)"}

@@ -33,6 +33,7 @@ class CountryConfig:
     meta: dict
     start: str
     indicators: list[Indicator]
+    quality: dict = field(default_factory=dict)
 
     def indicator(self, ind_id: str) -> Indicator:
         for i in self.indicators:
@@ -53,4 +54,5 @@ def load_country(iso2: str) -> CountryConfig:
     ids = [i.id for i in inds]
     if len(ids) != len(set(ids)):
         raise ValueError(f"IDs de indicador duplicados en {path}")
-    return CountryConfig(iso2=raw["country"]["iso2"], meta=raw["country"], start=raw.get("start", "1990-01"), indicators=inds)
+    return CountryConfig(iso2=raw["country"]["iso2"], meta=raw["country"], start=raw.get("start", "1990-01"), indicators=inds,
+                         quality=raw.get("quality", {}))

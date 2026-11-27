@@ -1,0 +1,704 @@
+{
+  "country": "CL",
+  "date": "2026-11-27",
+  "summary": {
+    "ok": 93,
+    "warn": 5,
+    "fail": 1
+  },
+  "checks": [
+    {
+      "kind": "staleness",
+      "target": "gdp_real_sa",
+      "status": "ok",
+      "detail": "último dato 2026-Q3 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "gdp_real_sa",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "gdp_real_sa",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 4 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "imacec",
+      "status": "fail",
+      "detail": "sin datos en el almacén",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "unemployment_rate",
+      "status": "ok",
+      "detail": "último dato 2026-08 (atraso 3 períodos, máx. 3)",
+      "value": 3.0
+    },
+    {
+      "kind": "gaps",
+      "target": "unemployment_rate",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "unemployment_rate",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "cpi_index",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "cpi_index",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "cpi_index",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "cpi_yoy",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "cpi_yoy",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "cpi_yoy",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "policy_rate",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "policy_rate",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "staleness",
+      "target": "usdclp",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "usdclp",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "usdclp",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "reer",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "reer",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "reer",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "credit_gap",
+      "status": "warn",
+      "detail": "último dato 2026-Q1 (atraso 3 períodos, máx. 2)",
+      "value": 3.0
+    },
+    {
+      "kind": "gaps",
+      "target": "credit_gap",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "credit_gap",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 4 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "house_prices_real",
+      "status": "ok",
+      "detail": "último dato 2026-Q2 (atraso 2 períodos, máx. 2)",
+      "value": 2.0
+    },
+    {
+      "kind": "gaps",
+      "target": "house_prices_real",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "house_prices_real",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 4 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "copper_price",
+      "status": "ok",
+      "detail": "último dato 2026-09 (atraso 2 períodos, máx. 3)",
+      "value": 2.0
+    },
+    {
+      "kind": "gaps",
+      "target": "copper_price",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "copper_price",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "brent_price",
+      "status": "ok",
+      "detail": "último dato 2026-09 (atraso 2 períodos, máx. 3)",
+      "value": 2.0
+    },
+    {
+      "kind": "gaps",
+      "target": "brent_price",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "brent_price",
+      "status": "warn",
+      "detail": "2026-03: variación +35.92% (z robusto +4.2)",
+      "value": 4.1916251722011975
+    },
+    {
+      "kind": "staleness",
+      "target": "fed_funds",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "fed_funds",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "staleness",
+      "target": "us_10y",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "us_10y",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "us_10y",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "cons_private",
+      "status": "ok",
+      "detail": "último dato 2026-Q3 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "cons_private",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "cons_private",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 4 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "cons_government",
+      "status": "ok",
+      "detail": "último dato 2026-Q3 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "cons_government",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "cons_government",
+      "status": "warn",
+      "detail": "2026-Q1: variación +6.60% (z robusto +5.6)",
+      "value": 5.61188873503546
+    },
+    {
+      "kind": "staleness",
+      "target": "gfcf",
+      "status": "ok",
+      "detail": "último dato 2026-Q3 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "gfcf",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "gfcf",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 4 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "gfcf_machinery",
+      "status": "ok",
+      "detail": "último dato 2026-Q3 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "gfcf_machinery",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "gfcf_machinery",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 4 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "gfcf_construction",
+      "status": "ok",
+      "detail": "último dato 2026-Q3 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "gfcf_construction",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "gfcf_construction",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 4 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "exports",
+      "status": "ok",
+      "detail": "último dato 2026-Q3 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "exports",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "exports",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 4 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "imports",
+      "status": "ok",
+      "detail": "último dato 2026-Q3 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "imports",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "imports",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 4 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "interbank_3m",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "interbank_3m",
+      "status": "warn",
+      "detail": "19 período(s) faltante(s)",
+      "value": 19.0
+    },
+    {
+      "kind": "outlier",
+      "target": "interbank_3m",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "bond_10y",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "bond_10y",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "bond_10y",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "stock_index",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "stock_index",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "stock_index",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "x_policy_rate_oecd",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "x_policy_rate_oecd",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "staleness",
+      "target": "x_usdclp_oecd",
+      "status": "ok",
+      "detail": "último dato 2026-10 (atraso 1 períodos, máx. 3)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "x_usdclp_oecd",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "x_usdclp_oecd",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 12 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "x_gdp_growth_wb",
+      "status": "ok",
+      "detail": "último dato 2025 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "x_gdp_growth_wb",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "x_gdp_growth_wb",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 2 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "weo_gdp_growth",
+      "status": "ok",
+      "detail": "último dato 2031 (atraso 0 períodos, máx. 2)",
+      "value": -5.0
+    },
+    {
+      "kind": "gaps",
+      "target": "weo_gdp_growth",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "weo_gdp_growth",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 2 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "weo_inflation",
+      "status": "ok",
+      "detail": "último dato 2031 (atraso 0 períodos, máx. 2)",
+      "value": -5.0
+    },
+    {
+      "kind": "gaps",
+      "target": "weo_inflation",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "weo_inflation",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 2 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "weo_current_account",
+      "status": "ok",
+      "detail": "último dato 2031 (atraso 0 períodos, máx. 2)",
+      "value": -5.0
+    },
+    {
+      "kind": "gaps",
+      "target": "weo_current_account",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "weo_current_account",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 2 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "weo_gov_debt",
+      "status": "ok",
+      "detail": "último dato 2031 (atraso 0 períodos, máx. 2)",
+      "value": -5.0
+    },
+    {
+      "kind": "gaps",
+      "target": "weo_gov_debt",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "weo_gov_debt",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 2 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "weo_gov_balance",
+      "status": "ok",
+      "detail": "último dato 2031 (atraso 0 períodos, máx. 2)",
+      "value": -5.0
+    },
+    {
+      "kind": "gaps",
+      "target": "weo_gov_balance",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "weo_gov_balance",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 2 períodos",
+      "value": null
+    },
+    {
+      "kind": "staleness",
+      "target": "gdp_pc_ppp",
+      "status": "ok",
+      "detail": "último dato 2025 (atraso 1 períodos, máx. 2)",
+      "value": 1.0
+    },
+    {
+      "kind": "gaps",
+      "target": "gdp_pc_ppp",
+      "status": "ok",
+      "detail": "sin huecos",
+      "value": 0.0
+    },
+    {
+      "kind": "outlier",
+      "target": "gdp_pc_ppp",
+      "status": "ok",
+      "detail": "sin variaciones atípicas en los últimos 2 períodos",
+      "value": null
+    },
+    {
+      "kind": "cross_source",
+      "target": "TPM: BIS (fin de mes) vs OCDE (promedio)",
+      "status": "ok",
+      "detail": "24 períodos comparados; máx. desvío 0.24pp en 2025-07; 0 fuera de tolerancia ±0.3pp",
+      "value": 0.2400000000000002
+    },
+    {
+      "kind": "cross_source",
+      "target": "USD/CLP: BIS vs OCDE",
+      "status": "ok",
+      "detail": "24 períodos comparados; máx. desvío 0.31% en 2026-03; 0 fuera de tolerancia ±1.0%",
+      "value": 0.31242226742896895
+    },
+    {
+      "kind": "cross_source",
+      "target": "Crecimiento anual PIB: OCDE vs Banco Mundial",
+      "status": "ok",
+      "detail": "10 períodos comparados; máx. desvío 0.29pp en 2017; 0 fuera de tolerancia ±0.3pp",
+      "value": 0.29410477317493156
+    },
+    {
+      "kind": "cross_source",
+      "target": "Crecimiento anual PIB: OCDE vs FMI",
+      "status": "warn",
+      "detail": "10 períodos comparados; máx. desvío 0.32pp en 2020; 2 fuera de tolerancia ±0.3pp",
+      "value": 0.31743165175480215
+    },
+    {
+      "kind": "cross_source",
+      "target": "Inflación: índice vs variación publicada (BIS)",
+      "status": "ok",
+      "detail": "24 períodos comparados; máx. desvío 0.00pp en 2026-08; 0 fuera de tolerancia ±0.05pp",
+      "value": 6.783506645291482e-08
+    }
+  ]
+}

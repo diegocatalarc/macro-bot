@@ -62,6 +62,27 @@ def show(country: str, indicator: str, n: int = typer.Option(12, "-n")) -> None:
     console.print(Store().series(country.upper(), indicator).tail(n).to_string(index=False))
 
 
+@app.command()
+def check(country: str = typer.Argument("CL"),
+          show_ok: bool = typer.Option(False, "--all", help="Mostrar también controles OK")) -> None:
+    """Controles de calidad: actualidad, huecos, atípicos y contraste entre fuentes."""
+    from .quality import run_checks, save_report
+
+    cfg = load_country(country)
+    checks = run_checks(cfg, Store())
+    path = save_report(cfg, checks)
+    t = Table(title=f"Calidad de datos — {cfg.meta['name_es']}")
+    for c in ("control", "objetivo", "estado", "detalle"):
+        t.add_column(c, overflow="fold")
+    colors = {"ok": "green", "warn": "yellow", "fail": "red"}
+    for c in checks:
+        if show_ok or c.status != "ok" or c.kind == "cross_source":
+            t.add_row(c.kind, c.target, f"[{colors[c.status]}]{c.status}[/]", c.detail)
+    console.print(t)
+    n = {s: sum(c.status == s for c in checks) for s in colors}
+    console.print(f"ok={n['ok']}  warn={n['warn']}  fail={n['fail']}  →  {path}")
+
+
 @app.command("bcch-search")
 def bcch_search(text: str, frequency: str = "MONTHLY") -> None:
     """Busca códigos de series en la API BDE del Banco Central de Chile (requiere credenciales)."""

@@ -335,3 +335,13 @@ quality:
     - {a: gdp_real_sa, b: x_gdp_growth_wb, transform: annual_growth, tol: 0.3, label: "Crecimiento anual PIB: OCDE vs Banco Mundial"}
     - {a: gdp_real_sa, b: weo_gdp_growth, transform: annual_growth, tol: 0.3, label: "Crecimiento anual PIB: OCDE vs FMI"}
     - {a: cpi_index, b: cpi_yoy, transform: yoy_vs_level, tol: 0.05, label: "Inflación: índice vs variación publicada (BIS)"}
+
+# ---------------- Parámetros de análisis ----------------
+analysis:
+  hp_lambda: 1600
+  # Tasa neutral real: SUPUESTO de calibración (1,0%). Se reemplazará por la estimación propia
+  # (Holston-Laubach-Williams / modelo semiestructural, Paso 3b) y se contrastará con el rango que
+  # publica el BCCh en su IPoM.
+  r_star_real: 1.0
+  taylor: {a_pi: 0.5, a_y: 0.5, rho: 0.85}
+  reaction_sample: ["2002Q1", "2019Q4"]   # post-nominalización de la TPM, pre-pandemia

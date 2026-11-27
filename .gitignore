@@ -6,3 +6,5 @@ data/raw/
 data/*.duckdb
 data/*.duckdb.wal
 *.bundle
+data/facts/
+data/quality/

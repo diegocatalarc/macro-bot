@@ -11,6 +11,8 @@ dependencies = [
     "pyarrow>=26.0.1",
     "pyyaml>=6.0.4",
     "rich>=15.0.0",
+    "scipy>=1.18.1",
+    "statsmodels>=0.15.0",
     "typer>=0.29.3",
 ]
 

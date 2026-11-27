@@ -83,6 +83,27 @@ def check(country: str = typer.Argument("CL"),
     console.print(f"ok={n['ok']}  warn={n['warn']}  fail={n['fail']}  →  {path}")
 
 
+@app.command()
+def analyze(country: str = typer.Argument("CL")) -> None:
+    """Corre el análisis y genera data/facts/<país>_<fecha>.json (fuente única de cifras)."""
+    from .facts import build_facts, save_facts
+
+    cfg = load_country(country)
+    with console.status("Analizando…"):
+        facts = build_facts(cfg, Store())
+    path = save_facts(cfg, facts)
+    t = Table(title=f"Cifras clave — {cfg.meta['name_es']}")
+    for col in ("id", "valor", "unidad", "período", "descripción"):
+        t.add_column(col, overflow="fold")
+    for k, f in facts["facts"].items():
+        t.add_row(k, f"{f['value']:.{f['decimals']}f}", f["unit"], f["period"], f["label_es"])
+    console.print(t)
+    rf = facts["models"]["reaction_function"]
+    console.print(f"Función de reacción {rf['sample']}: ρ={rf['rho']}, β_π={rf['beta_pi']}, "
+                  f"β_y={rf['beta_y']}, neutral implícita={rf['implied_neutral_nominal']}%, R²={rf['r2']}")
+    console.print(f"→ {path}")
+
+
 @app.command("bcch-search")
 def bcch_search(text: str, frequency: str = "MONTHLY") -> None:
     """Busca códigos de series en la API BDE del Banco Central de Chile (requiere credenciales)."""

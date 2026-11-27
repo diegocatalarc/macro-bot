@@ -1,3 +1,54 @@
-# macro-report
+# macro-bot
 
-Pipeline de informes macroeconómicos estilo banco central (piloto: Chile).
+Pipeline que recopila datos macroeconómicos de un país, los analiza con herramientas de banco central
+y genera (1) un informe de política monetaria estilo banco central independiente y (2) una presentación
+web interactiva, en **español e inglés generados por separado** (sin traducción automática).
+
+País piloto: **Chile**.
+
+## Arquitectura
+
+```
+fuentes oficiales ─► ingesta ─► almacén DuckDB ─► controles de calidad ─► análisis ─► facts.json ─► narrativa ES/EN ─► informe PDF + web
+(BCCh, BIS, OCDE,    (adaptadores) (con vintages)   (actualidad, huecos,  (brechas,    (fuente única
+ FMI, Banco Mundial,                                  atípicos, contraste)  Taylor,      de cifras)
+ FRED)                                                                      modelos)
+```
+
+## Uso
+
+```bash
+uv sync
+uv run macro fetch CL       # descarga todos los indicadores
+uv run macro check CL       # controles de calidad → data/quality/
+uv run macro analyze CL     # análisis → data/facts/CL_latest.json
+uv run macro status CL      # inventario del almacén
+uv run macro show CL cpi_yoy -n 12
+uv run pytest
+```
+
+Credenciales del Banco Central de Chile (API BDE, registro gratuito): variables de entorno
+`BCCH_USER` y `BCCH_PASS`, o archivo `.env` local (ignorado por git). Sin ellas se usan las fuentes públicas.
+
+## Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `config/countries/CL.yaml` | Catálogo de indicadores (fuente primaria y respaldos), controles de calidad, parámetros de análisis |
+| `src/macro/sources/` | Adaptadores: `bis`, `oecd`, `imf_weo`, `worldbank`, `fred`, `bcch` |
+| `src/macro/store.py` | Almacén DuckDB en formato largo con vintages |
+| `src/macro/quality.py` | Controles de calidad |
+| `src/macro/analysis/` | Panel trimestral, brecha de producto (HP bilateral/unilateral, Hamilton), reglas de Taylor, función de reacción |
+| `src/macro/facts.py` | Genera `facts.json` |
+
+## Hoja de ruta
+
+- [x] 1. Ingesta y almacén
+- [x] 2a. Componentes del PIB, mercados, controles de calidad
+- [ ] 2b. Series del BCCh (IMACEC, IPC SAE, expectativas EEE/EOF, remuneraciones, BCP/BCU)
+- [x] 3a. Brecha de producto, reglas de Taylor, función de reacción, `facts.json`
+- [ ] 3b. Modelo semiestructural (QPM) con filtro de Kalman, tasa neutral (HLW), nowcasting (DFM), fan charts (BVAR)
+- [ ] 4. Informe PDF (Quarto + Typst), ES y EN
+- [ ] 5. Narrativa con LLM y validador de cifras
+- [ ] 6. Web (Astro + Observable Plot)
+- [ ] 7. Multi-país y automatización

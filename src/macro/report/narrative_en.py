@@ -48,6 +48,60 @@ def _rules(f: Fmt) -> str:
     return "The rules give no clear signal relative to the current policy rate."
 
 
+def _stance_call(f: Fmt) -> str:
+    """Policy call from explicit rules (never fixed): core vs. target, anchoring and slack."""
+    V = f.value
+    tgt = V("inflation_target")
+    anchored = abs(V("infl_exp_eee_23m") - tgt) <= 0.2
+    core_gap = V("cpi_core_yoy") - tgt
+    if anchored and abs(core_gap) <= 0.5 and V("output_gap_qpm") < -0.5:
+        return "ease"
+    if core_gap > 0.5 or not anchored:
+        return "caution"
+    return "hold"
+
+
+def _final_assessment(f: Fmt) -> dict:
+    V = f.value
+    call = _stance_call(f)
+    p1 = (f"Chile is in a cyclical soft patch. GDP {_verb(V('gdp_qoq'), 'grew', 'fell')} "
+          f"{f.v('gdp_qoq', absolute=True)} q/q in {f.period('gdp_qoq')}, the QPM puts the output gap at "
+          f"{f.v('output_gap_qpm')}, and unemployment is {f.v('unemployment_chg_12m', absolute=True)} "
+          f"{'higher' if V('unemployment_chg_12m') > 0 else 'lower'} than a year ago. ")
+    if V("cpi_yoy") > V("target_band_high") and V("cpi_volatile_yoy") > V("cpi_yoy"):
+        p1 += (f"Headline inflation ({f.v('cpi_yoy')}) is above the tolerance range, but volatile items "
+               f"({f.v('cpi_volatile_yoy')}) account for the overshoot: core inflation ({f.v('cpi_core_yoy')}) and "
+               f"two-year expectations ({f.v('infl_exp_eee_23m')}) remain close to target. For now this is a supply "
+               "shock hitting an economy with weak demand, not a case of overheating.")
+    else:
+        p1 += (f"Headline inflation is {f.v('cpi_yoy')}, core {f.v('cpi_core_yoy')} and two-year expectations "
+               f"{f.v('infl_exp_eee_23m')}, against a {f.v('inflation_target')} target.")
+    p2 = (f"At {f.v('tpm')}, with an ex-ante real rate of {f.v('real_rate_exante')} close to our neutral estimate "
+          f"({f.v('r_star_estimate')}), monetary policy is pushing the economy in neither direction. ")
+    if call == "ease":
+        p2 += (f"Our view is that there is room for gradual cuts towards the nominal neutral rate "
+               f"({f.v('neutral_nominal')}); the QPM has the policy rate at {f.v('proj_qpm_tpm_h8')} in two years and "
+               f"the BVAR at {f.v('proj_bvar_tpm_h8')}. That room depends on the volatile-item spike not spilling over "
+               "into core inflation or expectations.")
+    elif call == "caution":
+        p2 += (f"With core inflation or expectations away from target, our view is that caution is warranted: "
+               f"cutting before convergence is clear would risk the anchor, even though the models put the policy "
+               f"rate at {f.v('proj_qpm_tpm_h8')} (QPM) and {f.v('proj_bvar_tpm_h8')} (BVAR) in two years.")
+    else:
+        p2 += (f"Our view is that holding while the inflation path is confirmed is appropriate; the models put the "
+               f"policy rate at {f.v('proj_qpm_tpm_h8')} (QPM) and {f.v('proj_bvar_tpm_h8')} (BVAR) in two years.")
+    p3 = (f"In the central scenario, activity rebounds in {f.period('nowcast_gdp_qoq')} (nowcast "
+          f"{f.v('nowcast_gdp_qoq', sign=True)} q/q), annual growth reaches {f.v('proj_bvar_gdp_yoy_h4')} (BVAR) to "
+          f"{f.v('proj_qpm_gdp_yoy_h4')} (QPM) a year out, and inflation heads back towards target "
+          f"({f.v('proj_qpm_cpi_yoy_h8')} to {f.v('proj_bvar_cpi_yoy_h8')} in two years). ")
+    p3 += (("Copper " + f"({f.v('copper_yoy', sign=True)} y/y) " + ("is an external tailwind. " if V("copper_yoy") > 5
+                                                                    else "offers no external support. "))
+           + f"The main risk to activity is a lasting investment slump ({f.v('gfcf_qoq', sign=True)} q/q); for "
+           "inflation, second-round effects through indexation or wages. Watch the next IMACEC releases, core "
+           "inflation and EEE expectations.")
+    return {"id": "conclusion", "title": "Final assessment: Chile's outlook", "paragraphs": [p1, p2, p3], "figures": []}
+
+
 def build(f: Fmt, meta: dict) -> dict:
     V = f.value
     out = {"lang": "en"}
@@ -253,6 +307,7 @@ def build(f: Fmt, meta: dict) -> dict:
         "figures": [{"chart": "fans", "caption": "Projections with 68% and 90% bands: QPM and BVAR",
                      "source": "Own calculations. Simulated paths with state/parameter and shock uncertainty."}],
     })
+    add(_final_assessment(f))
     out["sections"] = S
     out["llm_note"] = ("Drafting. Section text and key messages were written with the help of a language model, "
                        "starting from a rule-based draft. The model never writes numbers: it uses placeholders that the "

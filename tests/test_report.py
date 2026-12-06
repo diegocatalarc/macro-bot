@@ -78,3 +78,25 @@ def test_fact_periods_are_language_neutral():
     assert not bad
     es, en = Fmt(facts, "es"), Fmt(facts, "en")
     assert es.period("nowcast_rmse_dfm") == "últimos 8 trimestres" and en.period("nowcast_rmse_dfm") == "the last 8 quarters"
+
+
+@pytest.mark.skipif(not FACTS.exists(), reason="requiere `macro analyze CL`")
+@pytest.mark.parametrize("lang", ["es", "en"])
+def test_final_assessment_closes_report(lang):
+    from macro.report.build import build_payload
+
+    payload, _ = build_payload(json.loads(FACTS.read_text()), lang)
+    last = payload["sections"][-1]
+    assert last["id"] == "conclusion" and len(last["paragraphs"]) == 3 and not last["figures"]
+
+
+def test_policy_call_follows_rules():
+    from macro.report.narrative_en import _stance_call
+    from macro.report.narrative_es import _verdict
+
+    base = {"inflation_target": 3.0, "infl_exp_eee_23m": 3.0, "cpi_core_yoy": 3.3, "output_gap_qpm": -2.0}
+    mk = lambda **kw: Fmt({k: {"value": v, "unit": "%", "decimals": 1, "period": "2026Q3"}  # noqa: E731
+                           for k, v in {**base, **kw}.items()}, "es")
+    assert _verdict(mk()) == _stance_call(mk()) == "ease"
+    assert _verdict(mk(cpi_core_yoy=4.0)) == _stance_call(mk(cpi_core_yoy=4.0)) == "caution"
+    assert _verdict(mk(output_gap_qpm=0.5)) == _stance_call(mk(output_gap_qpm=0.5)) == "hold"

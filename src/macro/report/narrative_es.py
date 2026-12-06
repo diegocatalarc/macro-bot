@@ -52,6 +52,67 @@ def _rules_verdict(f: Fmt) -> str:
     return "Las reglas no dan una señal clara respecto de la TPM actual."
 
 
+def _verdict(f: Fmt) -> str:
+    """Veredicto de política según reglas explícitas (no fijo): subyacente vs. meta, anclaje y holgura."""
+    V = f.value
+    tgt = V("inflation_target")
+    anchored = abs(V("infl_exp_eee_23m") - tgt) <= 0.2
+    core_gap = V("cpi_core_yoy") - tgt
+    slack = V("output_gap_qpm") < -0.5
+    if anchored and abs(core_gap) <= 0.5 and slack:
+        return "ease"
+    if core_gap > 0.5 or not anchored:
+        return "caution"
+    return "hold"
+
+
+def _conclusion(f: Fmt) -> dict:
+    """Comentario final: síntesis del escenario con juicio condicionado a los datos."""
+    V = f.value
+    tgt = V("inflation_target")
+    verdict = _verdict(f)
+    p1 = (f"La economía chilena atraviesa un bache cíclico: el PIB {_dir(V('gdp_qoq'), 'creció', 'cayó')} "
+          f"{f.v('gdp_qoq', absolute=True)} t/t en el {f.period('gdp_qoq')}, la brecha de producto se ubica en "
+          f"{f.v('output_gap_qpm')} según el QPM y el desempleo está {f.v('unemployment_chg_12m', absolute=True)} "
+          f"{_dir(V('unemployment_chg_12m'), 'por encima', 'por debajo', 'igual')} de su nivel de un año antes. "
+          f"La inflación total ({f.v('cpi_yoy')}) ")
+    if V("cpi_yoy") > V("target_band_high") and V("cpi_volatile_yoy") > V("cpi_yoy"):
+        p1 += (f"está sobre el rango de tolerancia, pero el exceso se explica por los productos volátiles "
+               f"({f.v('cpi_volatile_yoy')}): la subyacente ({f.v('cpi_core_yoy')}) y las expectativas a dos años "
+               f"({f.v('infl_exp_eee_23m')}) siguen cerca de la meta. Es, por ahora, un shock de oferta sobre una "
+               "economía con demanda débil, no un problema de exceso de gasto.")
+    else:
+        p1 += (f"se compara con una subyacente de {f.v('cpi_core_yoy')} y expectativas a dos años de "
+               f"{f.v('infl_exp_eee_23m')}, frente a una meta de {f.v('inflation_target')}.")
+    p2 = (f"Con la TPM en {f.v('tpm')} y una tasa real ex ante de {f.v('real_rate_exante')}, cerca de nuestra "
+          f"estimación de la tasa neutral ({f.v('r_star_estimate')}), la política monetaria no está empujando la "
+          "economía en ninguna dirección. ")
+    if verdict == "ease":
+        p2 += (f"Nuestra lectura es que hay espacio para recortes graduales hacia la tasa neutral nominal "
+               f"({f.v('neutral_nominal')}): el QPM sitúa la TPM en {f.v('proj_qpm_tpm_h8')} a dos años y el BVAR en "
+               f"{f.v('proj_bvar_tpm_h8')}. Ese espacio está condicionado a que el alza de los volátiles no se "
+               "traspase a la inflación subyacente ni a las expectativas.")
+    elif verdict == "caution":
+        p2 += (f"Con la inflación subyacente o las expectativas alejadas de la meta, nuestra lectura es que "
+               f"corresponde cautela: recortar antes de ver una convergencia clara arriesgaría el anclaje, aunque los "
+               f"modelos sitúan la TPM en {f.v('proj_qpm_tpm_h8')} (QPM) y {f.v('proj_bvar_tpm_h8')} (BVAR) a dos años.")
+    else:
+        p2 += (f"Nuestra lectura es que lo adecuado es mantener la tasa mientras se confirma la trayectoria de la "
+               f"inflación; los modelos sitúan la TPM en {f.v('proj_qpm_tpm_h8')} (QPM) y {f.v('proj_bvar_tpm_h8')} "
+               "(BVAR) a dos años.")
+    p3 = (f"En el escenario central, la actividad repunta en el {f.period('nowcast_gdp_qoq')} (nowcast de "
+          f"{f.v('nowcast_gdp_qoq', sign=True)} t/t) y el crecimiento anual se ubica entre {f.v('proj_bvar_gdp_yoy_h4')} "
+          f"(BVAR) y {f.v('proj_qpm_gdp_yoy_h4')} (QPM) en un año, mientras la inflación vuelve hacia la meta: entre "
+          f"{f.v('proj_qpm_cpi_yoy_h8')} y {f.v('proj_bvar_cpi_yoy_h8')} a dos años. ")
+    p3 += ("El cobre " + (f"({f.v('copper_yoy', sign=True)} en doce meses) es un apoyo externo; " if V("copper_yoy") > 5 else
+                          f"({f.v('copper_yoy', sign=True)} en doce meses) no es un apoyo externo; ")
+           + f"el principal riesgo para la actividad es que la caída de la inversión ({f.v('gfcf_qoq', sign=True)} t/t) "
+           "persista, y para la inflación, efectos de segunda vuelta vía indexación o salarios. Los datos a seguir son "
+           "el IMACEC de los próximos meses, la inflación subyacente y las expectativas de la EEE.")
+    return {"id": "conclusion", "title": "Comentario final: el escenario para Chile", "paragraphs": [p1, p2, p3],
+            "figures": []}
+
+
 def build(f: Fmt, meta: dict) -> dict:
     V = f.value
     out = {"lang": "es"}
@@ -297,6 +358,7 @@ def build(f: Fmt, meta: dict) -> dict:
                      "source": "Cálculo propio. Simulación de 2.000–4.000 trayectorias con incertidumbre de "
                                "estado/parámetros y shocks."}],
     })
+    add(_conclusion(f))
     out["sections"] = S
     out["llm_note"] = ("Redacción. El texto de las secciones y del resumen fue redactado con asistencia de un modelo "
                        "de lenguaje a partir de un borrador generado por reglas. El modelo no escribe cifras: usa "

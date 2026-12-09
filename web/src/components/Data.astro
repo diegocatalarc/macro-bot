@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import { UI } from "../i18n/ui.js";
+import { url } from "../lib/paths.js";
+import { fmtFact, periodLabel, unitLabel } from "../lib/format.js";
+import data from "../data/CL_data.json";
+const { lang } = Astro.props;
+const T = UI[lang];
+const D = T.data;
+const facts = Object.entries(data.facts);
+const issues = data.quality.issues;
+---
+<Base lang={lang} page="data" title={`${D.title} · Chile`} description={D.intro}>
+  <h1>{D.title}</h1>
+  <p class="muted" style="max-width:72ch">{D.intro}</p>
+  <p class="small">{T.downloads}: <a href={url("/data/CL_facts.json")} download>{T.downloadFacts}</a> · <a href={url("/data/CL_facts.csv")} download>{T.downloadCsv}</a> · <a href={url(`/pdf/CL_${data.meta.vintage}_${lang}.pdf`)}>{T.reportPdf}</a></p>
+  <input class="filter" id="flt" type="search" placeholder={D.filter} aria-label={D.filter} />
+  <div class="card">
+    <div class="tablewrap" style="max-height:640px">
+      <table id="facts">
+        <thead><tr><th>{D.id}</th><th style="text-align:left">{D.label}</th><th>{D.value}</th><th>{T.period}</th><th style="text-align:left">{D.source}</th></tr></thead>
+        <tbody>
+          {facts.map(([id, x]) => (
+            <tr data-q={`${id} ${x[`label_${lang}`]}`.toLowerCase()}>
+              <td><code>{id}</code></td><td style="text-align:left;white-space:normal">{x[`label_${lang}`]}</td>
+              <td>{fmtFact(x, lang)}</td><td>{periodLabel(x.period, lang)}</td><td style="text-align:left">{x.source}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>{D.quality}</h2>
+  <p class="muted small">{D.qualityIntro} · ok {data.quality.summary.ok} · warn {data.quality.summary.warn} · fail {data.quality.summary.fail}</p>
+  <div class="card"><div class="tablewrap">
+    <table><thead><tr><th>{D.kind}</th><th style="text-align:left">{D.target}</th><th>{D.status}</th><th style="text-align:left">{D.detail}</th></tr></thead>
+      <tbody>{issues.map((c) => <tr><td>{c.kind}</td><td style="text-align:left">{c.target}</td><td class={`status-${c.status}`}>{c.status}</td><td style="text-align:left;white-space:normal">{c.detail}</td></tr>)}</tbody>
+    </table>
+  </div></div>
+
+  <h2>{D.catalog}</h2>
+  <div class="card"><div class="tablewrap" style="max-height:520px">
+    <table><thead><tr><th>{D.id}</th><th style="text-align:left">{D.label}</th><th>{D.freq}</th><th style="text-align:left">{D.unit}</th><th style="text-align:left">{D.sources}</th></tr></thead>
+      <tbody>{data.indicators.map((i) => <tr><td><code>{i.id}</code></td><td style="text-align:left;white-space:normal">{i[`label_${lang}`]}</td><td>{i.freq}</td><td style="text-align:left">{unitLabel(i.unit, lang)}</td><td style="text-align:left">{i.sources.join(" → ")}</td></tr>)}</tbody>
+    </table>
+  </div></div>
+</Base>
+<script>
+  const input = document.getElementById("flt");
+  const rows = [...document.querySelectorAll("#facts tbody tr")];
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    for (const r of rows) r.hidden = q !== "" && !r.dataset.q.includes(q);
+  });
+</script>

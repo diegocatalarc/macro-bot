@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import Chart from "./Chart.astro";
+import { UI } from "../i18n/ui.js";
+import { url } from "../lib/paths.js";
+import data from "../data/CL_data.json";
+import es from "../data/CL_es.json";
+import en from "../data/CL_en.json";
+const { lang } = Astro.props;
+const T = UI[lang];
+const P = lang === "es" ? es : en;
+const llm = P.narrative_meta?.engine === "llm";
+let n = 0;
+const sections = P.sections.map((s) => ({ ...s, figures: s.figures.map((f) => ({ ...f, n: ++n })) }));
+const pdf = url(`/pdf/CL_${data.meta.vintage}_${lang}.pdf`);
+---
+<Base lang={lang} page="report" title={`${P.title} · ${P.date}`} description={P.summary[0]} disclaimer={P.disclaimer}>
+  <p class="kicker">{P.subtitle} · {P.date}</p>
+  <h1>{P.title}</h1>
+  <p class="muted small">{llm ? T.narrativeLLM : T.narrativeRules} · <a href={pdf}>{T.reportPdf}</a></p>
+
+  <section class="summary" aria-labelledby="sum-h">
+    <strong id="sum-h">{T.summary}</strong>
+    <ul>{P.summary.map((s) => <li>{s}</li>)}</ul>
+  </section>
+
+  <h2 id="key">{T.keyFigures}</h2>
+  <div class="tiles">
+    {P.key_figures.map(([label, value, period]) => (
+      <div class="tile"><div class="label">{label}</div><div class={value.length > 9 ? "value long" : "value"}>{value}</div><div class="period">{period}</div></div>
+    ))}
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label={T.contents}>
+      <strong>{T.contents}</strong>
+      <ol>
+        {sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+        <li><a href="#annex">{P.annex.title}</a></li>
+      </ol>
+    </aside>
+    <article class="prose">
+      {sections.map((s) => (
+        <section>
+          <h2 id={s.id}>{s.title}</h2>
+          {s.paragraphs.map((p) => <p>{p}</p>)}
+          {s.figures.map((f) => <Chart id={f.chart} data={data} lang={lang} caption={f.caption} source={f.source} n={f.n} />)}
+        </section>
+      ))}
+      <section>
+        <h2 id="annex">{P.annex.title}</h2>
+        {P.annex.paragraphs.map((p) => <p>{p}</p>)}
+        {P.annex.tables.map((t) => (
+          <div class="card">
+            <h3>{t.title}</h3>
+            <div class="tablewrap" style="max-height:none">
+              <table>
+                <thead><tr>{t.header.map((h) => <th>{h}</th>)}</tr></thead>
+                <tbody>{t.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </section>
+    </article>
+  </div>
+</Base>
+<script>
+  import { mountCharts } from "../lib/render.js";
+  mountCharts();
+</script>

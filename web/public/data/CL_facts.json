@@ -1,0 +1,1595 @@
+{
+ "gdp_yoy": {
+  "value": -2.1,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "PIB desestacionalizado, variación anual",
+  "label_en": "GDP s.a., year-on-year growth",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "gdp_yoy_nsa": {
+  "value": -1.1,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "PIB, variación anual (serie original, convención oficial)",
+  "label_en": "GDP, year-on-year growth (unadjusted series, official convention)",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "gdp_qoq": {
+  "value": -1.8,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "PIB desestacionalizado, variación trimestral",
+  "label_en": "GDP s.a., quarter-on-quarter growth",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "gdp_qoq_saar": {
+  "value": -7.3,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "PIB, variación trimestral anualizada (log)",
+  "label_en": "GDP, q/q annualised (log)",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "domestic_demand_yoy": {
+  "value": -2.2,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Demanda interna (s.a.), variación anual",
+  "label_en": "Domestic demand (s.a.), y/y",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "imacec_mom": {
+  "value": 1.8,
+  "unit": "%",
+  "period": "2026-09",
+  "label_es": "IMACEC desestacionalizado, variación mensual",
+  "label_en": "IMACEC s.a., m/m",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "imacec_yoy": {
+  "value": -1.3,
+  "unit": "%",
+  "period": "2026-09",
+  "label_es": "IMACEC desestacionalizado, variación anual",
+  "label_en": "IMACEC s.a., y/y",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "imacec_nonmining_mom": {
+  "value": 1.0,
+  "unit": "%",
+  "period": "2026-09",
+  "label_es": "IMACEC no minero desestacionalizado, variación mensual",
+  "label_en": "Non-mining IMACEC s.a., m/m",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "imacec_nonmining_yoy": {
+  "value": 0.6,
+  "unit": "%",
+  "period": "2026-09",
+  "label_es": "IMACEC no minero desestacionalizado, variación anual",
+  "label_en": "Non-mining IMACEC s.a., y/y",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "imacec_yoy_nsa": {
+  "value": -0.1,
+  "unit": "%",
+  "period": "2026-09",
+  "label_es": "IMACEC, variación anual (serie original, convención oficial)",
+  "label_en": "IMACEC, y/y (unadjusted, official convention)",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "cons_private_yoy": {
+  "value": 0.4,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Consumo privado, variación anual",
+  "label_en": "Private consumption, year-on-year",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "cons_private_qoq": {
+  "value": -0.3,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Consumo privado (s.a.), variación trimestral",
+  "label_en": "Private consumption (s.a.), q/q",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "cons_government_yoy": {
+  "value": 1.6,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Consumo de gobierno, variación anual",
+  "label_en": "Government consumption, year-on-year",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "cons_government_qoq": {
+  "value": -0.3,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Consumo de gobierno (s.a.), variación trimestral",
+  "label_en": "Government consumption (s.a.), q/q",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "gfcf_yoy": {
+  "value": -7.5,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Formación bruta de capital fijo, variación anual",
+  "label_en": "Gross fixed capital formation, year-on-year",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "gfcf_qoq": {
+  "value": -3.6,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Formación bruta de capital fijo (s.a.), variación trimestral",
+  "label_en": "Gross fixed capital formation (s.a.), q/q",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "exports_yoy": {
+  "value": -1.9,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Exportaciones, variación anual",
+  "label_en": "Exports, year-on-year",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "exports_qoq": {
+  "value": -2.1,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Exportaciones (s.a.), variación trimestral",
+  "label_en": "Exports (s.a.), q/q",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "imports_yoy": {
+  "value": -2.0,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Importaciones, variación anual",
+  "label_en": "Imports, year-on-year",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "imports_qoq": {
+  "value": 0.8,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Importaciones (s.a.), variación trimestral",
+  "label_en": "Imports (s.a.), q/q",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "unemployment": {
+  "value": 9.6,
+  "unit": "%",
+  "period": "2026-08",
+  "label_es": "Tasa de desempleo (desestacionalizada)",
+  "label_en": "Unemployment rate (s.a.)",
+  "source": "OCDE",
+  "decimals": 1
+ },
+ "unemployment_chg_12m": {
+  "value": 1.2,
+  "unit": "pp",
+  "period": "2026-08",
+  "label_es": "Desempleo, cambio en 12 meses",
+  "label_en": "Unemployment, 12-month change",
+  "source": "OCDE",
+  "decimals": 1
+ },
+ "wages_nominal_yoy": {
+  "value": 7.7,
+  "unit": "%",
+  "period": "2026-09",
+  "label_es": "Remuneraciones nominales, variación anual",
+  "label_en": "Nominal wages, y/y",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "wages_real_yoy": {
+  "value": 3.5,
+  "unit": "%",
+  "period": "2026-09",
+  "label_es": "Remuneraciones reales, variación anual",
+  "label_en": "Real wages, y/y",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "cpi_yoy": {
+  "value": 4.5,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Inflación IPC anual",
+  "label_en": "CPI inflation, y/y",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "cpi_yoy_vs_target": {
+  "value": 1.5,
+  "unit": "pp",
+  "period": "2026-10",
+  "label_es": "Inflación: desvío respecto de la meta",
+  "label_en": "Inflation: deviation from target",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "cpi_core_yoy": {
+  "value": 3.3,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Inflación IPC sin volátiles, anual (subyacente BCCh)",
+  "label_en": "CPI inflation excluding volatiles, y/y (BCCh core)",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "cpi_sae_yoy": {
+  "value": 3.3,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Inflación IPC SAE (sin alimentos ni energía), anual",
+  "label_en": "CPI excluding food and energy, y/y",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "cpi_goods_core_yoy": {
+  "value": 2.0,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Inflación de bienes sin volátiles, anual",
+  "label_en": "Goods inflation excluding volatiles, y/y",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "cpi_services_core_yoy": {
+  "value": 4.2,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Inflación de servicios sin volátiles, anual",
+  "label_en": "Services inflation excluding volatiles, y/y",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "cpi_volatile_yoy": {
+  "value": 6.5,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Inflación de productos volátiles, anual",
+  "label_en": "Volatile-items inflation, y/y",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "infl_exp_eee_11m": {
+  "value": 3.5,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "Expectativa de inflación a 11 meses (EEE)",
+  "label_en": "Inflation expectations, 11 months (EEE)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "infl_exp_eee_23m": {
+  "value": 3.0,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "Expectativa de inflación a 23 meses (EEE)",
+  "label_en": "Inflation expectations, 23 months (EEE)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "infl_exp_eof_12m": {
+  "value": 3.4,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "Expectativa de inflación a 12 meses (EOF)",
+  "label_en": "Inflation expectations, 12 months (EOF)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "tpm_exp_eee_11m": {
+  "value": 4.5,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "TPM esperada en 11 meses (EEE)",
+  "label_en": "Expected policy rate in 11 months (EEE)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "tpm_exp_eee_23m": {
+  "value": 4.25,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "TPM esperada en 23 meses (EEE)",
+  "label_en": "Expected policy rate in 23 months (EEE)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "tpm_exp_eof_12m": {
+  "value": 4.5,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "TPM esperada en 12 meses (EOF)",
+  "label_en": "Expected policy rate in 12 months (EOF)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "tpm_exp_eof_24m": {
+  "value": 4.5,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "TPM esperada en 24 meses (EOF)",
+  "label_en": "Expected policy rate in 24 months (EOF)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "infl_exp_23m_vs_target": {
+  "value": 0.0,
+  "unit": "pp",
+  "period": "2026-11",
+  "label_es": "Expectativa a 23 meses (EEE): desvío respecto de la meta",
+  "label_en": "23-month expectations (EEE): deviation from target",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "inflation_target": {
+  "value": 3.0,
+  "unit": "%",
+  "period": "—",
+  "label_es": "Meta de inflación",
+  "label_en": "Inflation target",
+  "source": "BCCh",
+  "decimals": 0
+ },
+ "target_band_low": {
+  "value": 2.0,
+  "unit": "%",
+  "period": "—",
+  "label_es": "Rango de tolerancia: límite inferior",
+  "label_en": "Tolerance range: lower bound",
+  "source": "BCCh",
+  "decimals": 0
+ },
+ "target_band_high": {
+  "value": 4.0,
+  "unit": "%",
+  "period": "—",
+  "label_es": "Rango de tolerancia: límite superior",
+  "label_en": "Tolerance range: upper bound",
+  "source": "BCCh",
+  "decimals": 0
+ },
+ "cpi_3m_saar": {
+  "value": 6.1,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "IPC, variación 3 meses anualizada (sin desestacionalizar)",
+  "label_en": "CPI, 3-month annualised (not s.a.)",
+  "source": "BCCh (INE)",
+  "decimals": 1
+ },
+ "output_gap": {
+  "value": -3.3,
+  "unit": "% del PIB potencial",
+  "period": "2026Q3",
+  "label_es": "Brecha de producto (promedio de métodos)",
+  "label_en": "Output gap (average of methods)",
+  "source": "Cálculo propio",
+  "decimals": 1
+ },
+ "output_gap_low": {
+  "value": -3.6,
+  "unit": "% del PIB potencial",
+  "period": "2026Q3",
+  "label_es": "Brecha de producto, mínimo entre métodos",
+  "label_en": "Output gap, lowest estimate",
+  "source": "Cálculo propio",
+  "decimals": 1
+ },
+ "output_gap_high": {
+  "value": -3.1,
+  "unit": "% del PIB potencial",
+  "period": "2026Q3",
+  "label_es": "Brecha de producto, máximo entre métodos",
+  "label_en": "Output gap, highest estimate",
+  "source": "Cálculo propio",
+  "decimals": 1
+ },
+ "r_star_hlw": {
+  "value": 1.38,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral real, HLW adaptado (suavizada)",
+  "label_en": "Neutral real rate, adapted HLW (smoothed)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star_hlw_se": {
+  "value": 1.56,
+  "unit": "pp",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral HLW: error estándar de filtrado",
+  "label_en": "HLW neutral rate: filtering standard error",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star_hlw_filtered": {
+  "value": 1.38,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral real, HLW (filtrada, tiempo real)",
+  "label_en": "Neutral real rate, HLW (one-sided, real time)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star_hlw_grid_low": {
+  "value": -0.01,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral HLW: mínimo entre supuestos señal-ruido",
+  "label_en": "HLW neutral rate: lowest across signal-to-noise assumptions",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star_hlw_grid_high": {
+  "value": 2.3,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral HLW: máximo entre supuestos señal-ruido",
+  "label_en": "HLW neutral rate: highest across signal-to-noise assumptions",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "potential_growth_hlw": {
+  "value": 1.85,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Crecimiento tendencial (HLW)",
+  "label_en": "Trend growth (HLW)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "output_gap_hlw": {
+  "value": -1.8,
+  "unit": "% del PIB potencial",
+  "period": "2026Q3",
+  "label_es": "Brecha de producto (HLW)",
+  "label_en": "Output gap (HLW)",
+  "source": "Cálculo propio",
+  "decimals": 1
+ },
+ "r_star_qpm": {
+  "value": 0.88,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral real, QPM (tendencia de la tasa real)",
+  "label_en": "Neutral real rate, QPM (real-rate trend)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star_qpm_sd": {
+  "value": 0.51,
+  "unit": "pp",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral QPM: desviación de suavizado",
+  "label_en": "QPM neutral rate: smoothing standard deviation",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "output_gap_qpm": {
+  "value": -2.1,
+  "unit": "% del PIB potencial",
+  "period": "2026Q3",
+  "label_es": "Brecha de producto (QPM)",
+  "label_en": "Output gap (QPM)",
+  "source": "Cálculo propio",
+  "decimals": 1
+ },
+ "output_gap_qpm_sd": {
+  "value": 0.9,
+  "unit": "pp",
+  "period": "2026Q3",
+  "label_es": "Brecha QPM: desviación de suavizado",
+  "label_en": "QPM output gap: smoothing standard deviation",
+  "source": "Cálculo propio",
+  "decimals": 1
+ },
+ "potential_growth_qpm": {
+  "value": 2.02,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Crecimiento tendencial (QPM)",
+  "label_en": "Trend growth (QPM)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "rer_gap_qpm": {
+  "value": -0.8,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Brecha del tipo de cambio real (QPM; + = depreciado)",
+  "label_en": "Real exchange rate gap (QPM; + = depreciated)",
+  "source": "Cálculo propio",
+  "decimals": 1
+ },
+ "r_star_bvar": {
+  "value": 0.72,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral real implícita en el BVAR (TPM − inflación de largo plazo)",
+  "label_en": "Neutral real rate implied by the BVAR (long-run rate − long-run inflation)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star_bvar_sd": {
+  "value": 0.32,
+  "unit": "pp",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral BVAR: desviación posterior",
+  "label_en": "BVAR neutral rate: posterior standard deviation",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "potential_growth_bvar": {
+  "value": 2.5,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Crecimiento de largo plazo (BVAR)",
+  "label_en": "Long-run growth (BVAR)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star_survey": {
+  "value": 1.25,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "Tasa neutral real implícita en la EEE (TPM de largo plazo − inflación de largo plazo)",
+  "label_en": "Survey-implied neutral real rate (EEE long-run rate − long-run inflation)",
+  "source": "Cálculo propio (BCCh)",
+  "decimals": 2
+ },
+ "r_star_estimate": {
+  "value": 1.06,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral real: promedio de estimaciones (HLW, QPM, BVAR, EEE)",
+  "label_en": "Neutral real rate: average of estimates (HLW, QPM, BVAR, EEE)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star_estimate_low": {
+  "value": 0.72,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral real: estimación más baja",
+  "label_en": "Neutral real rate: lowest estimate",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star_estimate_high": {
+  "value": 1.38,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Tasa neutral real: estimación más alta",
+  "label_en": "Neutral real rate: highest estimate",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "proj_qpm_gdp_yoy_h4": {
+  "value": 3.4,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección QPM (mediana)",
+  "label_en": "GDP, y/y: QPM projection (median)",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_gdp_yoy_h4_lo68": {
+  "value": 1.5,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección QPM, banda 68% inferior",
+  "label_en": "GDP, y/y: QPM projection, 68% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_gdp_yoy_h4_hi68": {
+  "value": 5.4,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección QPM, banda 68% superior",
+  "label_en": "GDP, y/y: QPM projection, 68% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_gdp_yoy_h4_lo90": {
+  "value": 0.3,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección QPM, banda 90% inferior",
+  "label_en": "GDP, y/y: QPM projection, 90% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_gdp_yoy_h4_hi90": {
+  "value": 6.6,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección QPM, banda 90% superior",
+  "label_en": "GDP, y/y: QPM projection, 90% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_gdp_yoy_h8": {
+  "value": 2.9,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección QPM (mediana)",
+  "label_en": "GDP, y/y: QPM projection (median)",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_gdp_yoy_h8_lo68": {
+  "value": 0.8,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección QPM, banda 68% inferior",
+  "label_en": "GDP, y/y: QPM projection, 68% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_gdp_yoy_h8_hi68": {
+  "value": 5.0,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección QPM, banda 68% superior",
+  "label_en": "GDP, y/y: QPM projection, 68% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_gdp_yoy_h8_lo90": {
+  "value": -0.5,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección QPM, banda 90% inferior",
+  "label_en": "GDP, y/y: QPM projection, 90% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_gdp_yoy_h8_hi90": {
+  "value": 6.4,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección QPM, banda 90% superior",
+  "label_en": "GDP, y/y: QPM projection, 90% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h4": {
+  "value": 3.1,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección QPM (mediana)",
+  "label_en": "CPI inflation, y/y: QPM projection (median)",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h4_lo68": {
+  "value": 0.7,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección QPM, banda 68% inferior",
+  "label_en": "CPI inflation, y/y: QPM projection, 68% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h4_hi68": {
+  "value": 5.4,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección QPM, banda 68% superior",
+  "label_en": "CPI inflation, y/y: QPM projection, 68% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h4_lo90": {
+  "value": -0.9,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección QPM, banda 90% inferior",
+  "label_en": "CPI inflation, y/y: QPM projection, 90% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h4_hi90": {
+  "value": 6.9,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección QPM, banda 90% superior",
+  "label_en": "CPI inflation, y/y: QPM projection, 90% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h8": {
+  "value": 2.8,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección QPM (mediana)",
+  "label_en": "CPI inflation, y/y: QPM projection (median)",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h8_lo68": {
+  "value": 0.1,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección QPM, banda 68% inferior",
+  "label_en": "CPI inflation, y/y: QPM projection, 68% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h8_hi68": {
+  "value": 5.5,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección QPM, banda 68% superior",
+  "label_en": "CPI inflation, y/y: QPM projection, 68% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h8_lo90": {
+  "value": -1.9,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección QPM, banda 90% inferior",
+  "label_en": "CPI inflation, y/y: QPM projection, 90% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_cpi_yoy_h8_hi90": {
+  "value": 7.4,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección QPM, banda 90% superior",
+  "label_en": "CPI inflation, y/y: QPM projection, 90% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_tpm_h4": {
+  "value": 3.41,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección QPM (mediana)",
+  "label_en": "Policy rate: QPM projection (median)",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 2
+ },
+ "proj_qpm_tpm_h4_lo68": {
+  "value": 0.9,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección QPM, banda 68% inferior",
+  "label_en": "Policy rate: QPM projection, 68% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_tpm_h4_hi68": {
+  "value": 5.9,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección QPM, banda 68% superior",
+  "label_en": "Policy rate: QPM projection, 68% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_tpm_h4_lo90": {
+  "value": -0.8,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección QPM, banda 90% inferior",
+  "label_en": "Policy rate: QPM projection, 90% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_tpm_h4_hi90": {
+  "value": 7.5,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección QPM, banda 90% superior",
+  "label_en": "Policy rate: QPM projection, 90% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_tpm_h8": {
+  "value": 3.34,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección QPM (mediana)",
+  "label_en": "Policy rate: QPM projection (median)",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 2
+ },
+ "proj_qpm_tpm_h8_lo68": {
+  "value": 0.3,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección QPM, banda 68% inferior",
+  "label_en": "Policy rate: QPM projection, 68% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_tpm_h8_hi68": {
+  "value": 6.4,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección QPM, banda 68% superior",
+  "label_en": "Policy rate: QPM projection, 68% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_tpm_h8_lo90": {
+  "value": -1.8,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección QPM, banda 90% inferior",
+  "label_en": "Policy rate: QPM projection, 90% band lower",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_qpm_tpm_h8_hi90": {
+  "value": 8.2,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección QPM, banda 90% superior",
+  "label_en": "Policy rate: QPM projection, 90% band upper",
+  "source": "Cálculo propio (QPM)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h4": {
+  "value": 1.8,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección BVAR (mediana)",
+  "label_en": "GDP, y/y: BVAR projection (median)",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h4_lo68": {
+  "value": -0.9,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección BVAR, banda 68% inferior",
+  "label_en": "GDP, y/y: BVAR projection, 68% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h4_hi68": {
+  "value": 4.4,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección BVAR, banda 68% superior",
+  "label_en": "GDP, y/y: BVAR projection, 68% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h4_lo90": {
+  "value": -2.6,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección BVAR, banda 90% inferior",
+  "label_en": "GDP, y/y: BVAR projection, 90% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h4_hi90": {
+  "value": 6.3,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "PIB, variación anual: proyección BVAR, banda 90% superior",
+  "label_en": "GDP, y/y: BVAR projection, 90% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h8": {
+  "value": 1.9,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección BVAR (mediana)",
+  "label_en": "GDP, y/y: BVAR projection (median)",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h8_lo68": {
+  "value": -0.8,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección BVAR, banda 68% inferior",
+  "label_en": "GDP, y/y: BVAR projection, 68% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h8_hi68": {
+  "value": 4.9,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección BVAR, banda 68% superior",
+  "label_en": "GDP, y/y: BVAR projection, 68% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h8_lo90": {
+  "value": -2.5,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección BVAR, banda 90% inferior",
+  "label_en": "GDP, y/y: BVAR projection, 90% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_gdp_yoy_h8_hi90": {
+  "value": 6.6,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "PIB, variación anual: proyección BVAR, banda 90% superior",
+  "label_en": "GDP, y/y: BVAR projection, 90% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h4": {
+  "value": 3.6,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR (mediana)",
+  "label_en": "CPI inflation, y/y: BVAR projection (median)",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h4_lo68": {
+  "value": 1.3,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR, banda 68% inferior",
+  "label_en": "CPI inflation, y/y: BVAR projection, 68% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h4_hi68": {
+  "value": 5.9,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR, banda 68% superior",
+  "label_en": "CPI inflation, y/y: BVAR projection, 68% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h4_lo90": {
+  "value": -0.4,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR, banda 90% inferior",
+  "label_en": "CPI inflation, y/y: BVAR projection, 90% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h4_hi90": {
+  "value": 7.4,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR, banda 90% superior",
+  "label_en": "CPI inflation, y/y: BVAR projection, 90% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h8": {
+  "value": 3.7,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR (mediana)",
+  "label_en": "CPI inflation, y/y: BVAR projection (median)",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h8_lo68": {
+  "value": 1.2,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR, banda 68% inferior",
+  "label_en": "CPI inflation, y/y: BVAR projection, 68% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h8_hi68": {
+  "value": 6.2,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR, banda 68% superior",
+  "label_en": "CPI inflation, y/y: BVAR projection, 68% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h8_lo90": {
+  "value": -0.6,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR, banda 90% inferior",
+  "label_en": "CPI inflation, y/y: BVAR projection, 90% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_cpi_yoy_h8_hi90": {
+  "value": 7.8,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "Inflación IPC anual: proyección BVAR, banda 90% superior",
+  "label_en": "CPI inflation, y/y: BVAR projection, 90% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_tpm_h4": {
+  "value": 4.1,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección BVAR (mediana)",
+  "label_en": "Policy rate: BVAR projection (median)",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 2
+ },
+ "proj_bvar_tpm_h4_lo68": {
+  "value": 2.5,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección BVAR, banda 68% inferior",
+  "label_en": "Policy rate: BVAR projection, 68% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_tpm_h4_hi68": {
+  "value": 5.5,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección BVAR, banda 68% superior",
+  "label_en": "Policy rate: BVAR projection, 68% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_tpm_h4_lo90": {
+  "value": 1.7,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección BVAR, banda 90% inferior",
+  "label_en": "Policy rate: BVAR projection, 90% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_tpm_h4_hi90": {
+  "value": 6.5,
+  "unit": "%",
+  "period": "2027Q3",
+  "label_es": "TPM: proyección BVAR, banda 90% superior",
+  "label_en": "Policy rate: BVAR projection, 90% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_tpm_h8": {
+  "value": 4.0,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección BVAR (mediana)",
+  "label_en": "Policy rate: BVAR projection (median)",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 2
+ },
+ "proj_bvar_tpm_h8_lo68": {
+  "value": 2.1,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección BVAR, banda 68% inferior",
+  "label_en": "Policy rate: BVAR projection, 68% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_tpm_h8_hi68": {
+  "value": 5.9,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección BVAR, banda 68% superior",
+  "label_en": "Policy rate: BVAR projection, 68% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_tpm_h8_lo90": {
+  "value": 0.8,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección BVAR, banda 90% inferior",
+  "label_en": "Policy rate: BVAR projection, 90% band lower",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "proj_bvar_tpm_h8_hi90": {
+  "value": 7.2,
+  "unit": "%",
+  "period": "2028Q3",
+  "label_es": "TPM: proyección BVAR, banda 90% superior",
+  "label_en": "Policy rate: BVAR projection, 90% band upper",
+  "source": "Cálculo propio (BVAR)",
+  "decimals": 1
+ },
+ "nowcast_gdp_qoq": {
+  "value": 1.11,
+  "unit": "%",
+  "period": "2026Q4",
+  "label_es": "Nowcast del PIB s.a., variación trimestral (DFM)",
+  "label_en": "GDP s.a. nowcast, q/q (DFM)",
+  "source": "Cálculo propio (DFM)",
+  "decimals": 2
+ },
+ "nowcast_gdp_qoq_lo68": {
+  "value": 0.2,
+  "unit": "%",
+  "period": "2026Q4",
+  "label_es": "Nowcast del PIB: banda 68% inferior",
+  "label_en": "GDP nowcast: 68% band lower",
+  "source": "Cálculo propio (DFM)",
+  "decimals": 2
+ },
+ "nowcast_gdp_qoq_hi68": {
+  "value": 2.02,
+  "unit": "%",
+  "period": "2026Q4",
+  "label_es": "Nowcast del PIB: banda 68% superior",
+  "label_en": "GDP nowcast: 68% band upper",
+  "source": "Cálculo propio (DFM)",
+  "decimals": 2
+ },
+ "nowcast_gdp_qoq_ar1": {
+  "value": 0.8,
+  "unit": "%",
+  "period": "2026Q4",
+  "label_es": "Pronóstico ingenuo AR(1) del PIB t/t (referencia)",
+  "label_en": "Naive AR(1) GDP q/q forecast (benchmark)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "nowcast_rmse_dfm": {
+  "value": 0.21,
+  "unit": "pp",
+  "period": "8q",
+  "label_es": "Nowcast DFM: error cuadrático medio fuera de muestra (con el trimestre completo de datos mensuales)",
+  "label_en": "DFM nowcast: out-of-sample RMSE (with the full quarter of monthly data)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "nowcast_rmse_ar1": {
+  "value": 1.12,
+  "unit": "pp",
+  "period": "8q",
+  "label_es": "AR(1): error cuadrático medio fuera de muestra",
+  "label_en": "AR(1): out-of-sample RMSE",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "imacec_carryover": {
+  "value": 1.02,
+  "unit": "%",
+  "period": "2026Q4",
+  "label_es": "Arrastre estadístico del IMACEC s.a. para el trimestre (si se mantiene el último nivel)",
+  "label_en": "IMACEC s.a. statistical carry-over for the quarter (if the last level holds)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "tpm": {
+  "value": 4.5,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "Tasa de Política Monetaria (fin de mes)",
+  "label_en": "Monetary policy rate (end of month)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "tpm_chg_12m": {
+  "value": -25.0,
+  "unit": "pb",
+  "period": "2026-11",
+  "label_es": "TPM, cambio en 12 meses",
+  "label_en": "Policy rate, 12-month change",
+  "source": "BCCh",
+  "decimals": 0
+ },
+ "real_rate_expost": {
+  "value": -0.02,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "TPM real ex post (TPM menos inflación anual)",
+  "label_en": "Ex-post real policy rate (rate minus y/y inflation)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "r_star": {
+  "value": 1.06,
+  "unit": "%",
+  "period": "est",
+  "label_es": "Tasa neutral real usada en reglas (promedio de estimaciones propias)",
+  "label_en": "Neutral real rate used in rules (average of own estimates)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "neutral_nominal": {
+  "value": 4.06,
+  "unit": "%",
+  "period": "est",
+  "label_es": "Tasa neutral nominal implícita",
+  "label_en": "Implied neutral nominal rate",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "policy_stance": {
+  "value": -1.08,
+  "unit": "pp",
+  "period": "2026-10",
+  "label_es": "Orientación: TPM real ex post menos tasa neutral real",
+  "label_en": "Stance: ex-post real rate minus neutral real rate",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "real_rate_exante": {
+  "value": 1.0,
+  "unit": "%",
+  "period": "2026-11",
+  "label_es": "TPM real ex ante (TPM menos expectativa de inflación EEE a 11 meses)",
+  "label_en": "Ex-ante real policy rate (rate minus 11-month EEE inflation expectations)",
+  "source": "Cálculo propio (BCCh)",
+  "decimals": 2
+ },
+ "policy_stance_exante": {
+  "value": -0.06,
+  "unit": "pp",
+  "period": "2026-11",
+  "label_es": "Orientación: TPM real ex ante menos tasa neutral real",
+  "label_en": "Stance: ex-ante real rate minus neutral real rate",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "bcp_2y": {
+  "value": 5.08,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Tasa BCP 2 años (promedio mensual)",
+  "label_en": "2-year BCP yield (monthly average)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "bcp_5y": {
+  "value": 5.76,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Tasa BCP 5 años (promedio mensual)",
+  "label_en": "5-year BCP yield (monthly average)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "bond_10y": {
+  "value": 6.05,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Tasa BCP 10 años (promedio mensual)",
+  "label_en": "10-year BCP yield (monthly average)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "bcu_5y": {
+  "value": 2.37,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Tasa BCU/BTU 5 años (UF) (promedio mensual)",
+  "label_en": "5-year BCU/BTU yield (UF) (monthly average)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "bcu_10y": {
+  "value": 2.7,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Tasa BCU/BTU 10 años (UF) (promedio mensual)",
+  "label_en": "10-year BCU/BTU yield (UF) (monthly average)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "interbank_overnight": {
+  "value": 4.5,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Tasa interbancaria a 1 día (promedio mensual)",
+  "label_en": "Overnight interbank rate (monthly average)",
+  "source": "BCCh",
+  "decimals": 2
+ },
+ "breakeven_5y": {
+  "value": 3.39,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Compensación inflacionaria a 5 años (BCP − BCU, incluye premios)",
+  "label_en": "5-year breakeven inflation (BCP − BCU, includes premia)",
+  "source": "Cálculo propio (BCCh)",
+  "decimals": 2
+ },
+ "breakeven_10y": {
+  "value": 3.34,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Compensación inflacionaria a 10 años (BCP − BCU, incluye premios)",
+  "label_en": "10-year breakeven inflation (BCP − BCU, includes premia)",
+  "source": "Cálculo propio (BCCh)",
+  "decimals": 2
+ },
+ "slope_10y_2y": {
+  "value": 96.0,
+  "unit": "pb",
+  "period": "2026-10",
+  "label_es": "Pendiente de la curva nominal (BCP 10 años − 2 años)",
+  "label_en": "Nominal curve slope (10y − 2y BCP)",
+  "source": "Cálculo propio (BCCh)",
+  "decimals": 0
+ },
+ "taylor_1993": {
+  "value": 3.79,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Regla de Taylor (1993)",
+  "label_en": "Taylor rule (1993)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "taylor_1999": {
+  "value": 2.16,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Regla de Taylor (1999, mayor peso en brecha)",
+  "label_en": "Taylor rule (1999, higher gap weight)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "taylor_inertial": {
+  "value": 4.39,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "Regla de Taylor inercial",
+  "label_en": "Inertial Taylor rule",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "reaction_implied_tpm": {
+  "value": 3.78,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "TPM implícita en la función de reacción histórica",
+  "label_en": "Policy rate implied by historical reaction function",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "reaction_implied_tpm_core": {
+  "value": 3.36,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "TPM implícita en la función de reacción (IPC sin volátiles)",
+  "label_en": "Policy rate implied by reaction function (core CPI)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "reaction_implied_tpm_expectations": {
+  "value": 3.69,
+  "unit": "%",
+  "period": "2026Q3",
+  "label_es": "TPM implícita en la función de reacción (expectativas EEE)",
+  "label_en": "Policy rate implied by reaction function (EEE expectations)",
+  "source": "Cálculo propio",
+  "decimals": 2
+ },
+ "usdclp": {
+  "value": 982.0,
+  "unit": "CLP/USD",
+  "period": "2026-10",
+  "label_es": "Tipo de cambio CLP/USD (promedio mensual)",
+  "label_en": "CLP/USD exchange rate (monthly average)",
+  "source": "BCCh",
+  "decimals": 0
+ },
+ "usdclp_yoy": {
+  "value": 3.0,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Tipo de cambio CLP/USD (promedio mensual), variación anual",
+  "label_en": "CLP/USD exchange rate (monthly average), y/y change",
+  "source": "BCCh",
+  "decimals": 1
+ },
+ "reer": {
+  "value": 96.3,
+  "unit": "índice",
+  "period": "2026-10",
+  "label_es": "Tipo de cambio real efectivo",
+  "label_en": "Real effective exchange rate",
+  "source": "BIS",
+  "decimals": 1
+ },
+ "reer_yoy": {
+  "value": -3.4,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Tipo de cambio real efectivo, variación anual",
+  "label_en": "Real effective exchange rate, y/y change",
+  "source": "BIS",
+  "decimals": 1
+ },
+ "copper": {
+  "value": 14473.0,
+  "unit": "USD/t",
+  "period": "2026-09",
+  "label_es": "Precio del cobre (USD/t)",
+  "label_en": "Copper price (USD/t)",
+  "source": "FRED / FMI",
+  "decimals": 0
+ },
+ "copper_yoy": {
+  "value": 44.8,
+  "unit": "%",
+  "period": "2026-09",
+  "label_es": "Precio del cobre (USD/t), variación anual",
+  "label_en": "Copper price (USD/t), y/y change",
+  "source": "FRED / FMI",
+  "decimals": 1
+ },
+ "brent": {
+  "value": 102.0,
+  "unit": "USD/barril",
+  "period": "2026-09",
+  "label_es": "Petróleo Brent (USD/barril)",
+  "label_en": "Brent oil (USD/bbl)",
+  "source": "FRED / FMI",
+  "decimals": 1
+ },
+ "brent_yoy": {
+  "value": 50.9,
+  "unit": "%",
+  "period": "2026-09",
+  "label_es": "Petróleo Brent (USD/barril), variación anual",
+  "label_en": "Brent oil (USD/bbl), y/y change",
+  "source": "FRED / FMI",
+  "decimals": 1
+ },
+ "fed_funds": {
+  "value": 3.88,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Tasa Fed Funds",
+  "label_en": "Fed funds rate",
+  "source": "FRED",
+  "decimals": 2
+ },
+ "us_10y": {
+  "value": 5.13,
+  "unit": "%",
+  "period": "2026-10",
+  "label_es": "Bono del Tesoro EE.UU. 10 años",
+  "label_en": "US 10-year Treasury yield",
+  "source": "FRED",
+  "decimals": 2
+ },
+ "credit_gap": {
+  "value": -21.6,
+  "unit": "pp del PIB",
+  "period": "2026-Q1",
+  "label_es": "Brecha crédito/PIB",
+  "label_en": "Credit-to-GDP gap",
+  "source": "BIS",
+  "decimals": 1
+ },
+ "weo_gdp_growth_2026": {
+  "value": 0.6,
+  "unit": "%",
+  "period": "2026",
+  "label_es": "Crecimiento PIB 2026 (FMI WEO)",
+  "label_en": "GDP growth 2026 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ },
+ "weo_gdp_growth_2027": {
+  "value": 2.6,
+  "unit": "%",
+  "period": "2027",
+  "label_es": "Crecimiento PIB 2027 (FMI WEO)",
+  "label_en": "GDP growth 2027 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ },
+ "weo_inflation_2026": {
+  "value": 3.7,
+  "unit": "%",
+  "period": "2026",
+  "label_es": "Inflación promedio 2026 (FMI WEO)",
+  "label_en": "Average inflation 2026 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ },
+ "weo_inflation_2027": {
+  "value": 3.5,
+  "unit": "%",
+  "period": "2027",
+  "label_es": "Inflación promedio 2027 (FMI WEO)",
+  "label_en": "Average inflation 2027 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ },
+ "weo_current_account_2026": {
+  "value": -0.3,
+  "unit": "% del PIB",
+  "period": "2026",
+  "label_es": "Cuenta corriente 2026 (FMI WEO)",
+  "label_en": "Current account 2026 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ },
+ "weo_current_account_2027": {
+  "value": -1.5,
+  "unit": "% del PIB",
+  "period": "2027",
+  "label_es": "Cuenta corriente 2027 (FMI WEO)",
+  "label_en": "Current account 2027 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ },
+ "weo_gov_debt_2026": {
+  "value": 42.8,
+  "unit": "% del PIB",
+  "period": "2026",
+  "label_es": "Deuda bruta del Gobierno General 2026 (FMI WEO)",
+  "label_en": "General government gross debt 2026 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ },
+ "weo_gov_debt_2027": {
+  "value": 44.5,
+  "unit": "% del PIB",
+  "period": "2027",
+  "label_es": "Deuda bruta del Gobierno General 2027 (FMI WEO)",
+  "label_en": "General government gross debt 2027 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ },
+ "weo_gov_balance_2026": {
+  "value": -2.0,
+  "unit": "% del PIB",
+  "period": "2026",
+  "label_es": "Balance fiscal del Gobierno General 2026 (FMI WEO)",
+  "label_en": "General government balance 2026 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ },
+ "weo_gov_balance_2027": {
+  "value": -1.6,
+  "unit": "% del PIB",
+  "period": "2027",
+  "label_es": "Balance fiscal del Gobierno General 2027 (FMI WEO)",
+  "label_en": "General government balance 2027 (IMF WEO)",
+  "source": "FMI WEO",
+  "decimals": 1
+ }
+}

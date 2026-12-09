@@ -1,0 +1,132 @@
+---
+import Base from "../layouts/Base.astro";
+import Chart from "./Chart.astro";
+import { UI } from "../i18n/ui.js";
+import { fmtNum, periodLabel } from "../lib/format.js";
+import data from "../data/CL_data.json";
+const { lang } = Astro.props;
+const T = UI[lang];
+const M = T.models;
+const m = data.models;
+const f = (x, d = 3) => fmtNum(x, d, lang);
+// Descripciones de parámetros, escritas por idioma.
+const QPM_A = { es: { a1: "Phillips: peso de la inflación rezagada", a2: "Phillips: pendiente (costos marginales reales)" },
+                en: { a1: "Phillips: weight on lagged inflation", a2: "Phillips: slope (real marginal costs)" } }[lang];
+const DESC = {
+  es: {
+    a1: "IS: persistencia de la brecha (rezago 1)", a2: "IS: persistencia de la brecha (rezago 2)", a_r: "IS: efecto de la brecha de tasa real",
+    b_pi: "Phillips: peso de la inflación rezagada", b_y: "Phillips: pendiente (brecha)", b_e: "Phillips: traspaso cambiario",
+    s_ytilde: "Desv. shock de brecha", s_pi: "Desv. shock de inflación", s_ystar: "Desv. shock de PIB potencial",
+    s_g: "Desv. shock de crecimiento tendencial", s_z: "Desv. shock de z",
+    b1: "IS: persistencia", b2: "IS: brecha esperada", b3: "IS: condiciones monetarias", b4: "IS: peso tasa real vs. tipo de cambio",
+    a3: "Phillips: peso brecha vs. tipo de cambio", c1: "Regla: suavizamiento", c2: "Regla: respuesta a inflación esperada",
+    c3: "Regla: respuesta a la brecha", e1: "UIP: componente rezagado", rho_g: "Persistencia del crecimiento tendencial",
+    g_ss: "Crecimiento tendencial de largo plazo (estimado)", rho_r: "Persistencia de la tasa neutral",
+    r_ss: "Tasa neutral real de largo plazo (estimada)", rho_dz: "Persistencia de la depreciación real tendencial",
+    dz_ss: "Depreciación real de largo plazo", rho_rw: "Persistencia de la tasa externa tendencial", rw_ss: "Tasa real externa de largo plazo",
+    rho_rwg: "Persistencia de la brecha de tasa externa", pi_star: "Meta de inflación", rho_v: "Persistencia del componente volátil",
+  },
+  en: {
+    a1: "IS: gap persistence (lag 1)", a2: "IS: gap persistence (lag 2)", a_r: "IS: real-rate gap effect",
+    b_pi: "Phillips: weight on lagged inflation", b_y: "Phillips: slope (output gap)", b_e: "Phillips: exchange-rate pass-through",
+    s_ytilde: "Gap shock s.d.", s_pi: "Inflation shock s.d.", s_ystar: "Potential-output shock s.d.",
+    s_g: "Trend-growth shock s.d.", s_z: "z shock s.d.",
+    b1: "IS: persistence", b2: "IS: expected gap", b3: "IS: monetary conditions", b4: "IS: real rate vs. exchange-rate weight",
+    a3: "Phillips: gap vs. exchange-rate weight", c1: "Rule: smoothing", c2: "Rule: response to expected inflation",
+    c3: "Rule: response to the gap", e1: "UIP: backward-looking share", rho_g: "Trend-growth persistence",
+    g_ss: "Long-run trend growth (estimated)", rho_r: "Neutral-rate persistence", r_ss: "Long-run neutral real rate (estimated)",
+    rho_dz: "Trend real-depreciation persistence", dz_ss: "Long-run real depreciation", rho_rw: "Trend foreign-rate persistence",
+    rw_ss: "Long-run foreign real rate", rho_rwg: "Foreign-rate gap persistence", pi_star: "Inflation target",
+    rho_v: "Volatile-component persistence",
+  },
+}[lang];
+const RF = { es: { reaction_function: "IPC general a/a", reaction_function_core: "IPC sin volátiles a/a",
+                   reaction_function_expectations: "Expectativa EEE a 11 meses" },
+             en: { reaction_function: "Headline CPI y/y", reaction_function_core: "Core CPI (ex volatiles) y/y",
+                   reaction_function_expectations: "EEE 11-month expectations" } }[lang];
+const VARS = { es: { gdp: "Crecimiento del PIB", infl: "Inflación", tpm: "TPM", copper: "Precio del cobre (var.)", reer: "TCR (var.)", fed: "Fed funds" },
+               en: { gdp: "GDP growth", infl: "Inflation", tpm: "Policy rate", copper: "Copper price (chg.)", reer: "REER (chg.)", fed: "Fed funds" } }[lang];
+const sens = m.hlw.sensitivity;
+const lg = [...new Set(sens.map((r) => r.lambda_g))];
+const lz = [...new Set(sens.map((r) => r.lambda_z))];
+const rfKeys = Object.keys(m).filter((k) => k.startsWith("reaction_function"));
+---
+<Base lang={lang} page="models" title={`${M.title} · Chile`} description={M.intro}>
+  <h1>{M.title}</h1>
+  <p class="muted" style="max-width:72ch">{M.intro}</p>
+
+  <h2>{M.hlw}</h2>
+  <p class="prose" style="max-width:72ch">{M.hlwText}</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="small muted">{M.sample}: {m.hlw.sample} · {M.loglike}: {f(m.hlw.loglike, 1)}</div>
+      <table><thead><tr><th>{M.param}</th><th></th><th>{M.value}</th></tr></thead>
+        <tbody>{Object.entries(m.hlw.params).map(([k, v]) => <tr><td><code>{k}</code></td><td style="text-align:left">{DESC[k] ?? ""}</td><td>{f(v)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">{M.sens}</h3>
+      <div class="small muted">{M.rstarLast} (%)</div>
+      <table><thead><tr><th>{M.lambdaG} \ {M.lambdaZ}</th>{lz.map((z) => <th>{f(z, 3)}</th>)}</tr></thead>
+        <tbody>{lg.map((g) => <tr><td>{f(g, 3)}</td>{lz.map((z) => { const r = sens.find((x) => x.lambda_g === g && x.lambda_z === z); return <td style={g === m.hlw.lambda_g && z === m.hlw.lambda_z ? "font-weight:700" : ""}>{f(r?.rstar_smoothed_last, 2)}</td>; })}</tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+  <Chart id="neutral" data={data} lang={lang} caption={lang === "es" ? "Tasa neutral real: estimaciones y tasa real ex ante (%)" : "Neutral real rate: estimates and the ex-ante real rate (%)"} source={lang === "es" ? "Cálculo propio." : "Own calculations."} n="A1" />
+
+  <h2>{M.qpm}</h2>
+  <p class="prose" style="max-width:72ch">{M.qpmText}</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="small muted">{M.sample}: {m.qpm.sample} · {M.loglike}: {f(m.qpm.loglike, 1)}</div>
+      <table><thead><tr><th>{M.param}</th><th></th><th>{M.value}</th></tr></thead>
+        <tbody>{Object.entries(m.qpm.params).map(([k, v]) => <tr><td><code>{k}</code></td><td style="text-align:left">{QPM_A[k] ?? DESC[k] ?? ""}</td><td>{f(v)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <div class="card">
+      <table><thead><tr><th>{M.shock}</th><th>{M.sd}</th></tr></thead>
+        <tbody>
+          {Object.entries(m.qpm.shock_sd).map(([k, v]) => <tr><td><code>{k}</code></td><td>{f(v)}</td></tr>)}
+          {Object.entries(m.qpm.measurement_sd).map(([k, v]) => <tr><td><code>m_{k}</code></td><td>{f(v)}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <Chart id="gaps" data={data} lang={lang} caption={lang === "es" ? "Brecha de producto: métodos estadísticos y estructurales (%)" : "Output gap: statistical and structural estimates (%)"} source={lang === "es" ? "Cálculo propio." : "Own calculations."} n="A2" />
+
+  <h2>{M.bvar}</h2>
+  <p class="prose" style="max-width:72ch">{M.bvarText}</p>
+  <div class="card">
+    <div class="small muted">{M.sample}: {m.bvar.sample} · lags: {m.bvar.lags} · draws: {m.bvar.draws} · λ1 = {f(m.bvar.hyper.lambda1, 2)}</div>
+    <table><thead><tr><th>{M.variable}</th><th>{M.prior}</th><th>{M.sd}</th><th>{M.posterior}</th><th>{M.sd}</th></tr></thead>
+      <tbody>{m.bvar.variables.map((v) => <tr><td>{VARS[v] ?? v}</td><td>{f(m.bvar.hyper.steady_state[v][0], 2)}</td><td>{f(m.bvar.hyper.steady_state[v][1], 2)}</td><td>{f(m.bvar.steady_state_posterior[v].mean, 2)}</td><td>{f(m.bvar.steady_state_posterior[v].sd, 2)}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>{M.nowcast}</h2>
+  <p class="prose" style="max-width:72ch">{M.nowcastText}</p>
+  <div class="grid2">
+    <div class="card">
+      <table><thead><tr><th>{M.loading}</th><th>{M.value}</th></tr></thead>
+        <tbody>{Object.entries(m.nowcast.loadings).map(([k, v]) => <tr><td><code>{k}</code></td><td>{f(v)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <div class="card">
+      <table><thead><tr><th>{M.quarter}</th><th>{M.actual}</th><th>{M.dfm}</th><th>{M.ar1}</th></tr></thead>
+        <tbody>{data.series.nowcast_evaluation.quarter.map((q, i) => <tr><td>{periodLabel(q, lang)}</td><td>{f(data.series.nowcast_evaluation.actual[i], 2)}</td><td>{f(data.series.nowcast_evaluation.dfm[i], 2)}</td><td>{f(data.series.nowcast_evaluation.ar1[i], 2)}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>{M.reaction}</h2>
+  <div class="card">
+    <div class="small muted">i_t = c + ρ i_(t−1) + (1−ρ)(β_π π_t + β_y x_t) · OLS-HAC</div>
+    <table><thead><tr><th>{M.measure}</th><th>{M.sample}</th><th>ρ</th><th>β_π</th><th>β_y</th><th>i*</th><th>R²</th></tr></thead>
+      <tbody>{rfKeys.map((k) => <tr><td>{RF[k] ?? k}</td><td>{m[k].sample}</td><td>{f(m[k].rho)}</td><td>{f(m[k].beta_pi)}</td><td>{f(m[k].beta_y)}</td><td>{f(m[k].implied_neutral_nominal, 2)}</td><td>{f(m[k].r2)}</td></tr>)}</tbody>
+    </table>
+  </div>
+</Base>
+<script>
+  import { mountCharts } from "../lib/render.js";
+  mountCharts();
+</script>

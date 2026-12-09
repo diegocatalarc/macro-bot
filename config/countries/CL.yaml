@@ -1,6 +1,8 @@
 # Catálogo de indicadores para Chile.
 # Cada indicador lista `sources` en orden de prioridad: se usa la primera que responda.
 # `bcch` (API BDE del Banco Central de Chile) requiere credenciales; si no están, se usa el respaldo público.
+# Códigos BCCh verificados con `macro bcch-search` / catálogo SearchSeries (2026-11-27).
+# `agg`: cómo se agregan series diarias BCCh al mes (mean | last). `scale`: homogeneiza unidades del respaldo.
 country:
   iso2: CL
   iso3: CHL
@@ -19,11 +21,30 @@ indicators:
   - id: gdp_real_sa
     label_es: PIB real desestacionalizado
     label_en: Real GDP, seasonally adjusted
-    unit: CLP millones (encadenado, ref. 2018)
+    unit: CLP miles de millones (encadenado, ref. 2018)
     freq: Q
     block: activity
     sources:
-      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.B1GQ._Z._Z._Z.XDC.L.N.T0101"}
+      - {source: bcch, key: F032.PIB.FLU.R.CLP.EP18.Z.Z.1.T}
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.B1GQ._Z._Z._Z.XDC.L.N.T0101", scale: 0.001}
+
+  - id: gdp_real_nsa
+    label_es: PIB real (serie original)
+    label_en: Real GDP (not seasonally adjusted)
+    unit: CLP miles de millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: bcch, key: F032.PIB.FLU.R.CLP.EP18.Z.Z.0.T}
+
+  - id: domestic_demand
+    label_es: Demanda interna
+    label_en: Domestic demand
+    unit: CLP miles de millones (encadenado, ref. 2018)
+    freq: Q
+    block: activity
+    sources:
+      - {source: bcch, key: F033.DDI.FLU.R.CLP.EP18.3.T}
 
   - id: imacec
     label_es: IMACEC (índice, desestacionalizado)
@@ -32,7 +53,25 @@ indicators:
     freq: M
     block: activity
     sources:
-      - {source: bcch, key: "F032.IMC.IND.Z.Z.EP18.Z.Z.1.M"}   # verificar con `macro bcch-search IMACEC`
+      - {source: bcch, key: F032.IMC.IND.Z.Z.EP18.Z.Z.1.M}
+
+  - id: imacec_nsa
+    label_es: IMACEC (índice, serie original)
+    label_en: IMACEC monthly activity index (n.s.a.)
+    unit: índice 2018=100
+    freq: M
+    block: activity
+    sources:
+      - {source: bcch, key: F032.IMC.IND.Z.Z.EP18.Z.Z.0.M}
+
+  - id: imacec_nonmining
+    label_es: IMACEC no minero (desestacionalizado)
+    label_en: Non-mining IMACEC (s.a.)
+    unit: índice 2018=100
+    freq: M
+    block: activity
+    sources:
+      - {source: bcch, key: F032.IMC.IND.Z.Z.EP18.N03.Z.1.M}
 
   - id: unemployment_rate
     label_es: Tasa de desempleo (desestacionalizada)
@@ -43,14 +82,33 @@ indicators:
     sources:
       - {source: oecd, key: "OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/CHL.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M"}
 
+  - id: wages_nominal
+    label_es: Índice de remuneraciones nominal (INE, empalmado)
+    label_en: Nominal wage index (INE, spliced)
+    unit: índice 2023=100
+    freq: M
+    block: labour
+    sources:
+      - {source: bcch, key: G049.RMM.IND.INE23.NE.M}
+
+  - id: wages_real
+    label_es: Índice de remuneraciones real (INE, empalmado)
+    label_en: Real wage index (INE, spliced)
+    unit: índice 2023=100
+    freq: M
+    block: labour
+    sources:
+      - {source: bcch, key: G049.RMM.IND.INE23.R.M}
+
   # ---------------- Precios ----------------
   - id: cpi_index
     label_es: IPC (índice)
     label_en: Consumer price index
-    unit: índice 2010=100
+    unit: índice 2023=100 (BCCh empalme; respaldo BIS 2010=100)
     freq: M
     block: prices
     sources:
+      - {source: bcch, key: G073.IPC.IND.2023.M}
       - {source: bis, key: "WS_LONG_CPI/M.CL.628"}
 
   - id: cpi_yoy
@@ -60,16 +118,156 @@ indicators:
     freq: M
     block: prices
     sources:
+      - {source: bcch, key: G073.IPC.V12.2023.M}
       - {source: bis, key: "WS_LONG_CPI/M.CL.771"}
+
+  # Subyacente: con la canasta 2023 el BCCh usa "IPC sin volátiles" (IPCSV) como medida principal.
+  # El IPC SAE oficial INE empalmado solo existe desde 2009-12.
+  - id: cpi_core_index
+    label_es: IPC sin volátiles (índice)
+    label_en: CPI excluding volatiles (index)
+    unit: índice 2023=100
+    freq: M
+    block: prices
+    sources:
+      - {source: bcch, key: G073.IPCSV.IND.2023.M}
+
+  - id: cpi_core_yoy
+    label_es: Inflación IPC sin volátiles, anual
+    label_en: CPI inflation excluding volatiles, y/y
+    unit: "%"
+    freq: M
+    block: prices
+    sources:
+      - {source: bcch, key: G073.IPCSV.V12.2023.M}
+
+  - id: cpi_sae_index
+    label_es: IPC SAE (sin alimentos ni energía, INE)
+    label_en: CPI excluding food and energy (INE)
+    unit: índice 2023=100
+    freq: M
+    block: prices
+    sources:
+      - {source: bcch, key: F074.IPCSAE.IND.Z.EP23.Z.M}
+
+  - id: cpi_goods_core_index
+    label_es: IPC bienes sin volátiles (índice)
+    label_en: CPI goods excluding volatiles (index)
+    unit: índice 2023=100
+    freq: M
+    block: prices
+    sources:
+      - {source: bcch, key: G073.IPCBSV.IND.2023.M}
+
+  - id: cpi_services_core_index
+    label_es: IPC servicios sin volátiles (índice)
+    label_en: CPI services excluding volatiles (index)
+    unit: índice 2023=100
+    freq: M
+    block: prices
+    sources:
+      - {source: bcch, key: G073.IPCSSV.IND.2023.M}
+
+  - id: cpi_volatile_index
+    label_es: IPC volátiles (índice)
+    label_en: CPI volatile items (index)
+    unit: índice 2023=100
+    freq: M
+    block: prices
+    sources:
+      - {source: bcch, key: G073.IPCV.IND.2023.M}
+
+  # ---------------- Expectativas (EEE mensual; EOF quincenal → último dato del mes) ----------------
+  - id: infl_exp_eee_11m
+    label_es: Expectativa de inflación a 11 meses (EEE, mediana)
+    label_en: Inflation expectations 11 months ahead (EEE survey, median)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.IPC.V12.14.M}
+
+  - id: infl_exp_eee_23m
+    label_es: Expectativa de inflación a 23 meses (EEE, mediana)
+    label_en: Inflation expectations 23 months ahead (EEE survey, median)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.IPC.V12.15.M}
+
+  - id: infl_exp_eof_12m
+    label_es: Expectativa de inflación 12 meses (EOF)
+    label_en: Inflation expectations 12 months ahead (EOF survey)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.EOF.VII.12MS.D, agg: last}
+
+  - id: tpm_exp_eee_11m
+    label_es: TPM esperada dentro de 11 meses (EEE, mediana)
+    label_en: Expected policy rate in 11 months (EEE survey, median)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.TPM.TAS.14.M}
+
+  - id: tpm_exp_eee_23m
+    label_es: TPM esperada dentro de 23 meses (EEE, mediana)
+    label_en: Expected policy rate in 23 months (EEE survey, median)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.TPM.TAS.15.M}
+
+  - id: tpm_exp_eee_lp
+    label_es: TPM esperada de largo plazo (EEE, mediana)
+    label_en: Long-run expected policy rate (EEE survey, median)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.TPM.TAS.LP.M}
+
+  - id: infl_exp_eee_lp
+    label_es: Inflación esperada de largo plazo (EEE, mediana)
+    label_en: Long-run inflation expectations (EEE survey, median)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.IPC.V12.LP.M}
+
+  - id: tpm_exp_eof_12m
+    label_es: TPM esperada a 12 meses (EOF)
+    label_en: Expected policy rate 12 months ahead (EOF survey)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.EOF.TPM.12MS.D, agg: last}
+
+  - id: tpm_exp_eof_24m
+    label_es: TPM esperada a 24 meses (EOF)
+    label_en: Expected policy rate 24 months ahead (EOF survey)
+    unit: "%"
+    freq: M
+    block: expectations
+    sources:
+      - {source: bcch, key: F089.EOF.TPM.24MS.D, agg: last}
 
   # ---------------- Política monetaria y finanzas ----------------
   - id: policy_rate
     label_es: Tasa de Política Monetaria (TPM)
     label_en: Monetary policy rate
-    unit: "%"
+    unit: "% (fin de mes)"
     freq: M
     block: monetary
     sources:
+      - {source: bcch, key: F022.TPM.TIN.D001.NO.Z.D, agg: last}
       - {source: bis, key: "WS_CBPOL/M.CL"}
 
   - id: usdclp
@@ -79,6 +277,7 @@ indicators:
     freq: M
     block: external
     sources:
+      - {source: bcch, key: F073.TCO.PRE.Z.D, agg: mean}   # dólar observado
       - {source: bis, key: "WS_XRU/M.CL.CLP.A"}
 
   - id: reer
@@ -136,6 +335,15 @@ indicators:
     sources:
       - {source: fred, key: FEDFUNDS}
 
+  - id: us_cpi
+    label_es: IPC de EE.UU. (todos los ítems, s.a.)
+    label_en: US CPI (all items, s.a.)
+    unit: índice 1982-84=100
+    freq: M
+    block: global
+    sources:
+      - {source: fred, key: CPIAUCSL}
+
   - id: us_10y
     label_es: Bono del Tesoro EE.UU. a 10 años
     label_en: US 10-year Treasury yield
@@ -146,69 +354,76 @@ indicators:
       - {source: fred, key: GS10}
 
 
-  # ---------------- PIB por componentes del gasto (OCDE, volumen encadenado, s.a.) ----------------
+  # ---------------- PIB por componentes del gasto (BCCh; respaldo OCDE; volumen encadenado, s.a.) ----------------
   - id: cons_private
     label_es: Consumo privado (hogares e IPSFL)
     label_en: Private consumption (households & NPISH)
-    unit: CLP millones (encadenado, ref. 2018)
+    unit: CLP miles de millones (encadenado, ref. 2018)
     freq: Q
     block: activity
     sources:
-      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1M.S1.P3._Z._Z._T.XDC.L.N.T0102"}
+      - {source: bcch, key: F033.CPR.FLU.R.CLP.EP18.3.T}
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1M.S1.P3._Z._Z._T.XDC.L.N.T0102", scale: 0.001}
 
   - id: cons_government
     label_es: Consumo de gobierno
     label_en: Government consumption
-    unit: CLP millones (encadenado, ref. 2018)
+    unit: CLP miles de millones (encadenado, ref. 2018)
     freq: Q
     block: activity
     sources:
-      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S13.S1.P3._Z._Z._T.XDC.L.N.T0102"}
+      - {source: bcch, key: F033.COG.FLU.R.CLP.EP18.3.T}
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S13.S1.P3._Z._Z._T.XDC.L.N.T0102", scale: 0.001}
 
   - id: gfcf
     label_es: Formación bruta de capital fijo
     label_en: Gross fixed capital formation
-    unit: CLP millones (encadenado, ref. 2018)
+    unit: CLP miles de millones (encadenado, ref. 2018)
     freq: Q
     block: activity
     sources:
-      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P51G._Z._T._Z.XDC.L.N.T0102"}
+      - {source: bcch, key: F033.FKF.FLU.R.CLP.EP18.3.T}
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P51G._Z._T._Z.XDC.L.N.T0102", scale: 0.001}
 
   - id: gfcf_machinery
     label_es: Inversión en maquinaria y equipo
     label_en: Investment in machinery & equipment
-    unit: CLP millones (encadenado, ref. 2018)
+    unit: CLP miles de millones (encadenado, ref. 2018)
     freq: Q
     block: activity
     sources:
-      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P51G.N11MG._T._Z.XDC.L.N.T0102"}
+      - {source: bcch, key: F033.FKO.FLU.R.CLP.EP18.3.T}
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P51G.N11MG._T._Z.XDC.L.N.T0102", scale: 0.001}
 
   - id: gfcf_construction
     label_es: Inversión en construcción
     label_en: Investment in construction
-    unit: CLP millones (encadenado, ref. 2018)
+    unit: CLP miles de millones (encadenado, ref. 2018)
     freq: Q
     block: activity
     sources:
-      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P51G.N112G._T._Z.XDC.L.N.T0102"}
+      - {source: bcch, key: F033.FKK.FLU.R.CLP.EP18.3.T}
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P51G.N112G._T._Z.XDC.L.N.T0102", scale: 0.001}
 
   - id: exports
     label_es: Exportaciones de bienes y servicios
     label_en: Exports of goods & services
-    unit: CLP millones (encadenado, ref. 2018)
+    unit: CLP miles de millones (encadenado, ref. 2018)
     freq: Q
     block: activity
     sources:
-      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P6._Z._Z._Z.XDC.L.N.T0102"}
+      - {source: bcch, key: F033.XBS.FLU.R.CLP.EP18.3.T}
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P6._Z._Z._Z.XDC.L.N.T0102", scale: 0.001}
 
   - id: imports
     label_es: Importaciones de bienes y servicios
     label_en: Imports of goods & services
-    unit: CLP millones (encadenado, ref. 2018)
+    unit: CLP miles de millones (encadenado, ref. 2018)
     freq: Q
     block: activity
     sources:
-      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P7._Z._Z._Z.XDC.L.N.T0102"}
+      - {source: bcch, key: F033.IBS.FLU.R.CLP.EP18.3.T}
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.P7._Z._Z._Z.XDC.L.N.T0102", scale: 0.001}
 
   # ---------------- Mercados financieros (OCDE) ----------------
   - id: interbank_3m
@@ -220,14 +435,60 @@ indicators:
     sources:
       - {source: oecd, key: "OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHL.M.IR3TIB.PA._Z._Z._Z._Z.N"}
 
-  - id: bond_10y
-    label_es: Tasa de bono de largo plazo (10 años, CLP)
-    label_en: Long-term government bond yield (10y, CLP)
+  - id: interbank_overnight
+    label_es: Tasa interbancaria a 1 día (promedio)
+    label_en: Overnight interbank rate (average)
     unit: "%"
     freq: M
     block: financial
     sources:
+      - {source: bcch, key: F022.TIB.TIP.D001.NO.Z.M}
+
+  - id: bcp_2y
+    label_es: Tasa BCP 2 años (mercado secundario, pesos)
+    label_en: 2-year BCP yield (secondary market, CLP)
+    unit: "%"
+    freq: M
+    block: financial
+    sources:
+      - {source: bcch, key: F022.BCLP.TIS.AN02.NO.Z.D, agg: mean}
+
+  - id: bcp_5y
+    label_es: Tasa BCP 5 años (mercado secundario, pesos)
+    label_en: 5-year BCP yield (secondary market, CLP)
+    unit: "%"
+    freq: M
+    block: financial
+    sources:
+      - {source: bcch, key: F022.BCLP.TIS.AN05.NO.Z.D, agg: mean}
+
+  - id: bond_10y
+    label_es: Tasa BCP 10 años (mercado secundario, pesos)
+    label_en: 10-year BCP yield (secondary market, CLP)
+    unit: "%"
+    freq: M
+    block: financial
+    sources:
+      - {source: bcch, key: F022.BCLP.TIS.AN10.NO.Z.D, agg: mean}
       - {source: oecd, key: "OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHL.M.IRLT.PA._Z._Z._Z._Z.N"}
+
+  - id: bcu_5y
+    label_es: Tasa BCU/BTU 5 años (mercado secundario, UF)
+    label_en: 5-year BCU/BTU yield (secondary market, inflation-indexed UF)
+    unit: "%"
+    freq: M
+    block: financial
+    sources:
+      - {source: bcch, key: F022.BUF.TIS.AN05.UF.Z.D, agg: mean}
+
+  - id: bcu_10y
+    label_es: Tasa BCU/BTU 10 años (mercado secundario, UF)
+    label_en: 10-year BCU/BTU yield (secondary market, inflation-indexed UF)
+    unit: "%"
+    freq: M
+    block: financial
+    sources:
+      - {source: bcch, key: F022.BUF.TIS.AN10.UF.Z.D, agg: mean}
 
   - id: stock_index
     label_es: Índice bursátil (IPSA, OCDE)
@@ -247,6 +508,51 @@ indicators:
     block: check
     sources:
       - {source: oecd, key: "OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/CHL.M.IRSTCI.PA._Z._Z._Z._Z.N"}
+
+  - id: x_policy_rate_bis
+    label_es: TPM según BIS (contraste)
+    label_en: Policy rate per BIS (cross-check)
+    unit: "%"
+    freq: M
+    block: check
+    sources:
+      - {source: bis, key: "WS_CBPOL/M.CL"}
+
+  - id: x_usdclp_bis
+    label_es: Tipo de cambio según BIS (contraste)
+    label_en: Exchange rate per BIS (cross-check)
+    unit: CLP/USD
+    freq: M
+    block: check
+    sources:
+      - {source: bis, key: "WS_XRU/M.CL.CLP.A"}
+
+  - id: x_cpi_yoy_bis
+    label_es: Inflación IPC según BIS (contraste)
+    label_en: CPI inflation per BIS (cross-check)
+    unit: "%"
+    freq: M
+    block: check
+    sources:
+      - {source: bis, key: "WS_LONG_CPI/M.CL.771"}
+
+  - id: x_gdp_real_sa_oecd
+    label_es: PIB real s.a. según OCDE (contraste)
+    label_en: Real GDP s.a. per OECD (cross-check)
+    unit: CLP miles de millones (encadenado, ref. 2018)
+    freq: Q
+    block: check
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S1.S1.B1GQ._Z._Z._Z.XDC.L.N.T0101", scale: 0.001}
+
+  - id: x_cons_government_oecd
+    label_es: Consumo de gobierno según OCDE (contraste)
+    label_en: Government consumption per OECD (cross-check)
+    unit: CLP miles de millones (encadenado, ref. 2018)
+    freq: Q
+    block: check
+    sources:
+      - {source: oecd, key: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,1.1/Q.Y.CHL.S13.S1.P3._Z._Z._T.XDC.L.N.T0102", scale: 0.001}
 
   - id: x_usdclp_oecd
     label_es: Tipo de cambio según OCDE (contraste)
@@ -322,19 +628,34 @@ indicators:
     sources:
       - {source: worldbank, key: NY.GDP.PCAP.PP.KD/CL}
 
+# ---------------- Informe ----------------
+report:
+  narrative: llm            # rules | llm (el LLM reescribe sobre el borrador por reglas; ver report/llm_narrative.py)
+  llm:
+    provider: deepseek      # documentación: https://api-docs.deepseek.com/
+    model: deepseek-v4-pro
+    reasoning_effort: high
+
 # ---------------- Controles de calidad ----------------
 # max_lag: atraso máximo aceptable del último dato (en períodos de la frecuencia)
 quality:
   max_lag: {M: 3, Q: 2, A: 2}
   outlier_z: 4.0           # z-score robusto (MAD) sobre variaciones
   # tasas administradas (se mueven en escalones): el test de atípicos no aplica
-  skip_outliers: [policy_rate, x_policy_rate_oecd, fed_funds]
+  skip_outliers: [policy_rate, x_policy_rate_oecd, x_policy_rate_bis, fed_funds, interbank_overnight,
+                  tpm_exp_eee_11m, tpm_exp_eee_23m, tpm_exp_eee_lp, tpm_exp_eof_12m, tpm_exp_eof_24m]
   cross_checks:
-    - {a: policy_rate, b: x_policy_rate_oecd, transform: level, tol: 0.30, label: "TPM: BIS (fin de mes) vs OCDE (promedio)"}
-    - {a: usdclp, b: x_usdclp_oecd, transform: level_pct, tol: 1.0, label: "USD/CLP: BIS vs OCDE"}
-    - {a: gdp_real_sa, b: x_gdp_growth_wb, transform: annual_growth, tol: 0.3, label: "Crecimiento anual PIB: OCDE vs Banco Mundial"}
-    - {a: gdp_real_sa, b: weo_gdp_growth, transform: annual_growth, tol: 0.3, label: "Crecimiento anual PIB: OCDE vs FMI"}
-    - {a: cpi_index, b: cpi_yoy, transform: yoy_vs_level, tol: 0.05, label: "Inflación: índice vs variación publicada (BIS)"}
+    - {a: policy_rate, b: x_policy_rate_bis, transform: level, tol: 0.05, label: "TPM fin de mes: BCCh vs BIS"}
+    - {a: policy_rate, b: x_policy_rate_oecd, transform: level, tol: 0.30, label: "TPM: BCCh (fin de mes) vs OCDE (promedio)"}
+    - {a: usdclp, b: x_usdclp_bis, transform: level_pct, tol: 0.5, label: "USD/CLP promedio: BCCh (dólar observado) vs BIS"}
+    - {a: usdclp, b: x_usdclp_oecd, transform: level_pct, tol: 1.0, label: "USD/CLP promedio: BCCh vs OCDE"}
+    - {a: cpi_yoy, b: x_cpi_yoy_bis, transform: level, tol: 0.15, label: "Inflación IPC anual: BCCh vs BIS"}
+    - {a: gdp_real_sa, b: x_gdp_real_sa_oecd, transform: qoq_growth, tol: 0.3, label: "PIB s.a. t/t: BCCh vs OCDE"}
+    - {a: cons_government, b: x_cons_government_oecd, transform: qoq_growth, tol: 0.5, label: "Consumo de gobierno s.a. t/t: BCCh vs OCDE"}
+    - {a: interbank_overnight, b: policy_rate, transform: level, tol: 0.25, label: "Interbancaria 1 día vs TPM (BCCh)"}
+    - {a: gdp_real_sa, b: x_gdp_growth_wb, transform: annual_growth, tol: 0.3, label: "Crecimiento anual PIB: BCCh vs Banco Mundial"}
+    - {a: gdp_real_sa, b: weo_gdp_growth, transform: annual_growth, tol: 0.3, label: "Crecimiento anual PIB: BCCh vs FMI"}
+    - {a: cpi_index, b: cpi_yoy, transform: yoy_vs_level, tol: 0.05, label: "Inflación: índice vs variación publicada (BCCh)"}
 
 # ---------------- Parámetros de análisis ----------------
 analysis:
@@ -342,6 +663,72 @@ analysis:
   # Tasa neutral real: SUPUESTO de calibración (1,0%). Se reemplazará por la estimación propia
   # (Holston-Laubach-Williams / modelo semiestructural, Paso 3b) y se contrastará con el rango que
   # publica el BCCh en su IPoM.
-  r_star_real: 1.0
+  # Tasa neutral real usada en las reglas de Taylor: "estimated" = promedio de las estimaciones propias
+  # (HLW, QPM, BVAR, EEE; Paso 3b). Un número fija un supuesto de calibración.
+  r_star_real: estimated
+  r_star_fallback: 1.0
   taylor: {a_pi: 0.5, a_y: 0.5, rho: 0.85}
+
+  # ---------------- Paso 3b: modelos (todos los supuestos explícitos) ----------------
+  covid_quarters: ["2020Q2", "2021Q4"]   # rango enmascarado en HLW/QPM/BVAR
+  rstar:                                  # Holston-Laubach-Williams adaptado (analysis/rstar.py)
+    start: "2002Q1"                       # TPM nominal desde agosto 2001
+    lambda_g: 0.05                        # SUPUESTO señal-ruido σ_g/σ_y* (sensibilidad: ×0,5 y ×2)
+    lambda_z: 0.03                        # SUPUESTO señal-ruido de z (sensibilidad: ×0,5 y ×2)
+    z_rho: 0.95                           # z revierte a 0: anclaje de economía abierta (con 1,0 r* no se identifica)
+    priors:                               # moda posterior: {parámetro: [media, desv]}
+      a1: [1.1, 0.2]
+      a2: [-0.25, 0.15]
+      a_r: [-0.10, 0.03]
+      b_pi: [0.6, 0.15]
+      b_y: [0.12, 0.05]
+      b_e: [0.03, 0.015]
+      s_ytilde: [0.6, 0.2]
+      s_ystar: [0.4, 0.15]
+  qpm:                                    # modelo semiestructural (analysis/qpm.py)
+    start: "2002Q1"
+    params: {}                            # sobrescribe la calibración por defecto de qpm.DEFAULT_PARAMS
+    param_priors: {r_ss: [1.0, 1.0], g_ss: [2.5, 1.0]}
+    shock_priors:                         # desviaciones (trimestrales; tasas en % anualizado)
+      e_ybar: [0.3, 0.1]
+      e_g: [0.1, 0.05]
+      e_yhat: [0.5, 0.2]
+      e_pi: [0.8, 0.3]
+      e_v: [2.0, 1.0]
+      e_i: [0.4, 0.2]
+      e_rbar: [0.1, 0.05]
+      e_z: [2.0, 1.0]
+      e_zbar: [1.0, 0.5]
+      e_dz: [0.2, 0.1]
+      e_rwbar: [0.1, 0.05]
+      e_rwgap: [0.5, 0.2]
+    horizon: 12
+  bvar:                                   # BVAR de estado estacionario de Villani (analysis/bvar.py)
+    start: "2002Q1"
+    lags: 4
+    lambda1: 0.2
+    lambda2: 0.5
+    lambda3: 1.0
+    delta: {tpm: 0.9, fed: 0.9, infl: 0.5}
+    steady_state:                         # prior de medias de largo plazo: [media, desv]
+      gdp: [2.0, 0.75]                    # crecimiento tendencial (% anual)
+      infl: [3.0, 0.25]                   # meta de inflación, con alta credibilidad
+      tpm: [4.0, 0.75]                    # neutral nominal ≈ r* 1% + meta 3%
+      copper: [0.0, 5.0]
+      reer: [0.0, 2.0]
+      fed: [3.0, 1.0]
+    horizon: 12
+  nowcast:                                # DFM de frecuencia mixta (analysis/nowcast.py)
+    start: "2004-01"
+    mask_months: ["2020-03", "2021-06"]
+    mask_quarters: ["2020Q1", "2021Q2"]
+    n_eval: 8
+    blocks:
+      imacec: [real]
+      imacec_nonmining: [real]
+      unemployment_rate: [real]
+      wages_real: [real]
+      copper_price: [fin]
+      stock_index: [fin]
+      usdclp: [fin]
   reaction_sample: ["2002Q1", "2019Q4"]   # post-nominalización de la TPM, pre-pandemia

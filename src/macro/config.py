@@ -14,6 +14,11 @@ DATA_DIR = ROOT / "data"
 class SourceSpec:
     source: str
     key: str
+    # Agregación de datos de mayor frecuencia (p. ej. diarios BCCh) al período del indicador:
+    # "mean" (promedio) o "last" (último dato). Solo la usan fuentes que la soportan (bcch).
+    agg: str | None = None
+    # Factor multiplicativo para homogeneizar unidades entre fuentes (p. ej. 0.001: millones → miles de millones).
+    scale: float | None = None
 
 
 @dataclass(frozen=True)
@@ -35,6 +40,7 @@ class CountryConfig:
     indicators: list[Indicator]
     quality: dict = field(default_factory=dict)
     analysis: dict = field(default_factory=dict)
+    report: dict = field(default_factory=dict)
 
     def indicator(self, ind_id: str) -> Indicator:
         for i in self.indicators:
@@ -56,4 +62,5 @@ def load_country(iso2: str) -> CountryConfig:
     if len(ids) != len(set(ids)):
         raise ValueError(f"IDs de indicador duplicados en {path}")
     return CountryConfig(iso2=raw["country"]["iso2"], meta=raw["country"], start=raw.get("start", "1990-01"), indicators=inds,
-                         quality=raw.get("quality", {}), analysis=raw.get("analysis", {}))
+                         quality=raw.get("quality", {}), analysis=raw.get("analysis", {}),
+                         report=raw.get("report", {}))

@@ -1,0 +1,178 @@
+id,value,unit,period,source,label_es,label_en
+gdp_yoy,-2.1,%,2026Q3,BCCh,"PIB desestacionalizado, variación anual","GDP s.a., year-on-year growth"
+gdp_yoy_nsa,-1.1,%,2026Q3,BCCh,"PIB, variación anual (serie original, convención oficial)","GDP, year-on-year growth (unadjusted series, official convention)"
+gdp_qoq,-1.8,%,2026Q3,BCCh,"PIB desestacionalizado, variación trimestral","GDP s.a., quarter-on-quarter growth"
+gdp_qoq_saar,-7.3,%,2026Q3,BCCh,"PIB, variación trimestral anualizada (log)","GDP, q/q annualised (log)"
+domestic_demand_yoy,-2.2,%,2026Q3,BCCh,"Demanda interna (s.a.), variación anual","Domestic demand (s.a.), y/y"
+imacec_mom,1.8,%,2026-09,BCCh,"IMACEC desestacionalizado, variación mensual","IMACEC s.a., m/m"
+imacec_yoy,-1.3,%,2026-09,BCCh,"IMACEC desestacionalizado, variación anual","IMACEC s.a., y/y"
+imacec_nonmining_mom,1.0,%,2026-09,BCCh,"IMACEC no minero desestacionalizado, variación mensual","Non-mining IMACEC s.a., m/m"
+imacec_nonmining_yoy,0.6,%,2026-09,BCCh,"IMACEC no minero desestacionalizado, variación anual","Non-mining IMACEC s.a., y/y"
+imacec_yoy_nsa,-0.1,%,2026-09,BCCh,"IMACEC, variación anual (serie original, convención oficial)","IMACEC, y/y (unadjusted, official convention)"
+cons_private_yoy,0.4,%,2026Q3,BCCh,"Consumo privado, variación anual","Private consumption, year-on-year"
+cons_private_qoq,-0.3,%,2026Q3,BCCh,"Consumo privado (s.a.), variación trimestral","Private consumption (s.a.), q/q"
+cons_government_yoy,1.6,%,2026Q3,BCCh,"Consumo de gobierno, variación anual","Government consumption, year-on-year"
+cons_government_qoq,-0.3,%,2026Q3,BCCh,"Consumo de gobierno (s.a.), variación trimestral","Government consumption (s.a.), q/q"
+gfcf_yoy,-7.5,%,2026Q3,BCCh,"Formación bruta de capital fijo, variación anual","Gross fixed capital formation, year-on-year"
+gfcf_qoq,-3.6,%,2026Q3,BCCh,"Formación bruta de capital fijo (s.a.), variación trimestral","Gross fixed capital formation (s.a.), q/q"
+exports_yoy,-1.9,%,2026Q3,BCCh,"Exportaciones, variación anual","Exports, year-on-year"
+exports_qoq,-2.1,%,2026Q3,BCCh,"Exportaciones (s.a.), variación trimestral","Exports (s.a.), q/q"
+imports_yoy,-2.0,%,2026Q3,BCCh,"Importaciones, variación anual","Imports, year-on-year"
+imports_qoq,0.8,%,2026Q3,BCCh,"Importaciones (s.a.), variación trimestral","Imports (s.a.), q/q"
+unemployment,9.6,%,2026-08,OCDE,Tasa de desempleo (desestacionalizada),Unemployment rate (s.a.)
+unemployment_chg_12m,1.2,pp,2026-08,OCDE,"Desempleo, cambio en 12 meses","Unemployment, 12-month change"
+wages_nominal_yoy,7.7,%,2026-09,BCCh (INE),"Remuneraciones nominales, variación anual","Nominal wages, y/y"
+wages_real_yoy,3.5,%,2026-09,BCCh (INE),"Remuneraciones reales, variación anual","Real wages, y/y"
+cpi_yoy,4.5,%,2026-10,BCCh (INE),Inflación IPC anual,"CPI inflation, y/y"
+cpi_yoy_vs_target,1.5,pp,2026-10,BCCh (INE),Inflación: desvío respecto de la meta,Inflation: deviation from target
+cpi_core_yoy,3.3,%,2026-10,BCCh (INE),"Inflación IPC sin volátiles, anual (subyacente BCCh)","CPI inflation excluding volatiles, y/y (BCCh core)"
+cpi_sae_yoy,3.3,%,2026-10,BCCh (INE),"Inflación IPC SAE (sin alimentos ni energía), anual","CPI excluding food and energy, y/y"
+cpi_goods_core_yoy,2.0,%,2026-10,BCCh (INE),"Inflación de bienes sin volátiles, anual","Goods inflation excluding volatiles, y/y"
+cpi_services_core_yoy,4.2,%,2026-10,BCCh (INE),"Inflación de servicios sin volátiles, anual","Services inflation excluding volatiles, y/y"
+cpi_volatile_yoy,6.5,%,2026-10,BCCh (INE),"Inflación de productos volátiles, anual","Volatile-items inflation, y/y"
+infl_exp_eee_11m,3.5,%,2026-11,BCCh,Expectativa de inflación a 11 meses (EEE),"Inflation expectations, 11 months (EEE)"
+infl_exp_eee_23m,3.0,%,2026-11,BCCh,Expectativa de inflación a 23 meses (EEE),"Inflation expectations, 23 months (EEE)"
+infl_exp_eof_12m,3.4,%,2026-11,BCCh,Expectativa de inflación a 12 meses (EOF),"Inflation expectations, 12 months (EOF)"
+tpm_exp_eee_11m,4.5,%,2026-11,BCCh,TPM esperada en 11 meses (EEE),Expected policy rate in 11 months (EEE)
+tpm_exp_eee_23m,4.25,%,2026-11,BCCh,TPM esperada en 23 meses (EEE),Expected policy rate in 23 months (EEE)
+tpm_exp_eof_12m,4.5,%,2026-11,BCCh,TPM esperada en 12 meses (EOF),Expected policy rate in 12 months (EOF)
+tpm_exp_eof_24m,4.5,%,2026-11,BCCh,TPM esperada en 24 meses (EOF),Expected policy rate in 24 months (EOF)
+infl_exp_23m_vs_target,0.0,pp,2026-11,BCCh,Expectativa a 23 meses (EEE): desvío respecto de la meta,23-month expectations (EEE): deviation from target
+inflation_target,3.0,%,—,BCCh,Meta de inflación,Inflation target
+target_band_low,2.0,%,—,BCCh,Rango de tolerancia: límite inferior,Tolerance range: lower bound
+target_band_high,4.0,%,—,BCCh,Rango de tolerancia: límite superior,Tolerance range: upper bound
+cpi_3m_saar,6.1,%,2026-10,BCCh (INE),"IPC, variación 3 meses anualizada (sin desestacionalizar)","CPI, 3-month annualised (not s.a.)"
+output_gap,-3.3,% del PIB potencial,2026Q3,Cálculo propio,Brecha de producto (promedio de métodos),Output gap (average of methods)
+output_gap_low,-3.6,% del PIB potencial,2026Q3,Cálculo propio,"Brecha de producto, mínimo entre métodos","Output gap, lowest estimate"
+output_gap_high,-3.1,% del PIB potencial,2026Q3,Cálculo propio,"Brecha de producto, máximo entre métodos","Output gap, highest estimate"
+r_star_hlw,1.38,%,2026Q3,Cálculo propio,"Tasa neutral real, HLW adaptado (suavizada)","Neutral real rate, adapted HLW (smoothed)"
+r_star_hlw_se,1.56,pp,2026Q3,Cálculo propio,Tasa neutral HLW: error estándar de filtrado,HLW neutral rate: filtering standard error
+r_star_hlw_filtered,1.38,%,2026Q3,Cálculo propio,"Tasa neutral real, HLW (filtrada, tiempo real)","Neutral real rate, HLW (one-sided, real time)"
+r_star_hlw_grid_low,-0.01,%,2026Q3,Cálculo propio,Tasa neutral HLW: mínimo entre supuestos señal-ruido,HLW neutral rate: lowest across signal-to-noise assumptions
+r_star_hlw_grid_high,2.3,%,2026Q3,Cálculo propio,Tasa neutral HLW: máximo entre supuestos señal-ruido,HLW neutral rate: highest across signal-to-noise assumptions
+potential_growth_hlw,1.85,%,2026Q3,Cálculo propio,Crecimiento tendencial (HLW),Trend growth (HLW)
+output_gap_hlw,-1.8,% del PIB potencial,2026Q3,Cálculo propio,Brecha de producto (HLW),Output gap (HLW)
+r_star_qpm,0.88,%,2026Q3,Cálculo propio,"Tasa neutral real, QPM (tendencia de la tasa real)","Neutral real rate, QPM (real-rate trend)"
+r_star_qpm_sd,0.51,pp,2026Q3,Cálculo propio,Tasa neutral QPM: desviación de suavizado,QPM neutral rate: smoothing standard deviation
+output_gap_qpm,-2.1,% del PIB potencial,2026Q3,Cálculo propio,Brecha de producto (QPM),Output gap (QPM)
+output_gap_qpm_sd,0.9,pp,2026Q3,Cálculo propio,Brecha QPM: desviación de suavizado,QPM output gap: smoothing standard deviation
+potential_growth_qpm,2.02,%,2026Q3,Cálculo propio,Crecimiento tendencial (QPM),Trend growth (QPM)
+rer_gap_qpm,-0.8,%,2026Q3,Cálculo propio,Brecha del tipo de cambio real (QPM; + = depreciado),Real exchange rate gap (QPM; + = depreciated)
+r_star_bvar,0.72,%,2026Q3,Cálculo propio,Tasa neutral real implícita en el BVAR (TPM − inflación de largo plazo),Neutral real rate implied by the BVAR (long-run rate − long-run inflation)
+r_star_bvar_sd,0.32,pp,2026Q3,Cálculo propio,Tasa neutral BVAR: desviación posterior,BVAR neutral rate: posterior standard deviation
+potential_growth_bvar,2.5,%,2026Q3,Cálculo propio,Crecimiento de largo plazo (BVAR),Long-run growth (BVAR)
+r_star_survey,1.25,%,2026-11,Cálculo propio (BCCh),Tasa neutral real implícita en la EEE (TPM de largo plazo − inflación de largo plazo),Survey-implied neutral real rate (EEE long-run rate − long-run inflation)
+r_star_estimate,1.06,%,2026Q3,Cálculo propio,"Tasa neutral real: promedio de estimaciones (HLW, QPM, BVAR, EEE)","Neutral real rate: average of estimates (HLW, QPM, BVAR, EEE)"
+r_star_estimate_low,0.72,%,2026Q3,Cálculo propio,Tasa neutral real: estimación más baja,Neutral real rate: lowest estimate
+r_star_estimate_high,1.38,%,2026Q3,Cálculo propio,Tasa neutral real: estimación más alta,Neutral real rate: highest estimate
+proj_qpm_gdp_yoy_h4,3.4,%,2027Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM (mediana)","GDP, y/y: QPM projection (median)"
+proj_qpm_gdp_yoy_h4_lo68,1.5,%,2027Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM, banda 68% inferior","GDP, y/y: QPM projection, 68% band lower"
+proj_qpm_gdp_yoy_h4_hi68,5.4,%,2027Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM, banda 68% superior","GDP, y/y: QPM projection, 68% band upper"
+proj_qpm_gdp_yoy_h4_lo90,0.3,%,2027Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM, banda 90% inferior","GDP, y/y: QPM projection, 90% band lower"
+proj_qpm_gdp_yoy_h4_hi90,6.6,%,2027Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM, banda 90% superior","GDP, y/y: QPM projection, 90% band upper"
+proj_qpm_gdp_yoy_h8,2.9,%,2028Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM (mediana)","GDP, y/y: QPM projection (median)"
+proj_qpm_gdp_yoy_h8_lo68,0.8,%,2028Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM, banda 68% inferior","GDP, y/y: QPM projection, 68% band lower"
+proj_qpm_gdp_yoy_h8_hi68,5.0,%,2028Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM, banda 68% superior","GDP, y/y: QPM projection, 68% band upper"
+proj_qpm_gdp_yoy_h8_lo90,-0.5,%,2028Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM, banda 90% inferior","GDP, y/y: QPM projection, 90% band lower"
+proj_qpm_gdp_yoy_h8_hi90,6.4,%,2028Q3,Cálculo propio (QPM),"PIB, variación anual: proyección QPM, banda 90% superior","GDP, y/y: QPM projection, 90% band upper"
+proj_qpm_cpi_yoy_h4,3.1,%,2027Q3,Cálculo propio (QPM),Inflación IPC anual: proyección QPM (mediana),"CPI inflation, y/y: QPM projection (median)"
+proj_qpm_cpi_yoy_h4_lo68,0.7,%,2027Q3,Cálculo propio (QPM),"Inflación IPC anual: proyección QPM, banda 68% inferior","CPI inflation, y/y: QPM projection, 68% band lower"
+proj_qpm_cpi_yoy_h4_hi68,5.4,%,2027Q3,Cálculo propio (QPM),"Inflación IPC anual: proyección QPM, banda 68% superior","CPI inflation, y/y: QPM projection, 68% band upper"
+proj_qpm_cpi_yoy_h4_lo90,-0.9,%,2027Q3,Cálculo propio (QPM),"Inflación IPC anual: proyección QPM, banda 90% inferior","CPI inflation, y/y: QPM projection, 90% band lower"
+proj_qpm_cpi_yoy_h4_hi90,6.9,%,2027Q3,Cálculo propio (QPM),"Inflación IPC anual: proyección QPM, banda 90% superior","CPI inflation, y/y: QPM projection, 90% band upper"
+proj_qpm_cpi_yoy_h8,2.8,%,2028Q3,Cálculo propio (QPM),Inflación IPC anual: proyección QPM (mediana),"CPI inflation, y/y: QPM projection (median)"
+proj_qpm_cpi_yoy_h8_lo68,0.1,%,2028Q3,Cálculo propio (QPM),"Inflación IPC anual: proyección QPM, banda 68% inferior","CPI inflation, y/y: QPM projection, 68% band lower"
+proj_qpm_cpi_yoy_h8_hi68,5.5,%,2028Q3,Cálculo propio (QPM),"Inflación IPC anual: proyección QPM, banda 68% superior","CPI inflation, y/y: QPM projection, 68% band upper"
+proj_qpm_cpi_yoy_h8_lo90,-1.9,%,2028Q3,Cálculo propio (QPM),"Inflación IPC anual: proyección QPM, banda 90% inferior","CPI inflation, y/y: QPM projection, 90% band lower"
+proj_qpm_cpi_yoy_h8_hi90,7.4,%,2028Q3,Cálculo propio (QPM),"Inflación IPC anual: proyección QPM, banda 90% superior","CPI inflation, y/y: QPM projection, 90% band upper"
+proj_qpm_tpm_h4,3.41,%,2027Q3,Cálculo propio (QPM),TPM: proyección QPM (mediana),Policy rate: QPM projection (median)
+proj_qpm_tpm_h4_lo68,0.9,%,2027Q3,Cálculo propio (QPM),"TPM: proyección QPM, banda 68% inferior","Policy rate: QPM projection, 68% band lower"
+proj_qpm_tpm_h4_hi68,5.9,%,2027Q3,Cálculo propio (QPM),"TPM: proyección QPM, banda 68% superior","Policy rate: QPM projection, 68% band upper"
+proj_qpm_tpm_h4_lo90,-0.8,%,2027Q3,Cálculo propio (QPM),"TPM: proyección QPM, banda 90% inferior","Policy rate: QPM projection, 90% band lower"
+proj_qpm_tpm_h4_hi90,7.5,%,2027Q3,Cálculo propio (QPM),"TPM: proyección QPM, banda 90% superior","Policy rate: QPM projection, 90% band upper"
+proj_qpm_tpm_h8,3.34,%,2028Q3,Cálculo propio (QPM),TPM: proyección QPM (mediana),Policy rate: QPM projection (median)
+proj_qpm_tpm_h8_lo68,0.3,%,2028Q3,Cálculo propio (QPM),"TPM: proyección QPM, banda 68% inferior","Policy rate: QPM projection, 68% band lower"
+proj_qpm_tpm_h8_hi68,6.4,%,2028Q3,Cálculo propio (QPM),"TPM: proyección QPM, banda 68% superior","Policy rate: QPM projection, 68% band upper"
+proj_qpm_tpm_h8_lo90,-1.8,%,2028Q3,Cálculo propio (QPM),"TPM: proyección QPM, banda 90% inferior","Policy rate: QPM projection, 90% band lower"
+proj_qpm_tpm_h8_hi90,8.2,%,2028Q3,Cálculo propio (QPM),"TPM: proyección QPM, banda 90% superior","Policy rate: QPM projection, 90% band upper"
+proj_bvar_gdp_yoy_h4,1.8,%,2027Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR (mediana)","GDP, y/y: BVAR projection (median)"
+proj_bvar_gdp_yoy_h4_lo68,-0.9,%,2027Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR, banda 68% inferior","GDP, y/y: BVAR projection, 68% band lower"
+proj_bvar_gdp_yoy_h4_hi68,4.4,%,2027Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR, banda 68% superior","GDP, y/y: BVAR projection, 68% band upper"
+proj_bvar_gdp_yoy_h4_lo90,-2.6,%,2027Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR, banda 90% inferior","GDP, y/y: BVAR projection, 90% band lower"
+proj_bvar_gdp_yoy_h4_hi90,6.3,%,2027Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR, banda 90% superior","GDP, y/y: BVAR projection, 90% band upper"
+proj_bvar_gdp_yoy_h8,1.9,%,2028Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR (mediana)","GDP, y/y: BVAR projection (median)"
+proj_bvar_gdp_yoy_h8_lo68,-0.8,%,2028Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR, banda 68% inferior","GDP, y/y: BVAR projection, 68% band lower"
+proj_bvar_gdp_yoy_h8_hi68,4.9,%,2028Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR, banda 68% superior","GDP, y/y: BVAR projection, 68% band upper"
+proj_bvar_gdp_yoy_h8_lo90,-2.5,%,2028Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR, banda 90% inferior","GDP, y/y: BVAR projection, 90% band lower"
+proj_bvar_gdp_yoy_h8_hi90,6.6,%,2028Q3,Cálculo propio (BVAR),"PIB, variación anual: proyección BVAR, banda 90% superior","GDP, y/y: BVAR projection, 90% band upper"
+proj_bvar_cpi_yoy_h4,3.6,%,2027Q3,Cálculo propio (BVAR),Inflación IPC anual: proyección BVAR (mediana),"CPI inflation, y/y: BVAR projection (median)"
+proj_bvar_cpi_yoy_h4_lo68,1.3,%,2027Q3,Cálculo propio (BVAR),"Inflación IPC anual: proyección BVAR, banda 68% inferior","CPI inflation, y/y: BVAR projection, 68% band lower"
+proj_bvar_cpi_yoy_h4_hi68,5.9,%,2027Q3,Cálculo propio (BVAR),"Inflación IPC anual: proyección BVAR, banda 68% superior","CPI inflation, y/y: BVAR projection, 68% band upper"
+proj_bvar_cpi_yoy_h4_lo90,-0.4,%,2027Q3,Cálculo propio (BVAR),"Inflación IPC anual: proyección BVAR, banda 90% inferior","CPI inflation, y/y: BVAR projection, 90% band lower"
+proj_bvar_cpi_yoy_h4_hi90,7.4,%,2027Q3,Cálculo propio (BVAR),"Inflación IPC anual: proyección BVAR, banda 90% superior","CPI inflation, y/y: BVAR projection, 90% band upper"
+proj_bvar_cpi_yoy_h8,3.7,%,2028Q3,Cálculo propio (BVAR),Inflación IPC anual: proyección BVAR (mediana),"CPI inflation, y/y: BVAR projection (median)"
+proj_bvar_cpi_yoy_h8_lo68,1.2,%,2028Q3,Cálculo propio (BVAR),"Inflación IPC anual: proyección BVAR, banda 68% inferior","CPI inflation, y/y: BVAR projection, 68% band lower"
+proj_bvar_cpi_yoy_h8_hi68,6.2,%,2028Q3,Cálculo propio (BVAR),"Inflación IPC anual: proyección BVAR, banda 68% superior","CPI inflation, y/y: BVAR projection, 68% band upper"
+proj_bvar_cpi_yoy_h8_lo90,-0.6,%,2028Q3,Cálculo propio (BVAR),"Inflación IPC anual: proyección BVAR, banda 90% inferior","CPI inflation, y/y: BVAR projection, 90% band lower"
+proj_bvar_cpi_yoy_h8_hi90,7.8,%,2028Q3,Cálculo propio (BVAR),"Inflación IPC anual: proyección BVAR, banda 90% superior","CPI inflation, y/y: BVAR projection, 90% band upper"
+proj_bvar_tpm_h4,4.1,%,2027Q3,Cálculo propio (BVAR),TPM: proyección BVAR (mediana),Policy rate: BVAR projection (median)
+proj_bvar_tpm_h4_lo68,2.5,%,2027Q3,Cálculo propio (BVAR),"TPM: proyección BVAR, banda 68% inferior","Policy rate: BVAR projection, 68% band lower"
+proj_bvar_tpm_h4_hi68,5.5,%,2027Q3,Cálculo propio (BVAR),"TPM: proyección BVAR, banda 68% superior","Policy rate: BVAR projection, 68% band upper"
+proj_bvar_tpm_h4_lo90,1.7,%,2027Q3,Cálculo propio (BVAR),"TPM: proyección BVAR, banda 90% inferior","Policy rate: BVAR projection, 90% band lower"
+proj_bvar_tpm_h4_hi90,6.5,%,2027Q3,Cálculo propio (BVAR),"TPM: proyección BVAR, banda 90% superior","Policy rate: BVAR projection, 90% band upper"
+proj_bvar_tpm_h8,4.0,%,2028Q3,Cálculo propio (BVAR),TPM: proyección BVAR (mediana),Policy rate: BVAR projection (median)
+proj_bvar_tpm_h8_lo68,2.1,%,2028Q3,Cálculo propio (BVAR),"TPM: proyección BVAR, banda 68% inferior","Policy rate: BVAR projection, 68% band lower"
+proj_bvar_tpm_h8_hi68,5.9,%,2028Q3,Cálculo propio (BVAR),"TPM: proyección BVAR, banda 68% superior","Policy rate: BVAR projection, 68% band upper"
+proj_bvar_tpm_h8_lo90,0.8,%,2028Q3,Cálculo propio (BVAR),"TPM: proyección BVAR, banda 90% inferior","Policy rate: BVAR projection, 90% band lower"
+proj_bvar_tpm_h8_hi90,7.2,%,2028Q3,Cálculo propio (BVAR),"TPM: proyección BVAR, banda 90% superior","Policy rate: BVAR projection, 90% band upper"
+nowcast_gdp_qoq,1.11,%,2026Q4,Cálculo propio (DFM),"Nowcast del PIB s.a., variación trimestral (DFM)","GDP s.a. nowcast, q/q (DFM)"
+nowcast_gdp_qoq_lo68,0.2,%,2026Q4,Cálculo propio (DFM),Nowcast del PIB: banda 68% inferior,GDP nowcast: 68% band lower
+nowcast_gdp_qoq_hi68,2.02,%,2026Q4,Cálculo propio (DFM),Nowcast del PIB: banda 68% superior,GDP nowcast: 68% band upper
+nowcast_gdp_qoq_ar1,0.8,%,2026Q4,Cálculo propio,Pronóstico ingenuo AR(1) del PIB t/t (referencia),Naive AR(1) GDP q/q forecast (benchmark)
+nowcast_rmse_dfm,0.21,pp,8q,Cálculo propio,Nowcast DFM: error cuadrático medio fuera de muestra (con el trimestre completo de datos mensuales),DFM nowcast: out-of-sample RMSE (with the full quarter of monthly data)
+nowcast_rmse_ar1,1.12,pp,8q,Cálculo propio,AR(1): error cuadrático medio fuera de muestra,AR(1): out-of-sample RMSE
+imacec_carryover,1.02,%,2026Q4,Cálculo propio,Arrastre estadístico del IMACEC s.a. para el trimestre (si se mantiene el último nivel),IMACEC s.a. statistical carry-over for the quarter (if the last level holds)
+tpm,4.5,%,2026-11,BCCh,Tasa de Política Monetaria (fin de mes),Monetary policy rate (end of month)
+tpm_chg_12m,-25.0,pb,2026-11,BCCh,"TPM, cambio en 12 meses","Policy rate, 12-month change"
+real_rate_expost,-0.02,%,2026-10,Cálculo propio,TPM real ex post (TPM menos inflación anual),Ex-post real policy rate (rate minus y/y inflation)
+r_star,1.06,%,est,Cálculo propio,Tasa neutral real usada en reglas (promedio de estimaciones propias),Neutral real rate used in rules (average of own estimates)
+neutral_nominal,4.06,%,est,Cálculo propio,Tasa neutral nominal implícita,Implied neutral nominal rate
+policy_stance,-1.08,pp,2026-10,Cálculo propio,Orientación: TPM real ex post menos tasa neutral real,Stance: ex-post real rate minus neutral real rate
+real_rate_exante,1.0,%,2026-11,Cálculo propio (BCCh),TPM real ex ante (TPM menos expectativa de inflación EEE a 11 meses),Ex-ante real policy rate (rate minus 11-month EEE inflation expectations)
+policy_stance_exante,-0.06,pp,2026-11,Cálculo propio,Orientación: TPM real ex ante menos tasa neutral real,Stance: ex-ante real rate minus neutral real rate
+bcp_2y,5.08,%,2026-10,BCCh,Tasa BCP 2 años (promedio mensual),2-year BCP yield (monthly average)
+bcp_5y,5.76,%,2026-10,BCCh,Tasa BCP 5 años (promedio mensual),5-year BCP yield (monthly average)
+bond_10y,6.05,%,2026-10,BCCh,Tasa BCP 10 años (promedio mensual),10-year BCP yield (monthly average)
+bcu_5y,2.37,%,2026-10,BCCh,Tasa BCU/BTU 5 años (UF) (promedio mensual),5-year BCU/BTU yield (UF) (monthly average)
+bcu_10y,2.7,%,2026-10,BCCh,Tasa BCU/BTU 10 años (UF) (promedio mensual),10-year BCU/BTU yield (UF) (monthly average)
+interbank_overnight,4.5,%,2026-10,BCCh,Tasa interbancaria a 1 día (promedio mensual),Overnight interbank rate (monthly average)
+breakeven_5y,3.39,%,2026-10,Cálculo propio (BCCh),"Compensación inflacionaria a 5 años (BCP − BCU, incluye premios)","5-year breakeven inflation (BCP − BCU, includes premia)"
+breakeven_10y,3.34,%,2026-10,Cálculo propio (BCCh),"Compensación inflacionaria a 10 años (BCP − BCU, incluye premios)","10-year breakeven inflation (BCP − BCU, includes premia)"
+slope_10y_2y,96.0,pb,2026-10,Cálculo propio (BCCh),Pendiente de la curva nominal (BCP 10 años − 2 años),Nominal curve slope (10y − 2y BCP)
+taylor_1993,3.79,%,2026Q3,Cálculo propio,Regla de Taylor (1993),Taylor rule (1993)
+taylor_1999,2.16,%,2026Q3,Cálculo propio,"Regla de Taylor (1999, mayor peso en brecha)","Taylor rule (1999, higher gap weight)"
+taylor_inertial,4.39,%,2026Q3,Cálculo propio,Regla de Taylor inercial,Inertial Taylor rule
+reaction_implied_tpm,3.78,%,2026Q3,Cálculo propio,TPM implícita en la función de reacción histórica,Policy rate implied by historical reaction function
+reaction_implied_tpm_core,3.36,%,2026Q3,Cálculo propio,TPM implícita en la función de reacción (IPC sin volátiles),Policy rate implied by reaction function (core CPI)
+reaction_implied_tpm_expectations,3.69,%,2026Q3,Cálculo propio,TPM implícita en la función de reacción (expectativas EEE),Policy rate implied by reaction function (EEE expectations)
+usdclp,982.0,CLP/USD,2026-10,BCCh,Tipo de cambio CLP/USD (promedio mensual),CLP/USD exchange rate (monthly average)
+usdclp_yoy,3.0,%,2026-10,BCCh,"Tipo de cambio CLP/USD (promedio mensual), variación anual","CLP/USD exchange rate (monthly average), y/y change"
+reer,96.3,índice,2026-10,BIS,Tipo de cambio real efectivo,Real effective exchange rate
+reer_yoy,-3.4,%,2026-10,BIS,"Tipo de cambio real efectivo, variación anual","Real effective exchange rate, y/y change"
+copper,14473.0,USD/t,2026-09,FRED / FMI,Precio del cobre (USD/t),Copper price (USD/t)
+copper_yoy,44.8,%,2026-09,FRED / FMI,"Precio del cobre (USD/t), variación anual","Copper price (USD/t), y/y change"
+brent,102.0,USD/barril,2026-09,FRED / FMI,Petróleo Brent (USD/barril),Brent oil (USD/bbl)
+brent_yoy,50.9,%,2026-09,FRED / FMI,"Petróleo Brent (USD/barril), variación anual","Brent oil (USD/bbl), y/y change"
+fed_funds,3.88,%,2026-10,FRED,Tasa Fed Funds,Fed funds rate
+us_10y,5.13,%,2026-10,FRED,Bono del Tesoro EE.UU. 10 años,US 10-year Treasury yield
+credit_gap,-21.6,pp del PIB,2026-Q1,BIS,Brecha crédito/PIB,Credit-to-GDP gap
+weo_gdp_growth_2026,0.6,%,2026,FMI WEO,Crecimiento PIB 2026 (FMI WEO),GDP growth 2026 (IMF WEO)
+weo_gdp_growth_2027,2.6,%,2027,FMI WEO,Crecimiento PIB 2027 (FMI WEO),GDP growth 2027 (IMF WEO)
+weo_inflation_2026,3.7,%,2026,FMI WEO,Inflación promedio 2026 (FMI WEO),Average inflation 2026 (IMF WEO)
+weo_inflation_2027,3.5,%,2027,FMI WEO,Inflación promedio 2027 (FMI WEO),Average inflation 2027 (IMF WEO)
+weo_current_account_2026,-0.3,% del PIB,2026,FMI WEO,Cuenta corriente 2026 (FMI WEO),Current account 2026 (IMF WEO)
+weo_current_account_2027,-1.5,% del PIB,2027,FMI WEO,Cuenta corriente 2027 (FMI WEO),Current account 2027 (IMF WEO)
+weo_gov_debt_2026,42.8,% del PIB,2026,FMI WEO,Deuda bruta del Gobierno General 2026 (FMI WEO),General government gross debt 2026 (IMF WEO)
+weo_gov_debt_2027,44.5,% del PIB,2027,FMI WEO,Deuda bruta del Gobierno General 2027 (FMI WEO),General government gross debt 2027 (IMF WEO)
+weo_gov_balance_2026,-2.0,% del PIB,2026,FMI WEO,Balance fiscal del Gobierno General 2026 (FMI WEO),General government balance 2026 (IMF WEO)
+weo_gov_balance_2027,-1.6,% del PIB,2027,FMI WEO,Balance fiscal del Gobierno General 2027 (FMI WEO),General government balance 2027 (IMF WEO)

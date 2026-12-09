@@ -104,16 +104,103 @@ def analyze(country: str = typer.Argument("CL")) -> None:
     console.print(f"→ {path}")
 
 
+@app.command()
+def report(country: str = typer.Argument("CL"),
+           lang: str = typer.Option("es,en", "--lang", help="Idiomas separados por coma"),
+           narrative: str = typer.Option(None, "--narrative", help="rules | llm (por defecto: config report.narrative)"),
+           ) -> None:
+    """Genera el informe PDF por idioma desde data/facts/<país>_latest.json (correr `analyze` antes)."""
+    import json
+
+    from .config import DATA_DIR
+    from .report.build import build_report
+
+    cfg = load_country(country)
+    path = DATA_DIR / "facts" / f"{cfg.iso2}_latest.json"
+    if not path.exists():
+        raise typer.Exit("No hay facts.json: ejecuta `macro analyze` primero.")
+    facts = json.loads(path.read_text())
+    rcfg = cfg.report or {}
+    mode = narrative or rcfg.get("narrative", "rules")
+    client = None
+    if mode == "llm":
+        from .report.llm import make_client
+
+        client = make_client(rcfg.get("llm", {}))
+    for lg in [x.strip() for x in lang.split(",") if x.strip()]:
+        with console.status(f"Generando informe ({lg}, narrativa: {mode})…"):
+            pdf = build_report(cfg, facts, lg, llm_client=client)
+        console.print(f"[green]{lg}[/] → {pdf}")
+        audit = pdf.parent / "build" / pdf.stem / "llm_audit.json"
+        if client is not None and audit.exists():
+            secs = json.loads(audit.read_text())["sections"]
+            fb = [k for k, v in secs.items() if v["source"] != "llm"]
+            console.print(f"   LLM: {len(secs) - len(fb)}/{len(secs)} secciones" + (f"; por reglas: {fb}" if fb else ""))
+    if client is not None:
+        console.print(f"Uso LLM ({client.model}): {client.usage}")
+
+
+@app.command()
+def web(country: str = typer.Argument("CL"),
+        narrative: str = typer.Option(None, "--narrative", help="rules | llm (por defecto: config report.narrative)")) -> None:
+    """Exporta cifras, series y narrativa validada a web/src/data/ (luego: cd web && npm run build)."""
+    import json
+
+    from .config import DATA_DIR
+    from .web import export_web
+
+    cfg = load_country(country)
+    facts = json.loads((DATA_DIR / "facts" / f"{cfg.iso2}_latest.json").read_text())
+    mode = narrative or (cfg.report or {}).get("narrative", "rules")
+    client = None
+    if mode == "llm":
+        from .report.llm import make_client
+
+        client = make_client(cfg.report.get("llm", {}))
+    with console.status(f"Exportando datos web (narrativa: {mode})…"):
+        paths = export_web(cfg, facts, llm_client=client)
+    for p in paths:
+        console.print(f"→ {p}")
+    if client is not None:
+        console.print(f"Uso LLM: {client.usage}")
+
+
+@app.command()
+def summary(country: str = typer.Argument("CL"),
+            published: str = typer.Option(None, "--published", help="JSON de datos publicado (web/src/data/<país>_data.json de la rama base)"),
+            out: str = typer.Option(None, "--out", help="Archivo Markdown de salida"),
+            run_url: str = typer.Option(None, "--run-url")) -> None:
+    """Resumen Markdown de la actualización (cuerpo del PR de aprobación)."""
+    import json
+    from pathlib import Path
+
+    from .config import DATA_DIR, ROOT
+    from .summary import build_summary
+
+    cfg = load_country(country)
+    new = json.loads((DATA_DIR / "facts" / f"{cfg.iso2}_latest.json").read_text())
+    old = json.loads(Path(published).read_text()) if published and Path(published).exists() else None
+    audits = {lg: ROOT / "reports" / "build" / f"{cfg.iso2}_{new['meta']['vintage']}_{lg}" / "llm_audit.json"
+              for lg in ("es", "en")}
+    md = build_summary(new, old, audits, run_url)
+    if out:
+        Path(out).write_text(md)
+    console.print(md)
+
+
 @app.command("bcch-search")
 def bcch_search(text: str, frequency: str = "MONTHLY") -> None:
     """Busca códigos de series en la API BDE del Banco Central de Chile (requiere credenciales)."""
     from .sources.others import BCCh
 
+    from .sources.base import SourceError
+
     if not BCCh.available():
-        raise typer.Exit("Faltan BCCH_USER / BCCH_PASS en .env")
-    c = BCCh()
-    d = c.get(c.base, params={"user": os.environ["BCCH_USER"], "pass": os.environ["BCCH_PASS"],
-                              "function": "SearchSeries", "frequency": frequency}).json()
+        raise typer.Exit("Faltan credenciales BCCh: BCCH_TOKEN (o BCCH_USER / BCCH_PASS) en entorno o .env")
+    try:
+        d = BCCh().call(function="SearchSeries", frequency=frequency)
+    except SourceError as e:
+        raise typer.Exit(str(e)) from None
     for s in d.get("SeriesInfos", []):
         if text.lower() in (s.get("spanishTitle", "") + s.get("englishTitle", "")).lower():
             console.print(f"{s['seriesId']}  |  {s['spanishTitle']}  |  {s['lastObservation']}")

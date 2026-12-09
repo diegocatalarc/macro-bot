@@ -1,0 +1,65 @@
+# Publica la web en GitHub Pages cuando se aprueba (merge) una actualización en main, y guarda la vintage como release.
+# Docs: https://docs.astro.build/en/guides/deploy/github/ · https://docs.github.com/en/pages (fuente: "GitHub Actions")
+name: Publicar web
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "reports/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://${{ github.repository_owner }}.github.io
+      BASE_PATH: /${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copiar los PDF del informe a la web
+        run: mkdir -p web/public/pdf && cp reports/*.pdf web/public/pdf/
+      - uses: withastro/action@v6
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  release:
+    # Cada vintage publicada queda como release (PDF + cifras), para tener el historial.
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    continue-on-error: true   # la API no permite crear releases con GITHUB_TOKEN si el commit toca .github/workflows
+    steps:
+      - uses: actions/checkout@v7
+      - name: Crear release de la vintage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in web/src/data/*_data.json; do
+            iso=$(basename "$f" _data.json)
+            vintage=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['meta']['vintage'])" "$f")
+            tag="${iso}-${vintage}"
+            if gh release view "$tag" >/dev/null 2>&1; then echo "Ya existe $tag"; continue; fi
+            gh release create "$tag" reports/${iso}_${vintage}_*.pdf web/public/data/${iso}_facts.json web/public/data/${iso}_facts.csv \
+              --title "${iso} · vintage ${vintage}" --notes "Informe y cifras publicados el $(date -u +%F)."
+          done

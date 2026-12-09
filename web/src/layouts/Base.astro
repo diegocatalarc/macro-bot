@@ -1,0 +1,61 @@
+---
+import "../styles/global.css";
+import { UI } from "../i18n/ui.js";
+import { url } from "../lib/paths.js";
+const { lang, page, title, description, disclaimer } = Astro.props;
+const T = UI[lang];
+const slugs = { es: { report: "", models: "modelos/", data: "datos/" }, en: { report: "", models: "models/", data: "data/" } };
+const href = (l, p) => url(`/${l}/${slugs[l][p]}`);
+const other = T.otherLang.code;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang={other} href={href(other, page)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script is:inline>
+      try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href={href(lang, "report")}>{T.site}</a>
+        <nav>
+          {(["report", "models", "data"]).map((p) => (
+            <a href={href(lang, p)} aria-current={p === page ? "page" : undefined}>{T.nav[p]}</a>
+          ))}
+        </nav>
+        <div class="tools">
+          <button class="btn" id="theme-btn" type="button" data-labels={JSON.stringify([T.themeAuto, T.themeLight, T.themeDark])}>{T.theme}: {T.themeAuto}</button>
+          <a href={href(other, page)} hreflang={other} lang={other}>{T.otherLang.label}</a>
+        </div>
+      </div>
+    </header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer class="wrap"><p class="disclaimer">{disclaimer ?? T.footer}</p></footer>
+    <script>
+      const btn = document.getElementById("theme-btn");
+      const [auto, light, dark] = JSON.parse(btn.dataset.labels);
+      const label = btn.textContent.split(":")[0];
+      const modes = ["auto", "light", "dark"];
+      const names = { auto, light, dark };
+      let cur = document.documentElement.dataset.theme || "auto";
+      const paint = () => { btn.textContent = `${label}: ${names[cur]}`; };
+      paint();
+      btn.addEventListener("click", () => {
+        cur = modes[(modes.indexOf(cur) + 1) % 3];
+        if (cur === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = cur;
+        try { localStorage.setItem("theme", cur); } catch (e) {}
+        paint();
+        window.dispatchEvent(new Event("themechange"));
+      });
+    </script>
+  </body>
+</html>

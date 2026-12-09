@@ -111,6 +111,12 @@ def check_cross(spec: dict, store: Store, country: str) -> Check:
         common = ga.index.intersection(gb.index)[-10:]
         diff = (ga[common] - gb[common])
         unit = "pp"
+    elif t == "qoq_growth":
+        va, vb = a.set_index("period")["value"], b.set_index("period")["value"]
+        ga, gb = (va / va.shift(1) - 1) * 100, (vb / vb.shift(1) - 1) * 100
+        common = ga.dropna().index.intersection(gb.dropna().index)[-12:]
+        diff = ga[common] - gb[common]
+        unit = "pp"
     elif t == "yoy_vs_level":
         va = a.set_index("period")["value"]
         yoy = (va / va.shift(12) - 1) * 100

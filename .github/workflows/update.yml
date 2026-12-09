@@ -1,0 +1,121 @@
+# Actualización del informe: mensual (programada) o manual con el botón "Run workflow" (la UI de operación).
+# No publica nada: abre un pull request para aprobación. Al hacer merge, "Publicar web" despliega.
+# Docs: https://docs.github.com/en/actions (schedule en UTC y solo en la rama por defecto; workflow_dispatch)
+name: Actualizar informe
+
+on:
+  schedule:
+    - cron: "37 12 10 * *"   # día 10 de cada mes, 12:37 UTC (después del IMACEC, el IPC y la EEE)
+  workflow_dispatch:
+    inputs:
+      country:
+        description: País
+        type: choice
+        options: [CL]
+        default: CL
+      langs:
+        description: Idiomas
+        type: choice
+        options: ["es,en", "es", "en"]
+        default: "es,en"
+      narrative:
+        description: Redacción
+        type: choice
+        options: [llm, rules]
+        default: llm
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-${{ inputs.country || 'CL' }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      COUNTRY: ${{ inputs.country || 'CL' }}
+      LANGS: ${{ inputs.langs || 'es,en' }}
+      BCCH_TOKEN: ${{ secrets.BCCH_TOKEN }}
+      BCCH_USER: ${{ secrets.BCCH_USER }}
+      BCCH_PASS: ${{ secrets.BCCH_PASS }}
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fuente Inter (PDF y gráficos)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Caché de la narrativa LLM (no pagar dos veces el mismo texto)
+        uses: actions/cache@v6
+        with:
+          path: data/narrative_cache
+          key: narrative-${{ github.run_id }}
+          restore-keys: narrative-
+      - name: Dependencias
+        run: |
+          uv sync --locked
+          npm ci --prefix web
+      - name: Redacción (LLM solo si hay clave)
+        id: mode
+        run: |
+          mode="${{ inputs.narrative || 'llm' }}"
+          if [ "$mode" = "llm" ] && [ -z "$DEEPSEEK_API_KEY" ]; then
+            echo "::warning::Falta el secret DEEPSEEK_API_KEY: se usa la redacción por reglas."
+            mode=rules
+          fi
+          if [ -z "$BCCH_TOKEN$BCCH_USER" ]; then
+            echo "::warning::Faltan credenciales del BCCh: se usarán solo las fuentes públicas de respaldo."
+          fi
+          echo "narrative=$mode" >> "$GITHUB_OUTPUT"
+      - name: Guardar la versión publicada (para comparar)
+        run: cp web/src/data/${COUNTRY}_data.json "$RUNNER_TEMP/published.json" || true
+      - name: Descargar datos
+        run: uv run macro fetch "$COUNTRY"
+      - name: Controles de calidad
+        run: uv run macro check "$COUNTRY"
+      - name: Modelos y cifras
+        run: uv run macro analyze "$COUNTRY"
+      - name: Informe PDF
+        run: uv run macro report "$COUNTRY" --lang "$LANGS" --narrative "${{ steps.mode.outputs.narrative }}"
+      - name: Datos de la web
+        run: uv run macro web "$COUNTRY" --narrative "${{ steps.mode.outputs.narrative }}"
+      - name: Tests y build de la web
+        run: |
+          uv run pytest -q
+          npm run build --prefix web
+      - name: Resumen para la revisión
+        run: |
+          uv run macro summary "$COUNTRY" --published "$RUNNER_TEMP/published.json" \
+            --out "$RUNNER_TEMP/summary.md" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Abrir pull request para aprobación
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          vintage=$(python3 -c "import json; print(json.load(open('data/facts/${COUNTRY}_latest.json'))['meta']['vintage'])")
+          branch="update/${COUNTRY}-${vintage}-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add reports/*.pdf web/src/data web/public/data
+          if git diff --cached --quiet; then echo "Sin cambios: no se abre PR."; exit 0; fi
+          git commit -m "Actualización ${COUNTRY}: vintage ${vintage}"
+          git push origin "$branch"
+          python3 - "$RUNNER_TEMP/summary.md" "$branch" "$vintage" > "$RUNNER_TEMP/pr.json" <<'PY'
+          import json, sys
+          body, head, vintage = open(sys.argv[1]).read(), sys.argv[2], sys.argv[3]
+          print(json.dumps({"title": f"Actualización CL · vintage {vintage}", "head": head,
+                            "base": "main", "body": body}))
+          PY
+          gh api "repos/${{ github.repository }}/pulls" --input "$RUNNER_TEMP/pr.json" --jq .html_url

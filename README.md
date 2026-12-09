@@ -50,9 +50,11 @@ activar el uso de la API en https://si3.bcentral.cl/Siete/ES/Siete/API). Respald
 - **Pages** → *Build and deployment* → *Source*: **GitHub Actions**.
 - **Actions → General → Workflow permissions**: marcar **Allow GitHub Actions to create and approve pull requests**.
 - **Secrets and variables → Actions → New repository secret**:
-  - `BCCH_TOKEN`: API Key Token del BCCh (BDE → "Mi Cuenta" → "Apikey Token"). Alternativa: `BCCH_USER` y `BCCH_PASS`.
-    Sin credenciales se usan solo las fuentes públicas de respaldo.
-  - `DEEPSEEK_API_KEY`: clave de https://platform.deepseek.com. Sin ella, el texto se genera por reglas.
+  - `BCCH_TOKEN` (**obligatorio**): API Key Token del BCCh. Se obtiene entrando con el email y la contraseña de la BDE en
+    https://si3.bcentral.cl/Siete/ES/Siete/API → "Mi Cuenta" → "Apikey Token" (vence al año; ahí mismo se renueva).
+    Alternativa: `BCCH_USER` y `BCCH_PASS`. Sin credenciales el workflow se detiene: varias series solo existen en el BCCh.
+  - `DEEPSEEK_API_KEY` (opcional): clave de la plataforma de DeepSeek (https://platform.deepseek.com). Sin ella, el texto
+    se genera por reglas.
 
 ### Workflows
 | Archivo | Cuándo | Qué hace |

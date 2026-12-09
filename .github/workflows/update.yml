@@ -74,8 +74,11 @@ jobs:
             echo "::warning::Falta el secret DEEPSEEK_API_KEY: se usa la redacción por reglas."
             mode=rules
           fi
-          if [ -z "$BCCH_TOKEN$BCCH_USER" ]; then
-            echo "::warning::Faltan credenciales del BCCh: se usarán solo las fuentes públicas de respaldo."
+          if [ -z "$BCCH_TOKEN" ] && { [ -z "$BCCH_USER" ] || [ -z "$BCCH_PASS" ]; }; then
+            # Varias series (expectativas EEE, IMACEC, remuneraciones) solo existen en el BCCh: sin ellas el informe
+            # no puede escribirse. Mejor fallar aquí con un mensaje claro que a mitad del pipeline.
+            echo "::error::Falta el secret BCCH_TOKEN (o BCCH_USER y BCCH_PASS). Ver README → Configuración única."
+            exit 1
           fi
           echo "narrative=$mode" >> "$GITHUB_OUTPUT"
       - name: Guardar la versión publicada (para comparar)

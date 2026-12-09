@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Chart from "./Chart.astro";
 import { UI } from "../i18n/ui.js";
+import { url } from "../lib/paths.js";
 import data from "../data/CL_data.json";
 import es from "../data/CL_es.json";
 import en from "../data/CL_en.json";
@@ -11,7 +12,7 @@ const P = lang === "es" ? es : en;
 const llm = P.narrative_meta?.engine === "llm";
 let n = 0;
 const sections = P.sections.map((s) => ({ ...s, figures: s.figures.map((f) => ({ ...f, n: ++n })) }));
-const pdf = `/pdf/CL_${data.meta.vintage}_${lang}.pdf`;
+const pdf = url(`/pdf/CL_${data.meta.vintage}_${lang}.pdf`);
 ---
 <Base lang={lang} page="report" title={`${P.title} · ${P.date}`} description={P.summary[0]} disclaimer={P.disclaimer}>
   <p class="kicker">{P.subtitle} · {P.date}</p>

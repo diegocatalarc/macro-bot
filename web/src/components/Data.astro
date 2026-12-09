@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { UI } from "../i18n/ui.js";
+import { url } from "../lib/paths.js";
 import { fmtFact, periodLabel, unitLabel } from "../lib/format.js";
 import data from "../data/CL_data.json";
 const { lang } = Astro.props;
@@ -12,7 +13,7 @@ const issues = data.quality.issues;
 <Base lang={lang} page="data" title={`${D.title} · Chile`} description={D.intro}>
   <h1>{D.title}</h1>
   <p class="muted" style="max-width:72ch">{D.intro}</p>
-  <p class="small">{T.downloads}: <a href="/data/CL_facts.json" download>{T.downloadFacts}</a> · <a href="/data/CL_facts.csv" download>{T.downloadCsv}</a> · <a href={`/pdf/CL_${data.meta.vintage}_${lang}.pdf`}>{T.reportPdf}</a></p>
+  <p class="small">{T.downloads}: <a href={url("/data/CL_facts.json")} download>{T.downloadFacts}</a> · <a href={url("/data/CL_facts.csv")} download>{T.downloadCsv}</a> · <a href={url(`/pdf/CL_${data.meta.vintage}_${lang}.pdf`)}>{T.reportPdf}</a></p>
   <input class="filter" id="flt" type="search" placeholder={D.filter} aria-label={D.filter} />
   <div class="card">
     <div class="tablewrap" style="max-height:640px">

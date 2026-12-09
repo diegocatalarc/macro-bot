@@ -100,3 +100,19 @@ def test_policy_call_follows_rules():
     assert _verdict(mk()) == _stance_call(mk()) == "ease"
     assert _verdict(mk(cpi_core_yoy=4.0)) == _stance_call(mk(cpi_core_yoy=4.0)) == "caution"
     assert _verdict(mk(output_gap_qpm=0.5)) == _stance_call(mk(output_gap_qpm=0.5)) == "hold"
+
+
+@pytest.mark.skipif(not FACTS.exists(), reason="requiere `macro analyze CL`")
+def test_update_summary_marks_changes():
+    import copy
+
+    from macro.summary import build_summary
+
+    new = json.loads(FACTS.read_text())
+    old = copy.deepcopy(new)
+    old["facts"]["cpi_yoy"]["value"] = 3.1
+    old["meta"]["vintage"] = "2026-10-27"
+    md = build_summary(new, old)
+    row = next(line for line in md.splitlines() if line.startswith("| Inflación IPC anual"))
+    assert "◆" in row and "3,1%" in row
+    assert "◆" not in next(line for line in md.splitlines() if line.startswith("| TPM"))

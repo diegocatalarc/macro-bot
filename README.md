@@ -34,6 +34,33 @@ en la variable de entorno `BCCH_TOKEN` (BDE → "Mi Cuenta" → "Apikey Token"; 
 activar el uso de la API en https://si3.bcentral.cl/Siete/ES/Siete/API). Respaldo para usuarios antiguos:
 `BCCH_USER` y `BCCH_PASS`. También sirve un archivo `.env` local (ignorado por git). Sin ellas se usan las fuentes públicas.
 
+## Publicación y operación (GitHub)
+
+- **Web pública**: https://diegocatalarc.github.io/macro-bot/ (GitHub Pages, se despliega al aprobar una actualización).
+- **Historial**: cada vintage publicada queda como *Release* (`CL-AAAA-MM-DD`) con los PDF y las cifras (JSON/CSV).
+
+### Flujo mensual con aprobación
+1. El día 10 de cada mes (o cuando quieras, desde **Actions → Actualizar informe → Run workflow**, eligiendo país,
+   idiomas y redacción) GitHub corre todo el pipeline: datos → controles → modelos → PDF → web → tests.
+2. El resultado llega como **pull request** con un resumen: cifras clave, qué cambió respecto de lo publicado,
+   controles de calidad y qué secciones redactó el LLM. Los PDF están en *Files changed*.
+3. **Merge** = publicar (web + release). **Cerrar sin merge** = no se publica nada.
+
+### Configuración única (Settings del repositorio)
+- **Pages** → *Build and deployment* → *Source*: **GitHub Actions**.
+- **Actions → General → Workflow permissions**: marcar **Allow GitHub Actions to create and approve pull requests**.
+- **Secrets and variables → Actions → New repository secret**:
+  - `BCCH_TOKEN`: API Key Token del BCCh (BDE → "Mi Cuenta" → "Apikey Token"). Alternativa: `BCCH_USER` y `BCCH_PASS`.
+    Sin credenciales se usan solo las fuentes públicas de respaldo.
+  - `DEEPSEEK_API_KEY`: clave de https://platform.deepseek.com. Sin ella, el texto se genera por reglas.
+
+### Workflows
+| Archivo | Cuándo | Qué hace |
+|---|---|---|
+| `.github/workflows/update.yml` | día 10 de cada mes, o manual | pipeline completo y PR para aprobación |
+| `.github/workflows/pages.yml` | merge en `main` | despliega la web y crea el release de la vintage |
+| `.github/workflows/ci.yml` | pull requests | tests y build de la web |
+
 ## Estructura
 
 | Ruta | Contenido |
@@ -55,4 +82,4 @@ activar el uso de la API en https://si3.bcentral.cl/Siete/ES/Siete/API). Respald
 - [x] 4. Informe PDF (Typst), ES y EN generados por separado desde `facts.json`, con validador de cifras
 - [x] 5. Narrativa con LLM (DeepSeek) con cifras por marcadores, revisor independiente y validador
 - [x] 6. Web (Astro + Observable Plot): informe interactivo, modelos y datos, ES/EN
-- [ ] 7. Multi-país y automatización
+- [ ] 7. Multi-país y automatización (hecho: publicación en GitHub Pages y actualización mensual con aprobación por PR)

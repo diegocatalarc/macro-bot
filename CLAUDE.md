@@ -80,5 +80,14 @@ Hecho: pasos 1, 2a, 2b, 3a, 3b, 4, 5, 6. El almacén `data/warehouse.duckdb` no 
   con paleta validada, recorte cuando la escala es fija.
 - Los períodos de facts.json son fechas o códigos neutros (`8q`, `est`, `assumption`) que cada idioma traduce (test).
 
-## Próximo: Paso 7 — multi-país y automatización (scheduler, vintages, publicación).
+### Notas de publicación (2026-12-09) — `.github/workflows/`
+- Docs consultadas: docs.astro.build/en/guides/deploy/github, docs.github.com (Pages con Actions, eventos schedule/
+  workflow_dispatch, GITHUB_TOKEN), docs.astral.sh/uv/guides/integration/github. Versiones: checkout@v7, setup-node@v7,
+  cache@v6, withastro/action@v6, deploy-pages@v5, setup-uv fijado por SHA (v10.4.0).
+- `update.yml` (día 10, 12:37 UTC, o manual) → PR con `macro summary` como cuerpo; `pages.yml` (merge) → Pages + release.
+  Los eventos de GITHUB_TOKEN no disparan otros workflows: por eso los tests corren dentro de `update.yml`.
+- Web con `base` desde `BASE_PATH` (Pages: `/macro-bot`); enlaces internos siempre con `url()` de `web/src/lib/paths.js`.
+- En los runners se instala `fonts-inter` (apt) para el PDF y los gráficos.
+
+## Próximo: Paso 7 — multi-país (otro YAML de país) y app de escenarios (Streamlit) para operar supuestos.
 

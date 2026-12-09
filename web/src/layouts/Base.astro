@@ -1,10 +1,11 @@
 ---
 import "../styles/global.css";
 import { UI } from "../i18n/ui.js";
+import { url } from "../lib/paths.js";
 const { lang, page, title, description, disclaimer } = Astro.props;
 const T = UI[lang];
 const slugs = { es: { report: "", models: "modelos/", data: "datos/" }, en: { report: "", models: "models/", data: "data/" } };
-const href = (l, p) => `/${l}/${slugs[l][p]}`;
+const href = (l, p) => url(`/${l}/${slugs[l][p]}`);
 const other = T.otherLang.code;
 ---
 <!doctype html>

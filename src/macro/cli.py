@@ -165,6 +165,29 @@ def web(country: str = typer.Argument("CL"),
         console.print(f"Uso LLM: {client.usage}")
 
 
+@app.command()
+def summary(country: str = typer.Argument("CL"),
+            published: str = typer.Option(None, "--published", help="JSON de datos publicado (web/src/data/<país>_data.json de la rama base)"),
+            out: str = typer.Option(None, "--out", help="Archivo Markdown de salida"),
+            run_url: str = typer.Option(None, "--run-url")) -> None:
+    """Resumen Markdown de la actualización (cuerpo del PR de aprobación)."""
+    import json
+    from pathlib import Path
+
+    from .config import DATA_DIR, ROOT
+    from .summary import build_summary
+
+    cfg = load_country(country)
+    new = json.loads((DATA_DIR / "facts" / f"{cfg.iso2}_latest.json").read_text())
+    old = json.loads(Path(published).read_text()) if published and Path(published).exists() else None
+    audits = {lg: ROOT / "reports" / "build" / f"{cfg.iso2}_{new['meta']['vintage']}_{lg}" / "llm_audit.json"
+              for lg in ("es", "en")}
+    md = build_summary(new, old, audits, run_url)
+    if out:
+        Path(out).write_text(md)
+    console.print(md)
+
+
 @app.command("bcch-search")
 def bcch_search(text: str, frequency: str = "MONTHLY") -> None:
     """Busca códigos de series en la API BDE del Banco Central de Chile (requiere credenciales)."""
